@@ -10,6 +10,7 @@
 *.log
 *.zip
 !校园网一站式看台-开发文档-v1.0-公开版.zip
+!校园网一站式看台-开发文档-v1.1-公开版.zip
 private/
 backups/
 node_modules/
