@@ -1,0 +1,2189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+<title>郑州联通 · 校园网一站式看台 · 项目开发文档</title>
+<style>
+:root{--accent:#bc2135;--dark:#172538;--text:#344255;--muted:#657387;--line:#e2e6ec;--tint:#f8f9fb;--rose:#fff0f1;--top:70px;--side:284px;--sys:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}
+article,h2,h3,h4,h5,h6{scroll-margin-top:calc(var(--top) + 21px)}
+html{font-family:var(--sys);color:var(--text);background:white;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,h4,h5,p,ul,ol{margin:0}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#e7b6bd}
+a:hover{color:#9d001e;text-decoration-color:currentColor}
+button,input{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover:not(:disabled){color:var(--accent)}
+button:disabled{color:#b5bcc7;cursor:default}
+:focus-visible{outline:2px solid #bc2135;outline-offset:3px}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:30;background:white;border-bottom:1px solid var(--line);height:var(--top)}
+#bar{position:absolute;inset:auto 0 -1px;background:var(--accent);height:2px;transform-origin:0 50%;transform:scaleX(0)}
+.head{max-width:1490px;margin:auto;padding:0 42px;display:flex;gap:19px;height:100%;align-items:center;font-size:14px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--dark);text-decoration:none;font-weight:700;letter-spacing:.02em;font-size:17px}
+.brand svg{width:33px;height:33px;flex:none}
+.tag{padding-left:18px;border-left:1px solid #ced5df;font-size:14px;color:#536174;line-height:18px}
+.find{display:flex;align-items:center;margin-left:auto;gap:8px;border:1px solid #d9dfe7;background:#fafbfc;color:#647183;width:min(29vw,385px);height:38px;border-radius:8px;padding:0 8px 0 12px;transition:box-shadow .15s}
+.find:focus-within{border-color:#be7982;box-shadow:0 0 0 3px #bc213510;background:white}
+.find input{color:var(--dark);flex:1;width:0;outline:none;font-size:14px}
+.find input::placeholder{color:#727e90}
+.find button{width:26px;height:30px}
+.find button svg{width:17px;height:17px}
+#prev svg{transform:rotate(180deg)}
+#counter{font-size:12px;margin:0 3px;white-space:nowrap}
+#controls{display:flex;align-items:center}
+kbd{font-family:inherit;background:white;border-radius:5px;border:1px solid #dde2e8;color:#737f90;padding:2px 6px;font-size:12px;line-height:1.3}
+.act{height:36px;min-width:36px;font-weight:500;color:#465368}
+#menu{display:none}
+.shell{max-width:1490px;margin:0 auto;display:grid;grid-template-columns:var(--side) minmax(0,1fr);padding:0 42px}
+nav{position:sticky;top:var(--top);height:calc(100vh - var(--top));height:calc(100dvh - var(--top));padding:32px 19px 32px 0;border-right:1px solid var(--line);overflow:auto;scrollbar-width:thin;scrollbar-color:#d4dbe4 transparent}
+.navTitle{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:#58687d;padding:0 9px;margin-bottom:15px;letter-spacing:.08em}
+.navTitle button{font-size:12px;font-weight:400;color:var(--muted)}
+.unit{margin:3px 0}
+.row{display:flex;align-items:center;border-radius:7px;color:var(--dark)}
+.row>a{display:flex;gap:11px;align-items:baseline;flex:1;padding:11px 5px 11px 11px;text-decoration:none;font-size:14px;line-height:1.55;font-weight:600;color:inherit}
+.idx{font-size:12px;font-weight:600;color:#778599;letter-spacing:.03em}
+.row>button{width:32px;height:38px;flex:none;color:#768397}
+.row button[aria-expanded="true"] svg{transform:rotate(180deg)}
+.row:hover,.links a:hover{background:#f5f7fa;color:var(--dark)}
+.unit.active .row{background:var(--rose);color:var(--accent)}
+.unit.active .idx,.unit.active .row button{color:inherit}
+.links{margin:6px 0 12px 18px;border-left:1px solid #e1e6ed}
+.links a{display:block;text-decoration:none;font-size:13px;line-height:1.6;color:#627185;padding:6px 8px 6px 16px;margin-left:-1px;border-left:2px solid transparent}
+.links a[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:600}
+main{min-width:0;padding:42px 0 0 clamp(36px,4.8vw,75px);font-size:16px;line-height:1.94;overflow-wrap:anywhere}
+article{padding-bottom:50px;position:relative}
+article+article{padding-top:56px;margin-top:10px;border-top:1px solid #cfd7e0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.5;letter-spacing:.1em;color:var(--accent);font-weight:600;margin-bottom:13px}
+.kicker b{font-size:14px}
+.kicker b:after{content:"";display:inline-block;width:24px;height:1px;background:#d79099;margin-left:10px;vertical-align:middle}
+h1,h2,h3,h4,h5,h6,strong{color:var(--dark);font-weight:700}
+h1{font-size:clamp(30px,2.5vw,39px);line-height:1.4;letter-spacing:.006em;margin:0 0 18px;text-wrap:balance}
+h2{font-size:23px;line-height:1.55;letter-spacing:.01em;margin:42px 0 15px;padding-top:24px;border-top:1px solid var(--line);display:flow-root}
+h2:before{content:"";display:inline-block;background:var(--accent);width:4px;height:.89em;border-radius:2px;vertical-align:-.045em;margin-right:10px}
+h3{font-size:19px;line-height:1.6;margin:29px 0 9px}
+h4,h5,h6{font-size:16px;line-height:1.6;margin:22px 0 8px}
+.meta{font-size:14px;color:#667589;margin:-7px 0 22px;font-weight:500;font-variant-numeric:tabular-nums}
+.lead{font-size:17px;line-height:1.95;color:#334459}
+p,pre,ul,ol,blockquote{margin:13px 0}
+ul,ol{padding-left:1.45em}
+li{padding-left:.28em;margin:7px 0}
+li::marker{color:#b03749;font-size:.9em;font-weight:600}
+li p{margin:6px 0}
+blockquote{border-left:3px solid #bd3447;padding:9px 20px;background:#fbf7f8;border-radius:0 6px 6px 0}
+blockquote p{margin:4px 0}
+hr{height:1px;border:0;background:var(--line);margin:32px 0}
+code,pre{font-family:Consolas,"SFMono-Regular","Microsoft YaHei",monospace;font-size:.91em}
+code{padding:.15em .34em;color:#314562;background:#f0f3f7;border:1px solid #e8edf3;border-radius:4px}
+pre{padding:16px 19px;background:#f6f8fa;border:1px solid var(--line);border-radius:9px;line-height:1.6;overflow-x:auto;tab-size:2}
+pre code{font-size:inherit;display:block;color:inherit;background:none;padding:0;border:none}
+.scroll{margin:19px 0;overflow:auto;max-width:100%;border:1px solid #dbe1e9;border-radius:9px;scrollbar-width:thin;scrollbar-color:#c2ccd8 #f3f5f8}
+.scroll:focus:not(:focus-visible){outline:none}
+table{border-spacing:0;border:0;width:100%;min-width:var(--mw);font-size:14.5px;line-height:1.75;text-align:left}
+th,td{padding:11px 15px;vertical-align:top;word-break:normal;overflow-wrap:anywhere}
+th{font-size:14px;background:#f2f5f8;color:#2a3b51;font-weight:650;white-space:normal}
+td{border-top:1px solid #e6eaf0}
+td+td,th+th{border-left:1px solid #e9edf2}
+tbody tr:nth-child(even) td{background:#fafbfd}
+tbody tr:hover td{background:#fff8f7}
+td:first-child{font-weight:600;color:#243650}
+th:first-child,td:first-child{min-width:6em}
+#ch-00 table th:first-child{min-width:10.4em}
+#ch-01 table th:nth-child(2){min-width:8.5em}
+.dict th:first-child,.dict td:first-child,.dict th:nth-child(2),.dict td:nth-child(2){min-width:4.5em}
+.dict th:nth-child(3){min-width:9.5em}
+.dict th:nth-child(4){min-width:11em}
+mark{color:inherit;background:#ffeb94;border-radius:2px}
+mark.hit{background:#ffb85c;color:#32200d;box-shadow:0 0 0 1px #dc9335}
+footer{display:flex;justify-content:space-between;align-items:center;margin:0 0 42px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px}
+footer a{text-decoration:none}
+#shade{display:none}
+@media(max-width:1180px){:root{--side:253px}.head,.shell{padding:0 24px}.head{gap:13px}.tag{padding-left:13px}main{padding-left:32px}.find{width:30vw}nav{padding-right:15px}.row>a{font-size:13.5px}.links a{font-size:12.5px}th,td{padding:10px 12px}table{font-size:14px}}
+@media(max-width:980px){:root{--top:62px}.shell{display:block;max-width:900px}.head{padding:0 17px}.brand{font-size:16px}.tag{display:none}main{padding:32px 0 0}.find{width:min(39vw,365px)}#menu{display:inline-flex}nav{display:none;position:fixed;left:0;top:var(--top);bottom:0;z-index:20;width:min(90vw,354px);background:white;padding:18px 14px;overscroll-behavior:contain}body.open{overflow:hidden}.open nav{display:block}.open #shade{display:block;position:fixed;inset:var(--top) 0 0;background:#19253552;z-index:15}.row>a{font-size:15px}.row button{width:40px;height:40px}.links a{padding:8px 12px;font-size:14px}}
+@media(max-width:740px){:root{--top:101px}.head{display:grid;grid-template-columns:34px 1fr 36px;gap:4px 8px;padding:5px 14px 10px}.brand{font-size:15px;gap:7px;letter-spacing:0}.brand svg{width:23px;height:23px}.find{grid-column:1/-1;grid-row:2;width:100%;height:37px}.find input{font-size:16px}.find kbd,.print span{display:none}.shell{padding:0 18px}main{font-size:15.5px;line-height:1.88;padding-top:27px}.lead{font-size:16px}.kicker{font-size:12px;margin-bottom:11px}h1{font-size:25px;line-height:1.48}h2{font-size:20px;margin:31px 0 13px;padding-top:20px}h3{font-size:18px}.meta{font-size:13px;line-height:1.8;margin-bottom:14px}.scroll{margin:15px 0;border-radius:7px}th,td{padding:10px}table,th{font-size:13.5px}article{padding-bottom:20px}article+article{padding-top:34px}footer{font-size:12px;gap:10px}.find button{width:32px}.find{gap:4px}}
+@media(max-width:375px){.brand{font-size:14px}.brand svg{display:none}.shell{padding:0 14px}.head{padding-inline:9px}.meta{font-size:12px}h1{font-size:23px}}
+@media screen and (max-width:620px){
+  .scroll.compact{overflow:visible;border:0}
+  .compact thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .compact table,.compact tbody,.compact tr,.compact td{display:block;width:100%;min-width:0!important}
+  .compact tr{margin:14px 0;border:1px solid #dfe5ec;border-radius:9px;overflow:hidden}
+  .compact td{border-left:0;padding:9px 12px;background:#fff!important;font-size:14px}
+  .compact td:first-child{background:#f2f5f8!important;border-top:0}
+  .compact td:not(:first-child):before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+  .scroll.wide:before{display:block;content:"表格可左右滑动　↔";position:sticky;left:0;top:0;font-size:12px;line-height:1.2;color:#617389;padding:8px 10px;border-bottom:1px solid var(--line)}
+}
+@page{size:A4;margin:16mm 14mm 17mm}
+@media print{
+html,body{background:white;color:#152030;font-size:10pt;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header,nav,#shade,footer{display:none!important}
+.shell,main,article{display:block;padding:0;margin:0;max-width:none;width:100%;font-size:10.5pt;line-height:1.65}
+article+article{padding:0;border:none;break-before:page}
+h1,h2,h3,h4,h5,h6,.kicker,thead{break-after:avoid;break-inside:avoid}
+h1{font-size:22pt;margin-bottom:11pt}h2{font-size:15pt;padding-top:10pt;margin:16pt 0 8pt}h3{font-size:12pt;margin:13pt 0 7pt}
+p,li{widows:2;orphans:2}.lead{font-size:11pt}.meta,.kicker{font-size:9pt}p,ul,ol{margin:7pt 0}
+.scroll{overflow:visible;border-radius:0;margin:9pt 0;break-inside:auto}
+table,th,td,.dict th,.dict td{min-width:0!important;font-size:8.5pt;line-height:1.55}
+table{width:100%;table-layout:auto}th,td{padding:4pt 5pt;word-break:break-word}
+thead{display:table-header-group}tr{break-inside:avoid}
+pre{font-size:9pt;white-space:pre-wrap;overflow:visible;word-break:break-all;padding:8pt}
+mark,mark.hit{color:inherit;box-shadow:none;background:transparent}a{color:#812336}
+}
+</style>
+</head>
+<body>
+<header><div class="head">
+<button id="menu" class="act" aria-label="打开文档目录" aria-controls="nav" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a class="brand" href="#ch-00"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#bc2135"/><path d="M18 11c-3-2-6-2-11-2v17c4 0 8 0 11 2 3-2 7-2 11-2V9c-5 0-8 0-11 2Zm0 0v17" stroke="white" stroke-width="1.85" fill="none" stroke-linejoin="round"/><path d="M10.5 14.3l4.2.55m-4.2 3.4 4.2.6m6.6-4 4.2-.55m-4.2 4.55 4.2-.6" stroke="white" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>郑州联通 · 校园网一站式看台</a><span class="tag">项目开发文档</span>
+<div class="find" role="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5" stroke-linecap="round"/></svg><input type="text" id="query" placeholder="搜索全文" autocomplete="off" spellcheck="false" aria-label="搜索全文，按回车跳至下一处" aria-keyshortcuts="Control+k Meta+k">
+<kbd id="hotkey">Ctrl K</kbd><div id="controls" hidden><span id="counter" aria-live="polite"></span>
+<button id="prev" aria-label="上一个结果" title="上一个结果"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="next" aria-label="下一个结果" title="下一个结果"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button id="clear" aria-label="清空搜索" title="清空搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div></div>
+<button type="button" class="act print" aria-label="打印文档"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM17.5 11.5H20"/></svg><span>打印</span></button>
+</div><div id="bar"></div></header>
+<div class="shell">
+<div id="shade"></div>
+<nav id="nav" aria-label="文档目录">
+<div class="navTitle"><span>文档目录</span><button id="all">展开全部</button></div>
+<div class="unit" data-doc="ch-00"><div class="row"><a href="#ch-00"><span class="idx">00</span><span>项目总览</span></a><button type="button" aria-label="切换小节目录" aria-expanded="false" aria-controls="links-ch-00"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="links" id="links-ch-00" hidden><a href="#ch-00-1">1. 交付边界</a><a href="#ch-00-2">2. 从地图进入一次真实操作</a><a href="#ch-00-3">3. 页面与交互约定</a><a href="#ch-00-7">4. 权限与发布</a><a href="#ch-00-8">5. 统计规则与状态</a><a href="#ch-00-9">6. 异常处理与验收重点</a><a href="#ch-00-10">7. 开发前后分别要核实什么</a></div></div>
+<div class="unit" data-doc="ch-01"><div class="row"><a href="#ch-01"><span class="idx">01</span><span>需求依据与冲突</span></a><button type="button" aria-label="切换小节目录" aria-expanded="false" aria-controls="links-ch-01"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="links" id="links-ch-01" hidden><a href="#ch-01-1">1. 哪些是项目方直接要求</a><a href="#ch-01-2">2. 会议证据</a><a href="#ch-01-3">3. 两份样表能验证什么</a><a href="#ch-01-4">4. 建模和业务数据之间的空白</a></div></div>
+<div class="unit" data-doc="ch-02"><div class="row"><a href="#ch-02"><span class="idx">02</span><span>访谈决策记录</span></a><button type="button" aria-label="切换小节目录" aria-expanded="false" aria-controls="links-ch-02"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="links" id="links-ch-02" hidden><a href="#ch-02-1">第一轮　范围与主线　已答</a><a href="#ch-02-2">第二轮　三维与证据　已答</a><a href="#ch-02-3">第三轮　编辑权限与月报冲突　已答</a><a href="#ch-02-4">第四轮　楼栋覆盖与设备差额　已答</a><a href="#ch-02-5">第五轮　比赛与移动端　已答</a><a href="#ch-02-6">第六轮　共址、纠错与登录　已答</a><a href="#ch-02-7">第七轮　看台交互　已答</a><a href="#ch-02-8">第八轮　时效与赛事约束　已答</a><a href="#ch-02-9">第九轮　正式覆盖结论与访谈收口　已答</a></div></div>
+<div class="unit" data-doc="ch-03"><div class="row"><a href="#ch-03"><span class="idx">03</span><span>台账导入字典与校验</span></a><button type="button" aria-label="切换小节目录" aria-expanded="false" aria-controls="links-ch-03"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="links" id="links-ch-03" hidden><a href="#ch-03-1">1. 先识别表头，再读数据</a><a href="#ch-03-2">2. 逐列对应</a><a href="#ch-03-3">3. 识别、合并与复核</a><a href="#ch-03-4">4. 样表回放基准</a><a href="#ch-03-5">5. 正式逐栋验收表是独立的导入类型</a></div></div>
+<div class="unit" data-doc="ch-04"><div class="row"><a href="#ch-04"><span class="idx">04</span><span>校址核验与三维建模</span></a><button type="button" aria-label="切换小节目录" aria-expanded="false" aria-controls="links-ch-04"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="links" id="links-ch-04" hidden><a href="#ch-04-1">1. 从哪里找全市高校</a><a href="#ch-04-3">2. 实际试查结果</a><a href="#ch-04-4">3. 三维建模的证据标准</a><a href="#ch-04-7">4. 公开数据如何进入台账</a><a href="#ch-04-8">5. 如何报告进度</a></div></div>
+<div class="unit" data-doc="ch-05"><div class="row"><a href="#ch-05"><span class="idx">05</span><span>技术设计与接口建议</span></a><button type="button" aria-label="切换小节目录" aria-expanded="false" aria-controls="links-ch-05"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="links" id="links-ch-05" hidden><a href="#ch-05-1">1. 单机运行，局域网共享</a><a href="#ch-05-2">2. 开源方案与验证顺序</a><a href="#ch-05-3">3. 数据对象和不变量</a><a href="#ch-05-4">4. API 草案</a><a href="#ch-05-6">5. 更新一致性与失败处理</a><a href="#ch-05-7">6. 性能与交付验证</a></div></div>
+<div class="unit" data-doc="ch-06"><div class="row"><a href="#ch-06"><span class="idx">06</span><span>开发计划与验收</span></a><button type="button" aria-label="切换小节目录" aria-expanded="false" aria-controls="links-ch-06"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="links" id="links-ch-06" hidden><a href="#ch-06-1">1. 交付顺序</a><a href="#ch-06-2">2. 隔离测试数据</a><a href="#ch-06-3">3. 逐项验收</a><a href="#ch-06-7">4. 建议的现场讲解顺序</a><a href="#ch-06-8">5. 签收材料</a><a href="#ch-06-9">6. 从访谈决定追到测试</a></div></div>
+</nav>
+<main id="main">
+<article id="ch-00"><div class="kicker"><b>00</b><span>项目总览</span></div><h1>郑州联通 · 校园网一站式看台</h1>
+<p class="meta">项目开发文档　v1.0　｜　2026-12-23　｜　需求基线已确认　｜　公开版</p>
+<p class="lead">员工在郑州俯瞰地图上找到学校，进入具体校区，核对设备原计划和实际安装量，修改负责范围内的台账。到宿舍现场后，员工可以用手机提交核验建议。楼栋正式覆盖结论只随联通逐栋验收表更新。</p>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>谁在使用</th>
+<th>要完成的事</th>
+<th>从哪里开始</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品与项目负责人</td>
+<td>核对交付范围、依据和例外</td>
+<td><a href="#ch-01">会议与样表证据</a> · <a href="#ch-02">9 轮访谈决策</a></td>
+</tr>
+<tr>
+<td>数据与地图团队</td>
+<td>建底册、核校址、做三维、对齐表头</td>
+<td><a href="#ch-03">台账字段与导入</a> · <a href="#ch-04">校址与建模</a></td>
+</tr>
+<tr>
+<td>前后端工程师</td>
+<td>实现权限、持久化、离线资源与接口</td>
+<td><a href="#ch-05">技术设计与接口</a></td>
+</tr>
+<tr>
+<td>测试与比赛演示人员</td>
+<td>逐项验证端到端流程</td>
+<td><a href="#ch-06">交付顺序与验收用例</a></td>
+</tr>
+</tbody></table>
+</div><h2 id="ch-00-1">1. 交付边界</h2>
+<p><strong>比赛现场</strong>　为全市在郑办学实体校址建档。所有有足够真实布局依据的校址都要建成可辨认的三维楼群。暂缺依据的，逐项标出调查进度、来源、原因和未完成状态。断公网后仍能在一台电脑上查改，手机同局域网可查楼并提报。主流程必须实际写入并能重新读取。</p>
+<p><strong>最终目标</strong>　在郑实体校址全部具备可辨认的三维楼群。不能以若干重点学校代替全市，也不能把通用楼群复制到没查清布局的学校。允许有标识的估算楼高。校门、操场、教学区等位置关系必须有依据。</p>
+<p><strong>暂不纳入首版</strong>　未获授权的实时在线监控、学生个人检索、移动原生应用、生产统一认证、手机完全离线后自动合并、多级工单派发。AI 尚无确认的赛事硬性要求，首版优先做可解释的规则提示。以上不影响搜索、编辑和覆盖核验。</p>
+<p><strong>现有资料能支持的程度</strong>　已核对会议文字记录、智能纪要与两份样表，并建立<a href="docs/reference/郑州高校候选底册.csv">普通高校候选底册</a>及<a href="docs/reference/郑州成人高校待核.csv">成人高校待核表</a>。前者 76 条学校记录，后者 4 条线索。全市实体校址总数、各址布局与联通服务关系仍待逐项核对。此版本交付的是开发依据，未交付运行系统、成品模型或全市业务实数。</p>
+<h2 id="ch-00-2">2. 从地图进入一次真实操作</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>员工操作</th>
+<th>必须得到的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 找学校</td>
+<td>本地登录，按学校全称、已核别名、校区名搜索，或从片区进入</td>
+<td>俯瞰图联动列表，保留月份和筛选。无坐标的学校在列表可见，不随机落点</td>
+</tr>
+<tr>
+<td>② 选校区</td>
+<td>同一学校命中多个校区</td>
+<td>同时高亮，按地址、分公司、数据月份选择。共址多校先选业务归属，不自动选第一条</td>
+</tr>
+<tr>
+<td>③ 看差异</td>
+<td>飞入校区，点开设备差额</td>
+<td>看到规划、实装、差额、来源、核验状态。差额可正可负，任一项缺失则待核</td>
+</tr>
+<tr>
+<td>④ 改台账</td>
+<td>负责员工在本月修改一项实装量</td>
+<td>提交前列出原值和新值，成功后卡片和明细同步，刷新、再次登录或重启仍一致</td>
+</tr>
+<tr>
+<td>⑤ 走到宿舍</td>
+<td>手机上查楼、选接入方式，记录现场情况</td>
+<td>得到核验建议编号。建议与正式状态同时可见，统计不变</td>
+</tr>
+<tr>
+<td>⑥ 发布验收</td>
+<td>经授权的发布人核对联通正式验收表、楼号、接入方式和生效时间后导入</td>
+<td>仅对应学校、楼栋和接入方式的正式结果及汇总变化，可追溯至验收依据</td>
+</tr>
+</tbody></table>
+</div><p><strong>两条写入路径必须分开。</strong> 普通台账保存成功后立即生效。核验建议保留现场发现，即使已受理也不等于正式验收。任何普通表格、公开新闻、员工备注或管理员手改都不能直接把楼栋改成正式全覆盖。</p>
+<h2 id="ch-00-3">3. 页面与交互约定</h2>
+<h3 id="ch-00-4">城市首页</h3>
+<ul>
+<li>电脑端以可缩放、可旋转的郑州俯瞰图为主，顶部固定搜索、片区及月份选择。少量摘要给出学校数、在用校址数、已建模校址数和当月有报送的校区档案数。每项可展开分母和清单。</li>
+<li>聚合点显示校址数。颜色与图标分别区分联通服务状态和建模进度。对未知状态提供文字说明。选中某校时展开侧栏，定位到校区后保留返回入口，返回恢复原地图范围和筛选条件。</li>
+<li>没有结果时可清空筛选、查看未定位记录或提交名称纠错。缺台账仍可打开档案、查来源。缺少三维时展示本站资料、缺口说明和楼栋列表，不飞到别的校区。</li>
+</ul>
+<h3 id="ch-00-5">校区工作区</h3>
+<ul>
+<li><strong>首屏</strong>显示学校及校区、责任分公司、统计月、最新核验时间、设备差额摘要、宿舍覆盖及编辑入口。三维楼群始终保留。无权限时明确标出只读原因。</li>
+<li><strong>基本资料</strong>展示类别、责任部门、网格、三类脱敏联系人、人数及其口径、各类建筑总量。校级人数只展示一次，不拆分到校区。</li>
+<li><strong>设备与网络</strong>以成对数字或对比条形图呈现八种设备。次级明细展示上联、固话、有线宽带、宽带户数、认证、专网、宏站、室分和经许可的费用字段。单项可查看来源、有效期和修改记录。</li>
+<li><strong>楼栋</strong>支持有线与 Wi-Fi 切换，按用途、覆盖状态筛选。点楼或点名单打开同一楼卡，展示用途、正式验收状态、依据、时间、现场建议和提报入口。手机信号在独立栏目。</li>
+<li><strong>资料与记录</strong>分开列出已核业务、公开线索、冲突与历史变更。公开资料附来源和资料期，核实校区、月份、单位、运营商与业务含义后才能用于普通统计。</li>
+</ul>
+<h3 id="ch-00-6">电脑管理与手机现场</h3>
+<p>电脑端提供月表预览、冲突处理、逐栋验收导入、别名与模型纠错、操作记录。手机端支持搜索、看档案、查楼和提交建议。屏幕较小时以底部详情和楼栋列表完成相同的现场操作。批量导入和裁决只在电脑端提供。手机失去局域网连接时不显示保存成功。</p>
+<h2 id="ch-00-7">4. 权限与发布</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:504px"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>负责该校区的员工</th>
+<th>其他员工</th>
+<th>管理员</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查全市脱敏档案和来源摘要</td>
+<td>可</td>
+<td>可</td>
+<td>可</td>
+</tr>
+<tr>
+<td>本月普通业务字段</td>
+<td>可改，立即生效</td>
+<td>只读</td>
+<td>可跨区维护</td>
+</tr>
+<tr>
+<td>历史普通业务</td>
+<td>只读</td>
+<td>只读</td>
+<td>留理由后可更正，产生新版本</td>
+</tr>
+<tr>
+<td>手机提交逐栋核验建议</td>
+<td>可</td>
+<td>不可</td>
+<td>可受理和跟踪，不能直接改正式状态</td>
+</tr>
+<tr>
+<td>普通月表预览和导入</td>
+<td>限本人负责范围</td>
+<td>不可替他人导入</td>
+<td>可处理跨区批次</td>
+</tr>
+<tr>
+<td>冲突裁决</td>
+<td>可查看授权范围的问题、补充依据</td>
+<td>只读脱敏结果</td>
+<td>可裁决并保留依据</td>
+</tr>
+<tr>
+<td>校名关联、错点、几何与模型版本</td>
+<td>提报</td>
+<td>只读</td>
+<td>复核后发布</td>
+</tr>
+<tr>
+<td>正式楼栋验收</td>
+<td>只提建议</td>
+<td>只读</td>
+<td>建议由管理员核对正式表并发布，禁止无表手改</td>
+</tr>
+</tbody></table>
+</div><p>普通员工保存、导入、证据确认和恢复都要重验范围与月份。历史更正的管理员权限不能绕开正式验收依据。管理员具体由哪个岗位担任、验收文件如何认证仍需联通对接。本地比赛使用至少两个不同范围的员工账号和一个管理员。</p>
+<h2 id="ch-00-8">5. 统计规则与状态</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>口径</th>
+<th>算法或展示规则</th>
+<th>典型误差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>学校、校址、业务档案</td>
+<td>学校按学校 ID 去重，在郑实体校址按物理 ID 去重，一校一址的业务关联单独编号</td>
+<td>两校共址应计两校一址。分公司负责数另算，不能用地图点推断签约</td>
+</tr>
+<tr>
+<td>设备差额</td>
+<td>实装数量 − 同期同类规划数量，保留正负号和可选备注</td>
+<td>规划 100、实际 94 显示 −6。超装不自动定性浪费，少装不等于漏装</td>
+</tr>
+<tr>
+<td>宿舍确认全覆盖占比</td>
+<td>选定学校、校区、月份、应服务宿舍范围及接入方式。分子仅数正式全覆盖，分母含部分、未覆盖和待核</td>
+<td>10 栋中全 6、部分 1、未 1、待核 2，显示 6/10 和四类清单，禁止显示 6/8</td>
+</tr>
+<tr>
+<td>缺少楼栋明细</td>
+<td>有明确应服务总栋数但缺部分楼号，缺口单列“待补楼栋”，待核名单中显示未配对数量。分母范围无依据或互相矛盾时先对账</td>
+<td>台账中宿舍总数未必等于联通应服务数。分母未知显示待核，确为 0 显示不适用</td>
+</tr>
+<tr>
+<td>业务月份</td>
+<td>本月可写，往月只读。新月没有业务值就标缺报。上期仅作带月份的参考</td>
+<td>不能将上期户数、本月页面刷新时间或校方新闻日期作为本月测量值</td>
+</tr>
+<tr>
+<td>来源与空值</td>
+<td>区分数值 0、缺报、待核、不适用、待裁决。正式验收状态与现场建议分别保存</td>
+<td>未报不是零。宽带户数不等于在线人数，设备数量不代表逐楼可用</td>
+</tr>
+</tbody></table>
+</div><p><strong>季度或跨月验收的建议处理。</strong> 依据正式验收表明确的生效范围判断选定月份。只有一次验收日期且未给有效期时，展示最近验收日期和当期待核状态，交联通确定有效期规则。不得默认为长期有效。</p>
+<h2 id="ch-00-9">6. 异常处理与验收重点</h2>
+<ul>
+<li>两份附件的相同学校与校区名称组合有四个差异字段。先确认别名、来源与统计月。同一月份才逐字段裁决。无冲突字段先入库，冲突保留现值，没有现值则待裁决。不同月份分别保存。</li>
+<li>同一个校址服务两所学校时只加载一次几何。切换学校后必须重新读取业务、覆盖和权限。快速切换校区不能被较慢的旧响应覆盖。</li>
+<li>另一人已修改同一字段时，界面保留本人的未提交内容，展示最新值和版本，重新确认后才能保存。审计与业务同时成功，恢复生成新版本。</li>
+<li>竞赛时使用明显标注的脱敏样本和隔离测试数据。未获得正式验收表前，可以演示模拟流程，不能给真实学校填入虚构覆盖结论。</li>
+</ul>
+<h2 id="ch-00-10">7. 开发前后分别要核实什么</h2>
+<p><strong>先开发可验证的部分。</strong> 用已知样表做导入预览，建立多校区和共址测试集，打通地图选校、设备差额、编辑刷新与受限登录。资料核查和建模同步推进。详见<a href="#ch-06">分阶段交付</a>。</p>
+<p><strong>真实验收还需补证。</strong> 联通提供权责清单、逐楼验收表格式与有效期口径、正式发布岗位、统计月和费用单位。数据团队复核在用校址、真实楼群布局、离线资产使用条件和校区别名。项目方若收到赛事硬性条款再更新验收表。</p>
+<p><strong>文档状态。</strong> 9 轮 27 问形成 28 项决策，以<a href="#ch-02">访谈记录</a>为准。技术和性能建议需在真实设备上验证。本文未将未提供的业务数值、未完成的模型或未执行的用例记为已完成。</p>
+</article>
+<article id="ch-01"><div class="kicker"><b>01</b><span>项目开发文档</span></div><h1>需求依据与冲突</h1>
+<p>核对日期为 2026-12-23。本文只记录能追溯到材料的事实及其局限。产品选项和访谈结论见<a href="#ch-00">项目开发文档</a>。文中的 A、B 是本次核对代号，不代表时间先后、审批顺序或优先级。</p>
+<h2 id="ch-01-1">1. 哪些是项目方直接要求</h2>
+<p>本次委托明确了郑州市高校、Web 一站式看台、数字化建模、点校查询、基于脱敏数据展示、联通员工可修改编辑。现有资料只是一部分。当前产出为需求访谈和开发文档，尚未约定真实投产范围。</p>
+<p>公开版保留业务需求、校验规则和样表结构。会议原文、内部链接、原始台账和业务明细仅在项目内部保管。</p>
+<h2 id="ch-01-2">2. 会议证据</h2>
+<p>本节依据会议文字记录和智能纪要整理，未核听原音频。会议讨论用于解释需求背景，最终范围以<a href="#ch-02">访谈决策</a>为准。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:504px"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>讨论时间</th>
+<th>业务意思</th>
+<th>如何验证或避免误读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M01</td>
+<td>00:08</td>
+<td>查学校联系人、责任分公司、人数</td>
+<td>联系人存在不同角色。查阅权限独立定义，学生人数的统计范围要核实</td>
+</tr>
+<tr>
+<td>M02</td>
+<td>00:49–01:48</td>
+<td>楼栋有无和网络覆盖是两个问题，担心遗漏宿舍</td>
+<td>行政楼数量为 0，不能推出网络未覆盖。只有楼栋数量不能点名哪栋缺网</td>
+</tr>
+<tr>
+<td>M03</td>
+<td>01:53</td>
+<td>强调对比最初设计量与实际安装量</td>
+<td>按同一校区、同类设备、同一统计期对照。差额不直接定性为故障</td>
+</tr>
+<tr>
+<td>M04</td>
+<td>02:09–02:36</td>
+<td>明确纠正为查学校名，可看明细或图表</td>
+<td>不引入学生姓名查询。饼图只适合互斥且分母明确的构成</td>
+</tr>
+<tr>
+<td>M05</td>
+<td>02:43–03:47</td>
+<td>俯瞰郑州，按区域找学校，搜索或点选后展开</td>
+<td>可验收两种入口是否指向同一档案。此处未约定所有学校都要实景三维</td>
+</tr>
+<tr>
+<td>M06</td>
+<td>03:49–04:45</td>
+<td>参会人说明校方通常不开放实时调用，提出每月固定提取</td>
+<td>目前没有已授权实时接口的证据。月度导入必须标出所属月份，页面刷新不等于数据实时采集</td>
+</tr>
+<tr>
+<td>M07</td>
+<td>04:53–05:10</td>
+<td>口述院校数出现改口，随后谈到多校区</td>
+<td>校数、校区数、联通负责数、已填报数需要分别统计，不能将约数当分母</td>
+</tr>
+<tr>
+<td>M08</td>
+<td>05:11–结束</td>
+<td>设想后续整表导入，认可手机可看的网页</td>
+<td>没有确定自动同步、平台类型、手机写权限或线上覆盖策略</td>
+</tr>
+</tbody></table>
+</div><h2 id="ch-01-3">3. 两份样表能验证什么</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>代号</th>
+<th>工作表及区域</th>
+<th>核对结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>工作表「高校台账」A1:AZ4</td>
+<td>表头 3 行，52 个具名字段，1 行数据。M3、O3 同名为「对应分公司」，该行两列值相同</td>
+</tr>
+<tr>
+<td>B</td>
+<td>工作表「高校台账」A1:AY7</td>
+<td>表头 3 行，51 个具名字段，4 行数据。对应分公司只出现一次，存在一校两个校区</td>
+</tr>
+<tr>
+<td>A 与 B</td>
+<td>B、C 列做原文组合匹配，只作本次样本比对</td>
+<td>合并前 5 行，学校名称去重 3 个，学校与校区组合 4 个。A 表第 4 行与 B 表第 4 行同校同区。不能以各自序号作为跨表主键</td>
+</tr>
+</tbody></table>
+</div><p>读表时排除尾部仅有格式的空行、空列，无公式。按 A 的 O 列仅作重复列检查，其余字段与 B 依次对齐，去掉首尾空格后逐项比较相同名称组合。下面是全部差异，不公开业务值。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:504px"><table>
+<thead>
+<tr>
+<th>业务字段</th>
+<th>A 的位置</th>
+<th>B 的位置</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>在校生人数</td>
+<td>N4</td>
+<td>N4</td>
+<td>汇总分母可能改变，需核实统计期和学校／校区口径</td>
+</tr>
+<tr>
+<td>校园网宽带用户数（户）</td>
+<td>AS4</td>
+<td>AR4</td>
+<td>用户数与人数单位不同，不能直接推导学生使用率</td>
+</tr>
+<tr>
+<td>5G 专网</td>
+<td>AV4</td>
+<td>AU4</td>
+<td>有无状态相反，不能靠取较大值解决</td>
+</tr>
+<tr>
+<td>电费</td>
+<td>AZ4</td>
+<td>AY4</td>
+<td>数值不同，原表单位书写为「度/元」，禁止默认为「元/度」</td>
+</tr>
+</tbody></table>
+</div><p>两份表均没有明确的业务统计月。可能涉及脱敏扰动、资料更正、时期变化等，现有证据无法区分。文件名中的日期及下载副本序号都不能决定哪一值有效。正式导入前先指定来源与月份，若属同月同对象才作冲突处理。</p>
+<h2 id="ch-01-4">4. 建模和业务数据之间的空白</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>现有依据</th>
+<th>仍需的数据或决定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>能否全城搜索和点选</td>
+<td>有校名和校区名样例，可以建立学校候选底册</td>
+<td>在郑校区清单、别名、地址、点位与坐标系、核验来源。缺地理位置仍可检索</td>
+</tr>
+<tr>
+<td>能否还原每栋楼</td>
+<td>仅有按用途汇总的栋数或场所数</td>
+<td>楼栋清单、标识、位置，真实三维还需轮廓、高度或可用模型、来源与使用范围</td>
+</tr>
+<tr>
+<td>能否标出未覆盖宿舍</td>
+<td>会议有需求，样表无逐楼状态</td>
+<td>D26 明确需要联通正式逐栋验收表。现有两份均不具备逐楼验收依据</td>
+</tr>
+<tr>
+<td>能否显示在线人数或实时负载</td>
+<td>表中有宽带用户数、上联带宽</td>
+<td>未取得在线活动、流量时序或经授权接口。不可用存量户数代替在线人数</td>
+</tr>
+<tr>
+<td>员工编辑后，下一次导入谁优先</td>
+<td>用户要求可编辑，会议希望整表导入</td>
+<td>已由访谈 D08–D10、D23、D26–D27 确定，普通台账和正式覆盖分开处理</td>
+</tr>
+</tbody></table>
+</div><p><strong>最小反例</strong>　某校报了 3 栋宿舍、装了若干 AP。即使设备实装恰等于规划，仍可能有一栋没有覆盖。缺少逐楼明细时，应写“宿舍 3 栋，覆盖情况待核实”。这个反例是产品测试设定，不是对附件中任何学校的判断。</p>
+</article>
+<article id="ch-02"><div class="kicker"><b>02</b><span>项目开发文档</span></div><h1>访谈决策记录</h1>
+<p>按 <a href="https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling/SKILL.md" target="_blank" rel="noreferrer noopener">grill-me 的访谈方法</a> 依赖顺序分轮确认。推荐项只有经项目方选择后才成为决定。每组答复同步更新<a href="#ch-00">项目开发文档</a>。</p>
+<h2 id="ch-02-1">第一轮　范围与主线　已答</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>项目方选择</th>
+<th>对应决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q1 全郑州怎么数</td>
+<td>含异地高校的在郑实体校区，联通服务范围另标，学校单独去重</td>
+<td>D01</td>
+</tr>
+<tr>
+<td>Q2 没有台账的学校至少展示什么</td>
+<td>全市俯瞰、各校区可点击档案、所有校区有可辨认三维楼群，缺少资料先从公开网络调查，含业务数据</td>
+<td>D02、D03</td>
+</tr>
+<tr>
+<td>Q3 哪个场景不可失败</td>
+<td>员工查指定校区，核对规划与实际安装差额，编辑台账，刷新后验证</td>
+<td>D04</td>
+</tr>
+</tbody></table>
+</div><p><strong>已排除</strong>　仅对重点校区建楼的方案不符合要求。对缺失数据只展示占位而不主动查找也不符合要求。</p>
+<h2 id="ch-02-2">第二轮　三维与证据　已答</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>项目方选择</th>
+<th>对应决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q4 缺少实测楼高怎么办</td>
+<td>真实布局、保留识别点，楼高可估并标注，无布局列为未完成</td>
+<td>D05</td>
+</tr>
+<tr>
+<td>Q5 公开数据什么情况下可用于正式统计</td>
+<td>附来源，员工核实校区、月份和含义后才纳入。未找到则待核</td>
+<td>D06</td>
+</tr>
+<tr>
+<td>Q6 校区点楼能做什么</td>
+<td>看楼名、用途、覆盖状态，逐楼补录，未知显示待核。补录规则见 D26</td>
+<td>D07</td>
+</tr>
+</tbody></table>
+</div><p><strong>边界</strong>　允许估计仅针对楼高。不得推测楼栋位置、网络覆盖、设备安装量或联通服务关系。</p>
+<h2 id="ch-02-3">第三轮　编辑权限与月报冲突　已答</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>项目方选择</th>
+<th>对应决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q7 跨分公司查改</td>
+<td>全市脱敏可查，限本人负责范围编辑，管理员可跨区维护</td>
+<td>D08</td>
+</tr>
+<tr>
+<td>Q8 改数多久生效</td>
+<td>普通业务授权保存立即生效，记录新旧值、操作人、时间，可恢复。正式覆盖见 D26</td>
+<td>D09</td>
+</tr>
+<tr>
+<td>Q9 月表与人工值冲突</td>
+<td>指定统计月、逐项预览、无冲突项先入库、冲突项保留现值待裁决</td>
+<td>D10</td>
+</tr>
+</tbody></table>
+</div><p><strong>反例</strong>　两个此前都不存在的值在同一批次互相矛盾时，没有可保留的旧值。建议保持待裁决，允许同校区其他无冲突字段先发布。文件名后缀不决定优先级。</p>
+<h2 id="ch-02-4">第四轮　楼栋覆盖与设备差额　已答</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>项目方选择</th>
+<th>对应决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q10 哪种覆盖</td>
+<td>联通负责的校园网可用，有线和 Wi-Fi 分开，手机信号另列</td>
+<td>D11</td>
+</tr>
+<tr>
+<td>Q11 如何显示待核楼栋</td>
+<td>6/10，部分 1、未覆盖 1、待核 2，能进入名单</td>
+<td>D12</td>
+</tr>
+<tr>
+<td>Q12 如何看超出规划</td>
+<td>逐设备显示实装减规划，允许补原因，不自动定性</td>
+<td>D13</td>
+</tr>
+</tbody></table>
+</div><p><strong>反例</strong>　一栋楼有手机 5G 信号但 Wi-Fi 状态未知，Wi-Fi 仍显示待核。有线覆盖结论也不能代填 Wi-Fi。</p>
+<h2 id="ch-02-5">第五轮　比赛与移动端　已答</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>项目方选择</th>
+<th>对应决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q13 比赛时仍有真实布局缺口</td>
+<td>全市建档，有依据的全建，缺失逐项披露，主流程可演示</td>
+<td>D14</td>
+</tr>
+<tr>
+<td>Q14 断公网</td>
+<td>一台电脑本地前后端和地图，同一局域网手机接入</td>
+<td>D15</td>
+</tr>
+<tr>
+<td>Q15 手机能做什么</td>
+<td>看校区、查楼、补录覆盖建议，批量导入与裁决在电脑</td>
+<td>D16</td>
+</tr>
+</tbody></table>
+</div><p><strong>边界</strong>　同一局域网仍需手机到电脑的网络通路。手机失去全部连接时独立写入、恢复后再同步尚未提出。公开列明进度指看台内可见，不代表授权向公网发布。</p>
+<h2 id="ch-02-6">第六轮　共址、纠错与登录　已答</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>项目方选择</th>
+<th>对应决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q16 成人、共址与在建怎么数</td>
+<td>全部纳入核查，只统计经核实在郑办学的实体校址，共址复用场景、分开业务</td>
+<td>D17</td>
+</tr>
+<tr>
+<td>Q17 谁能改动别名、点位与模型</td>
+<td>员工按范围提报，管理员确认，常规业务编辑不受影响</td>
+<td>D18</td>
+</tr>
+<tr>
+<td>Q18 断公网时如何鉴权</td>
+<td>本地登录，两名不同职责范围员工与管理员，服务端校验，演示隔离</td>
+<td>D19</td>
+</tr>
+</tbody></table>
+</div><p><strong>结构影响</strong>　学校与物理地点是多对多。业务使用学校与校址的关联标识，几何使用校址标识。不得仅因地理位置一样就把两校的业务和权限合并。</p>
+<h2 id="ch-02-7">第七轮　看台交互　已答</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>项目方选择</th>
+<th>对应决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q19 城市首页</td>
+<td>三维俯瞰图、搜索、片区筛选、少量关键数字、点校侧栏</td>
+<td>D20</td>
+</tr>
+<tr>
+<td>Q20 一校多区如何选</td>
+<td>同时高亮，以地址、分公司、月份区分，选定后飞入</td>
+<td>D21</td>
+</tr>
+<tr>
+<td>Q21 校区首屏</td>
+<td>楼群旁直接展示责任、月份、设备差额、宿舍覆盖和编辑</td>
+<td>D22</td>
+</tr>
+</tbody></table>
+</div><p><strong>反例</strong>　“龙子湖”可能是区域或校区名。搜索结果应附带学校，不应默认打开第一个命中项。</p>
+<h2 id="ch-02-8">第八轮　时效与赛事约束　已答</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>项目方选择</th>
+<th>对应决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q22 跨月</td>
+<td>本月可改，历史只读，管理员留理由更正，新月不带上月业务量</td>
+<td>D23</td>
+</tr>
+<tr>
+<td>Q23 AI 是否必选</td>
+<td>尚未确认，首版聚焦三维查询与维护，规则提示即可</td>
+<td>D24</td>
+</tr>
+<tr>
+<td>Q24 工期与技术限制</td>
+<td>按顺序和验收条件编排，不假设日期、时长或必用技术</td>
+<td>D25</td>
+</tr>
+</tbody></table>
+</div><p><strong>验收含义</strong>　规则提示必须给出触发条件和依据。未看到竞赛正式规则，不能断言主办方没有额外要求。</p>
+<h2 id="ch-02-9">第九轮　正式覆盖结论与访谈收口　已答</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>项目方选择</th>
+<th>对应决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q25 哪种依据能正式定性一栋楼</td>
+<td>按联通正式验收表逐栋导入。员工只能提交核验建议</td>
+<td>D26</td>
+</tr>
+<tr>
+<td>Q26 谁导入与裁决</td>
+<td>员工可在责任内预览和导入，管理员负责跨区批次及冲突，保留依据</td>
+<td>D27</td>
+</tr>
+<tr>
+<td>Q27 是否作为开发基线</td>
+<td>确认，整理交给开发的正式文档。未验证的实施选型标为建议</td>
+<td>D28</td>
+</tr>
+</tbody></table>
+</div><p><strong>以本轮修订为准。</strong> D07、D16 的“补录覆盖”具体指补录核验建议。D09 的普通业务保存立即生效不包括正式楼栋覆盖。D06 允许人工核实公开业务资料，但正式覆盖仍须有验收表。D27 的普通月表导入权不得用于绕过 D26。建议管理员发布正式验收批次，具体验收表模板和发布账号由联通对接时核实。</p>
+<p><strong>版本记录</strong>　2026-12-23，9 轮 27 问，形成 D01–D28。第一轮 Q2 同时确定建模范围和资料补全方式，因此决策数比问题数多 1。</p>
+</article>
+<article id="ch-03"><div class="kicker"><b>03</b><span>项目开发文档</span></div><h1>台账导入字典与校验</h1>
+<p>配套<a href="#ch-00">项目开发文档</a>和<a href="#ch-01">来源核对</a>。本页为接口设计建议，列名和位置已核对。A 有 52 个具名列，B 有 51 个，统一为 51 个逻辑字段，含 1 个源序号。字段名供开发对接，不表示库表已经创建。</p>
+<h2 id="ch-03-1">1. 先识别表头，再读数据</h2>
+<ol>
+<li>选择「高校台账」，读取前三行的合并区域和原文。仅在合并区域内展开上级标题，不向右无限填充。A 的 BA、B 的 AZ 是空白尾列。</li>
+<li>对照「一级分区、二级设计或实装、三级字段、所属角色」识别。联系方式分别跟随校园经理、维护人、校方联系人。区分靠上层标题，禁止简单按第 3 行转成键值对。</li>
+<li>A 的 M 和 O 先保留原始位置。两值一致只写一次，一空一有则提示并保留非空，两值相异挂为同字段冲突。新模板发生结构变动时要求人工映射确认，不沿用旧位置。</li>
+<li>只处理第 4 行起非空数据。缺学校或校区、无法唯一匹配时阻断该行，允许其他合法行继续。跨区批次只允许管理员处理，普通员工不得查看越权明细或提交该批次。跳过仅有样式的空行。未知列列入预览，未经确认不发布。</li>
+<li>导入批次须指定统计月并确认该月有依据。历史月份不明的样本放在独立演示批次，不凭文件名填真实月份。</li>
+</ol>
+<h2 id="ch-03-2">2. 逐列对应</h2>
+<div class="scroll dict" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:630px"><table>
+<thead>
+<tr>
+<th>A 列</th>
+<th>B 列</th>
+<th>第三行字段</th>
+<th>建议导入键</th>
+<th>解释和校验</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>A</td>
+<td>序号</td>
+<td><code>source_row_no</code></td>
+<td>源序号，仅定位，不作业务键</td>
+</tr>
+<tr>
+<td>B</td>
+<td>B</td>
+<td>学校</td>
+<td><code>school_name</code></td>
+<td>原校名留存，按学校标识码与别名库匹配</td>
+</tr>
+<tr>
+<td>C</td>
+<td>C</td>
+<td>校区名称</td>
+<td><code>campus_name</code></td>
+<td>在该校范围内查别名，命中多个或零个转人工</td>
+</tr>
+<tr>
+<td>D</td>
+<td>D</td>
+<td>学校类别</td>
+<td><code>school_category</code></td>
+<td>原始枚举，与教育部办学层次分列</td>
+</tr>
+<tr>
+<td>E</td>
+<td>E</td>
+<td>归属部门</td>
+<td><code>owner_department</code></td>
+<td>组织字典匹配，禁止按上传内容直接授予权限</td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td>归属网格</td>
+<td><code>owner_grid</code></td>
+<td>仅业务快照，与分公司分列，不授予权限</td>
+</tr>
+<tr>
+<td>G</td>
+<td>G</td>
+<td>校园经理</td>
+<td><code>manager_name</code></td>
+<td>脱敏文本，不反推人名</td>
+</tr>
+<tr>
+<td>H</td>
+<td>H</td>
+<td>联系方式</td>
+<td><code>manager_contact</code></td>
+<td>校园经理，脱敏文本</td>
+</tr>
+<tr>
+<td>I</td>
+<td>I</td>
+<td>校园网维护人</td>
+<td><code>maintainer_name</code></td>
+<td>脱敏文本</td>
+</tr>
+<tr>
+<td>J</td>
+<td>J</td>
+<td>联系方式</td>
+<td><code>maintainer_contact</code></td>
+<td>校园网维护人，脱敏文本</td>
+</tr>
+<tr>
+<td>K</td>
+<td>K</td>
+<td>高校信息中心/信息科联系人</td>
+<td><code>school_it_name</code></td>
+<td>脱敏文本</td>
+</tr>
+<tr>
+<td>L</td>
+<td>L</td>
+<td>联系方式</td>
+<td><code>school_it_contact</code></td>
+<td>校方信息科，脱敏文本</td>
+</tr>
+<tr>
+<td>M、O</td>
+<td>M</td>
+<td>对应分公司</td>
+<td><code>branch</code></td>
+<td>A 的 M 与 O 同名，先判冲突再合并，不能更改实际授权</td>
+</tr>
+<tr>
+<td>N</td>
+<td>N</td>
+<td>在校生人数</td>
+<td><code>student_count</code></td>
+<td>人，非负整数，须确认校级或校区级</td>
+</tr>
+<tr>
+<td>P</td>
+<td>O</td>
+<td>宿舍楼</td>
+<td><code>dorm_count</code></td>
+<td>栋，接受非负整数或整数带单位，非覆盖量</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>P</td>
+<td>教学楼</td>
+<td><code>teaching_count</code></td>
+<td>栋，接受非负整数或整数带单位，非覆盖量</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Q</td>
+<td>办公楼</td>
+<td><code>office_count</code></td>
+<td>栋，接受非负整数或整数带单位，非覆盖量</td>
+</tr>
+<tr>
+<td>S</td>
+<td>R</td>
+<td>行政楼</td>
+<td><code>admin_count</code></td>
+<td>栋，接受非负整数或整数带单位，非覆盖量</td>
+</tr>
+<tr>
+<td>T</td>
+<td>S</td>
+<td>综合楼</td>
+<td><code>mixed_count</code></td>
+<td>栋，接受非负整数或整数带单位，非覆盖量</td>
+</tr>
+<tr>
+<td>U</td>
+<td>T</td>
+<td>图书馆</td>
+<td><code>library_count</code></td>
+<td>栋，接受非负整数或整数带单位，非覆盖量</td>
+</tr>
+<tr>
+<td>V</td>
+<td>U</td>
+<td>体育场</td>
+<td><code>stadium_count</code></td>
+<td>个，接受非负整数或整数带单位，非覆盖量</td>
+</tr>
+<tr>
+<td>W</td>
+<td>V</td>
+<td>餐厅</td>
+<td><code>canteen_count</code></td>
+<td>栋，接受非负整数或整数带单位，非覆盖量</td>
+</tr>
+<tr>
+<td>X</td>
+<td>W</td>
+<td>上联局向</td>
+<td><code>uplink_direction</code></td>
+<td>受限文本，演示仅脱敏摘要</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>X</td>
+<td>上联电路</td>
+<td><code>uplink_circuit</code></td>
+<td>保持掩码，不以掩码匹配真实线路</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Y</td>
+<td>上联电路带宽</td>
+<td><code>uplink_bandwidth</code></td>
+<td>原值和单位并存，确认单位后再换算，非实时吞吐量</td>
+</tr>
+<tr>
+<td>AA</td>
+<td>Z</td>
+<td>AP维护数量（个）</td>
+<td><code>plan_ap</code></td>
+<td>设计规划，个，非负整数</td>
+</tr>
+<tr>
+<td>AB</td>
+<td>AA</td>
+<td>ONU维护数量（个）</td>
+<td><code>plan_onu</code></td>
+<td>设计规划，个，非负整数</td>
+</tr>
+<tr>
+<td>AC</td>
+<td>AB</td>
+<td>交换机维护数量（个）</td>
+<td><code>plan_switch</code></td>
+<td>设计规划，个，非负整数</td>
+</tr>
+<tr>
+<td>AD</td>
+<td>AC</td>
+<td>AC维护数量（个）</td>
+<td><code>plan_ac</code></td>
+<td>设计规划，个，非负整数</td>
+</tr>
+<tr>
+<td>AE</td>
+<td>AD</td>
+<td>出口网关（个）</td>
+<td><code>plan_gateway</code></td>
+<td>设计规划，个，非负整数</td>
+</tr>
+<tr>
+<td>AF</td>
+<td>AE</td>
+<td>BRAS（个）</td>
+<td><code>plan_bras</code></td>
+<td>设计规划，个，非负整数</td>
+</tr>
+<tr>
+<td>AG</td>
+<td>AF</td>
+<td>防火墙（个）</td>
+<td><code>plan_firewall</code></td>
+<td>设计规划，个，非负整数</td>
+</tr>
+<tr>
+<td>AH</td>
+<td>AG</td>
+<td>服务器（个）</td>
+<td><code>plan_server</code></td>
+<td>设计规划，个，非负整数</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>AH</td>
+<td>AP维护数量（个）</td>
+<td><code>installed_ap</code></td>
+<td>实际安装，个，非负整数</td>
+</tr>
+<tr>
+<td>AJ</td>
+<td>AI</td>
+<td>ONU维护数量（个）</td>
+<td><code>installed_onu</code></td>
+<td>实际安装，个，非负整数</td>
+</tr>
+<tr>
+<td>AK</td>
+<td>AJ</td>
+<td>交换机维护数量（个）</td>
+<td><code>installed_switch</code></td>
+<td>实际安装，个，非负整数</td>
+</tr>
+<tr>
+<td>AL</td>
+<td>AK</td>
+<td>AC维护数量（个）</td>
+<td><code>installed_ac</code></td>
+<td>实际安装，个，非负整数</td>
+</tr>
+<tr>
+<td>AM</td>
+<td>AL</td>
+<td>出口网关（个）</td>
+<td><code>installed_gateway</code></td>
+<td>实际安装，个，非负整数</td>
+</tr>
+<tr>
+<td>AN</td>
+<td>AM</td>
+<td>BRAS（个）</td>
+<td><code>installed_bras</code></td>
+<td>实际安装，个，非负整数</td>
+</tr>
+<tr>
+<td>AO</td>
+<td>AN</td>
+<td>防火墙（个）</td>
+<td><code>installed_firewall</code></td>
+<td>实际安装，个，非负整数</td>
+</tr>
+<tr>
+<td>AP</td>
+<td>AO</td>
+<td>服务器（个）</td>
+<td><code>installed_server</code></td>
+<td>实际安装，个，非负整数</td>
+</tr>
+<tr>
+<td>AQ</td>
+<td>AP</td>
+<td>固话数量（个）</td>
+<td><code>landline_count</code></td>
+<td>实装，个，无对应规划列</td>
+</tr>
+<tr>
+<td>AR</td>
+<td>AQ</td>
+<td>有线宽带数量（个）</td>
+<td><code>wired_count</code></td>
+<td>实装，个，不与用户数混用</td>
+</tr>
+<tr>
+<td>AS</td>
+<td>AR</td>
+<td>校园网宽带用户数（户）</td>
+<td><code>broadband_accounts</code></td>
+<td>户，非负整数，非实时在线人数</td>
+</tr>
+<tr>
+<td>AT</td>
+<td>AS</td>
+<td>一级认证</td>
+<td><code>auth_1</code></td>
+<td>分类描述，演示仅展示获准摘要</td>
+</tr>
+<tr>
+<td>AU</td>
+<td>AT</td>
+<td>二级认证</td>
+<td><code>auth_2</code></td>
+<td>分类描述，不能被一级覆盖</td>
+</tr>
+<tr>
+<td>AV</td>
+<td>AU</td>
+<td>5G专网</td>
+<td><code>private_5g</code></td>
+<td>有、无、待核，5G 信号覆盖不能代填</td>
+</tr>
+<tr>
+<td>AW</td>
+<td>AV</td>
+<td>宏基站</td>
+<td><code>macro_station</code></td>
+<td>保留复合文本，分代际解析，歧义交人工</td>
+</tr>
+<tr>
+<td>AX</td>
+<td>AW</td>
+<td>室分</td>
+<td><code>indoor_distribution</code></td>
+<td>保留复合文本，缺一代际不自动记 0</td>
+</tr>
+<tr>
+<td>AY</td>
+<td>AX</td>
+<td>单个租金</td>
+<td><code>rent_per_unit</code></td>
+<td>保留金额、币种、原量级及租期，缺周期不年化</td>
+</tr>
+<tr>
+<td>AZ</td>
+<td>AY</td>
+<td>电费</td>
+<td><code>electricity</code></td>
+<td>保留原始值及单位方向，待确认再计算</td>
+</tr>
+</tbody></table>
+</div><h2 id="ch-03-3">3. 识别、合并与复核</h2>
+<ul>
+<li><strong>对象匹配。</strong> 从学校标识码或唯一标准校名开始，在该校内匹配校区。保留原全称和来源定位，不做粗暴去后缀或跨校同名匹配。校名命中不等于校区位置已经核准。</li>
+<li><strong>字段状态。</strong> 区分未提供、已知数值（含 0）、不适用、待核、待裁决。导入空白默认不覆盖旧值。主动清空需专门的清空动作、理由及记录。不同格式的零按单位校验后等价。</li>
+<li><strong>值冲突。</strong> 先在批内按业务对象、统计月、指标和适用范围分组，对归一化后的值集合去重，再与当前有效版本比较。新值缺失跳过，同值不写，有值冲突入队。首次导入同一字段出现两个相异值且无旧值，两候选都保留，页面显示待裁决。不能先落第一份使其成为事实。</li>
+<li><strong>并发。</strong> 每个待写项携带预览时版本，确认导入时再验权限和版本。预览后发生人工修改的字段转冲突，其余独立字段可继续。身份相关字段未解决时，不把数据挂到猜测的校区。</li>
+<li><strong>重复导入。</strong> 按文件摘要、统计月、目标范围及映射版本识别重试。同一确认请求返回原批次结果。更正值通过新批次或受控修订保留前后版本。</li>
+<li><strong>跨月。</strong> 新月份独立建档，前月记录可对照。未上报字段标本月缺报，可附上期参考及其月份，禁止悄悄沿用上期值。学校身份、地点与历月业务量分表保存。</li>
+<li><strong>衍生指标。</strong> 按校区、月、设备类别配对。仅 8 类有两端数量，固话和有线宽带不补规划值。项目规划版本须可追溯，不能让本月改动重写历史对照。户数除以学生人数不作为默认渗透率。</li>
+<li><strong>新增信息。</strong> 两表都没有可直接确定的统计月、在郑地点坐标、逐楼标识、楼栋覆盖结论、核验时间或楼高。新增校区、楼栋和覆盖核验应有独立入口。普通月表不得写正式楼栋覆盖。</li>
+</ul>
+<h2 id="ch-03-4">4. 样表回放基准</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>测试</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单独预览 A</td>
+<td>识别重复分公司同值，1 行，逻辑字段 51 个，计划与实装互不覆盖</td>
+</tr>
+<tr>
+<td>单独预览 B</td>
+<td>4 行，3 个学校名称，4 个校区名称，一校可展开两个校区</td>
+</tr>
+<tr>
+<td>仅预置章程校区名，不设别名，用 B 预览</td>
+<td>去掉规范校名前缀后只有 1 个直接匹配，其他 3 个需暂存核认。未认定的行不能发布</td>
+</tr>
+<tr>
+<td>已预置并确认全部校区映射，同一测试月份月度值为空，A 与 B 同批预览</td>
+<td>5 行来源对应 4 个学校与校区组合。相同组合中 N、AR、AU、AY（按 B 定位）四项待裁决，其他无争议且校验通过的字段可以写入</td>
+</tr>
+<tr>
+<td>映射已确认，A 和 B 归入不同且有依据的月份</td>
+<td>不将不同月份之间的变化当成同月冲突，差异可追踪</td>
+</tr>
+<tr>
+<td>将 A 的两个分公司改成两个不同测试值</td>
+<td>报出 M 与 O 的冲突，不自动更改管理权限。仅用于测试副本，原文件不动</td>
+</tr>
+<tr>
+<td>表头上级丢失却出现两列同名 AP</td>
+<td>停止这组字段的自动映射，提供两列位置和人工确认入口</td>
+</tr>
+</tbody></table>
+</div><h2 id="ch-03-5">5. 正式逐栋验收表是独立的导入类型</h2>
+<p><strong>已确认的约束。</strong> 只有联通正式验收表能产生正式覆盖状态。一般月表、员工建议、公开网页都不得直接转成正式覆盖。现有两份附件均缺此类数据。以下是等待拿到验收表实样后核对的最小字段建议，不代表联通已经采用这个模板。</p>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>信息组</th>
+<th>建议必备内容</th>
+<th>失败处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>验收身份</td>
+<td>验收单号、版本、来源文件、签发或核验依据、原始行号</td>
+<td>无法确认属于正式验收材料时拒绝发布，改文件名无效</td>
+</tr>
+<tr>
+<td>归属</td>
+<td>学校、校区、校址、楼栋的稳定标识或已核别名，联通服务归属</td>
+<td>同址多校须确认业务范围。错误或歧义行暂存</td>
+</tr>
+<tr>
+<td>范围</td>
+<td>应服务楼层或区域、接入方式、正式结论</td>
+<td>只写“全校覆盖”不可拆楼。手机信号不得作为有线或 Wi-Fi 验收</td>
+</tr>
+<tr>
+<td>时点</td>
+<td>验收日期、生效范围、统计月，必要时失效或替代关系</td>
+<td>发布日不代替事实月。未明确跨月有效期的记录仅作有日期的历史参考</td>
+</tr>
+<tr>
+<td>修订</td>
+<td>原记录、变更依据、修订人、修订日期</td>
+<td>同楼同月同方式结论相异，保留现值并待裁决。只能采用可核验的正式依据</td>
+</tr>
+</tbody></table>
+</div><p>建议由管理员在专门入口复核并发布。员工可提交现场建议并追踪结果，建议的受理、驳回或关闭均不触发正式状态变化。若验收表正式修正，重新导入经核实的版本并关联原记录。历史更正须同时通过管理员理由校验。演示可用有明显“模拟验收表”标记的隔离测试数据，严禁混入正式统计。</p>
+<p>月表测试来自样本回放设计，逐楼验收表字段为待对接建议。尚未实现上传服务、正式写库或回滚功能。</p>
+</article>
+<article id="ch-04"><div class="kicker"><b>04</b><span>项目开发文档</span></div><h1>校址核验与三维建模</h1>
+<p><strong>验收对象是校址。</strong> 搜索按学校和校区，地图及楼群按物理校址，业务按学校与校址的关联分别保存。建模完成数、能点开的档案数、联通已服务数、已有月报数分开显示。</p>
+<h2 id="ch-04-1">1. 从哪里找全市高校</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>证据</th>
+<th>本轮核对结果</th>
+<th>使用方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://hudong.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/t20260618_1441074.html" target="_blank" rel="noreferrer noopener">教育部全国高等学校名单</a>及<a href="https://hudong.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618416094865984.xls" target="_blank" rel="noreferrer noopener">普通高校附件</a>，截至 2026-06-17</td>
+<td>所在地为郑州市，按学校标识码去重 73 所，其中本科 30、专科 43</td>
+<td>校级种子库。跨市办学校址会漏，学校驻地在郑也可能有外市校区</td>
+</tr>
+<tr>
+<td><a href="docs/reference/郑州高校候选底册.csv">普通高校候选底册</a></td>
+<td>上述 73 所加 3 所已找到在郑校区证据的跨市高校，合计 76 条学校记录</td>
+<td>保留教育部行号及官方链接，含在郑校区示例，仍需穷尽核查</td>
+</tr>
+<tr>
+<td><a href="https://hudong.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/W020260618307096079727.xls" target="_blank" rel="noreferrer noopener">成人高校附件</a>及<a href="docs/reference/郑州成人高校待核.csv">成人高校待核表</a></td>
+<td>原表无所在地栏，河南段 10 所中查到 4 条在郑线索，依据强弱不同</td>
+<td>办学、合署办公及历史联系地址分开复核，不直接增加校址数</td>
+</tr>
+<tr>
+<td><a href="https://zzjy.zhengzhou.gov.cn/tjnb/9951508.jhtml" target="_blank" rel="noreferrer noopener">郑州市教育局 2025 年统计公报</a>，2026-03-19 发布</td>
+<td>驻郑普通、职业高校 75 所，独立设置成人高校 4 所</td>
+<td>用作不同年度、不同统计口径的交叉检查，无法直接给出在用物理校址分母</td>
+</tr>
+</tbody></table>
+</div><p><strong>发布前必须完成一次对账。</strong> 对普通、职业、成人等候选逐校查最新章程和办学地址，反向检索异地高校在郑校区，叠加联通已有站点清单，核实新旧校名与迁建状态。输出候选清单版本、纳入记录、排除理由、待核地点和复核日期。仍有范围未查清时展示“已核实 X 处，另有 Y 条线索待核”，禁止宣称已覆盖全郑州。X 是物理校址，Y 是线索，不能直接相加。</p>
+<h3 id="ch-04-2">三个容易犯错的例子</h3>
+<ul>
+<li><a href="https://job.henu.edu.cn/module/school_profile/nid-2368" target="_blank" rel="noreferrer noopener">河南大学</a>教育部所在地为开封，郑州龙子湖校区应核入，明伦和金明不进入郑州地图。<a href="https://www.hnwlxy.edu.cn/xxgk1/xxjj.htm" target="_blank" rel="noreferrer noopener">河南物流职业学院</a>和<a href="https://zsjyc.henz.edu.cn/info/1033/1662.htm" target="_blank" rel="noreferrer noopener">河南女子职业学院</a>也有跨市办学线索。</li>
+<li><a href="https://www.ncwu.edu.cn/" target="_blank" rel="noreferrer noopener">华北水利水电大学</a>的花园和龙子湖校区在郑州，江淮校区在信阳。不能把学校名下的所有校区一次纳入。</li>
+<li><a href="https://xysxx.zfcg.henan.gov.cn/henan/content?channelCode=H600101&amp;infoId=2018078" target="_blank" rel="noreferrer noopener">河南开放大学与郑州信息科技职业学院采购资料</a>共同列名两个校区。核实是否共址后决定场景复用。<a href="https://jxjy.haut.edu.cn/zgdx/xyjj.htm" target="_blank" rel="noreferrer noopener">合署办公</a>本身不足以证明有独立的实体教学场地。</li>
+</ul>
+<h2 id="ch-04-3">2. 实际试查结果</h2>
+<p>这部分是校方公开线索，不能据此推断联通客户、合同、设备或覆盖情况。下列三份招生章程共列 8 个办学地点，尚未完成坐标校验和逐栋测绘。</p>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>公开院校</th>
+<th>校区及可核地址</th>
+<th>资料缺口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://zs.zzut.edu.cn/info/1133/2790.htm" target="_blank" rel="noreferrer noopener">郑州工程技术学院 2026 年招生章程第五条</a></td>
+<td>英才在英才街 18 号，金河在金河路 66 号，航海在京广南路 1 号，龙子湖在王新街 9 号</td>
+<td><a href="https://www.zzut.edu.cn/xxgk1/xxjj1.htm" target="_blank" rel="noreferrer noopener">学校简介</a>曾列航空港新校区在建，另查投用情况。未明确“主校区”对应地址前不能自动绑定</td>
+</tr>
+<tr>
+<td><a href="https://zs.hwec.edu.cn/info/1163/2294.htm" target="_blank" rel="noreferrer noopener">河南水利与环境职业学院 2026 年章程第二条</a></td>
+<td>花园路在金水区花园路 136 号，航空港在梅河路 266 号</td>
+<td><a href="https://www.hwec.edu.cn/xywh/xyfg.htm" target="_blank" rel="noreferrer noopener">校方全景入口</a>可用于人工参考。行政区名与校区名不能直接等同</td>
+</tr>
+<tr>
+<td><a href="https://www.hnisvc.edu.cn/zsxx/info/1044/4466.htm" target="_blank" rel="noreferrer noopener">河南信息统计职业学院 2026 年章程第五条</a></td>
+<td>金水在鑫苑路 5 号，白沙在金龙路 276 号</td>
+<td>“鑫苑路”是金水校区的地址线索，匹配仍待管理员确认。<a href="https://www.zhengdong.gov.cn/tzgg/7824824.jhtml" target="_blank" rel="noreferrer noopener">新校区规划资料</a>不能代替竣工现状</td>
+</tr>
+</tbody></table>
+</div><p><strong>校区别名处理。</strong> 在所属学校内匹配公开的标准校区名。不能直接匹配的名称按“显示原名及候选地址 → 员工提报 → 管理员认定 → 保存来源限定的别名 → 重跑预览”处理。同名校区不能跨校复用映射。无映射时保留暂存记录，避免错误落点。</p>
+<h2 id="ch-04-4">3. 三维建模的证据标准</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:504px"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>至少需要</th>
+<th>可以接受</th>
+<th>不能接受</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>校址</td>
+<td>规范名、地址、所在市、坐标、源坐标系、来源链接、核验人和日期</td>
+<td>名单先行，未定位项放在搜索结果中</td>
+<td>用区中心或随机偏移作为校址</td>
+</tr>
+<tr>
+<td>布局</td>
+<td>有使用依据的总平面、可靠建筑轮廓或经核实的实景资料，标明方位、范围和时点</td>
+<td>有真实布局但缺高度时做拉伸体块</td>
+<td>使用通用模板随机排楼，镜像复制其他学校</td>
+</tr>
+<tr>
+<td>建筑</td>
+<td>校址内唯一楼栋 ID、轮廓、楼名或待核标识、用途、楼高与依据</td>
+<td>有层数时用记录在案的层高假设估高，缺实测值时标估算</td>
+<td>用估算高度当实测数据，按宿舍数量凭空生成位置</td>
+</tr>
+<tr>
+<td>楼群识别</td>
+<td>校门、操场、湖面、标志楼等识别点与相对方位可核对</td>
+<td>重点地标叠加独立模型，普通楼栋用真实基底拉伸</td>
+<td>仅有校名标签、单个点或照片即标完成</td>
+</tr>
+<tr>
+<td>网络状态</td>
+<td>归属学校、校址、楼栋、接入方式、联通正式验收依据、有效时间</td>
+<td>颜色配合文字和图例，待核可点击提报建议</td>
+<td>从楼栋外观、AP 总数、采购、手机信号推断覆盖</td>
+</tr>
+</tbody></table>
+</div><h3 id="ch-04-5">拿一张图如何判断模型建对了</h3>
+<ol>
+<li>查学校官网、招生章程、校园导览、规划公示及现有获准使用的矢量资料，登记资料年份、适用范围、链接、坐标系、允许的使用方式。只检索公开可访问的资料，遵守网站访问限制，不向公共服务上传台账。可查阅的图片先当核对依据，确认使用条件后再制作可分发资产。</li>
+<li>核实校门、操场、路口、标志楼等不共线的定位点，在统一坐标系下套合边界和建筑。没有精确地理参考的导览图只能作为相对位置证据，禁止将示意图当实测。记录校准方法、偏差和例外。</li>
+<li>绘制校区边界和建筑基底，标注用途与识别点。楼高记录实测、按层估算或其他估算及其依据。前端以图例和楼卡同时提示。保留建筑 ID 对照表，不把变动的几何索引作为业务键。</li>
+<li>校验自交、重叠、越界、方向、入口、楼间关系、同名楼。建议逐校址选至少三个独立识别点复核。关键布局缺失或反向时标“未完成”，不得以待核项退出分母。</li>
+<li>发布前由管理员确认几何版本和来源。更新模型前对旧楼栋业务做映射预览，拆楼、合楼、改名不可自动挪动覆盖结论。旧版本可回看，缺证据的楼仍列在补录清单。</li>
+</ol>
+<h3 id="ch-04-6">可用作人工复核的三处地标样本</h3>
+<ul>
+<li><a href="https://www7.zzu.edu.cn/yxwz/tsxzc.htm" target="_blank" rel="noreferrer noopener">郑州大学主校区迎新指南</a>第 5、14、15 项。核对中核心教学区、钟楼、图书馆的西东关系，以及眉湖的南北走向。图书馆有层数依据，楼层数与实测高度分开记录。</li>
+<li><a href="https://news.henu.edu.cn/__local/3/27/AC/6A9751DB4AC1680E1B969F14165_48B65155_10FE74.pdf#page=6" target="_blank" rel="noreferrer noopener">河南大学郑州校区会议手册第 6–7 页</a>。用南门与九章学堂南楼的位置关系复核入口朝向，不能由文中步行描述推出精确建筑边界。</li>
+<li><a href="https://glxb.huel.edu.cn/__local/1/36/07/6E8C387622C323F7BA40388C415_56F39539_D58E1.pdf?e=.pdf#page=19" target="_blank" rel="noreferrer noopener">河南财经政法大学郑东校区会议资料第 19–20 页</a>。平面图和行政楼照片可用于比对校区与楼体，未确认可再分发模型。</li>
+</ul>
+<p>本轮核实的是公开资料线索。尚未据此完成定位配准、几何制作、模型授权核验或现场验收。</p>
+<h2 id="ch-04-7">4. 公开数据如何进入台账</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>真实来源</th>
+<th>可以展示的事实</th>
+<th>拒绝的推断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www2.ncwu.edu.cn/xxb/info/1023/1982.htm" target="_blank" rel="noreferrer noopener">华北水利水电大学信息化办公室 2025-08-22 通知</a></td>
+<td>两个校区宿舍区当时处于新校园网分批上线、试运行阶段</td>
+<td>不能把每栋楼的联通 Wi-Fi 都设为本月全覆盖</td>
+</tr>
+<tr>
+<td><a href="https://net.hnuahe.edu.cn/zxgk/zhxy.htm" target="_blank" rel="noreferrer noopener">河南牧业经济学院 2026-05-18 校园网简介</a></td>
+<td>校级、多出口的历史带宽说明，区分有线和无线</td>
+<td>不能给每个校区复制同一条联通上联带宽。宿舍 5G 信号不代表 5G 专网</td>
+</tr>
+<tr>
+<td><a href="https://www.zzcsjr.edu.cn/gzx/info/1126/2211.htm" target="_blank" rel="noreferrer noopener">郑州财税金融职业学院 2026-12-02 合同公示</a>第六条</td>
+<td>AP 和控制器等合并列作一个采购标的</td>
+<td>不能把标的数量 1 写成实装 1 台 AP，也不能凭合同日期确认已安装</td>
+</tr>
+</tbody></table>
+</div><p>公开事实需存标题、发布机构、链接、发布时间、检索时间、事实所属期、作用范围、运营商、单位和核验状态。员工先对照原文，确认数据落在哪个校区、哪个月、哪个字段。范围不明只做资料卡，有异议进冲突队列。已核实且授权的普通业务值按正常写入规则发布。D26 单独约束正式覆盖，任何公开资料均不能代替联通逐栋验收表。断公网时展示本地证据摘要与来源地址，不依赖临时网页加载。</p>
+<h2 id="ch-04-8">5. 如何报告进度</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>纳入条件</th>
+<th>审查动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>候选待核</td>
+<td>有学校或地址线索，尚未确认在用实体校址</td>
+<td>列出来源、未决点和最后核查日期，单列显示</td>
+</tr>
+<tr>
+<td>已核实，待定位</td>
+<td>在郑办学及实体身份已确认</td>
+<td>进入档案分母，缺地图位置仍可搜索</td>
+</tr>
+<tr>
+<td>已定位，缺布局</td>
+<td>点位可复核，缺可靠楼栋布局</td>
+<td>显示校址和缺口原因，三维未完成</td>
+</tr>
+<tr>
+<td>布局可用，待建或待复核</td>
+<td>已获得可用于制作的布局资料</td>
+<td>比赛交付前须建模并复核，不能仅作标点</td>
+</tr>
+<tr>
+<td>已发布</td>
+<td>布局、地标、估算标注、楼栋选择和版本均通过核验</td>
+<td>可计入已建模数。业务待核不妨碍模型如实发布</td>
+</tr>
+<tr>
+<td>移出当前范围</td>
+<td>证实在市外、停用、仅办公或重复</td>
+<td>保留原因及历史引用，防止误删历史</td>
+</tr>
+</tbody></table>
+</div><p>对同一版已核实在用校址，分别统计已建档、已定位、已发布三维的数量。另列布局已足够但仍未发布的清单，作为比赛验收必查项。最终三维完成率按已发布三维校址数除以核实在用校址数，未定位或缺布局同样留在分母。分母为空或清单未封版必须标注，不能写成全市已完成。</p>
+</article>
+<article id="ch-05"><div class="kicker"><b>05</b><span>项目开发文档</span></div><h1>技术设计与接口建议</h1>
+<p>本章给出满足单机断公网交付的工程方案。选型、接口路径、字段和错误码均属设计建议，未安装依赖或执行系统测试。已确认的业务约束以<a href="#ch-00">主文档</a>为准。</p>
+<h2 id="ch-05-1">1. 单机运行，局域网共享</h2>
+<pre><code class="language-text">电脑浏览器 ───┐
+             ├─ 同一个局域网地址 ── 本地应用服务 ┬─ 静态页面、样式、字形与图标
+手机浏览器 ───┘                              ├─ 本地底图、校区几何和模型
+                                            ├─ 登录、权限、业务及文件预览
+                                            └─ 本机数据库、审计与备份
+
+联网资料准备 → 来源核对与授权检查 → 版本化地图包、证据摘要 → 本机导入
+</code></pre>
+<ul>
+<li>电脑启动一个应用服务，对浏览器提供同源页面、API 和静态资源。电脑与手机共享服务器状态，手机不直接打开数据库。比赛断开公网时，局域网仍需可达，预演热点的终端互访、网卡地址及访问控制。</li>
+<li>首次打开也不能下载公共 CDN 脚本、地图样式、图标、字体或模型。联网采集和本地展示分开运行。演示前清缓存断公网冷启动，来源链接可留存，点击外部原文时提示需要联网。</li>
+<li>只在演示库使用脱敏样例和专用账号。正式数据另设受控存储，不通过前端环境开关切换。账号秘密和业务文件不进公开仓库。正式内网接入方式、网络策略及身份体系需另行评估。</li>
+</ul>
+<h2 id="ch-05-2">2. 开源方案与验证顺序</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>部件</th>
+<th>实施建议与依据</th>
+<th>第一项验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Web</td>
+<td>TypeScript 配合团队熟悉的组件框架，桌面侧栏、手机底部抽屉共享查询状态</td>
+<td>在电脑和手机选同一校区后，刷新能恢复当前月份和对象</td>
+</tr>
+<tr>
+<td>地图</td>
+<td><a href="https://github.com/maplibre/maplibre-gl-js" target="_blank" rel="noreferrer noopener">MapLibre GL JS</a> 支持<a href="https://maplibre.org/maplibre-gl-js/docs/examples/create-and-style-clusters/" target="_blank" rel="noreferrer noopener">点聚合</a>及<a href="https://maplibre.org/maplibre-gl-js/docs/examples/display-buildings-in-3d/" target="_blank" rel="noreferrer noopener">建筑基底拉伸</a></td>
+<td>一校两址与两校共址分别测试。聚合数字只算可见校址，学校统计另做</td>
+</tr>
+<tr>
+<td>底图</td>
+<td><a href="https://github.com/protomaps/PMTiles" target="_blank" rel="noreferrer noopener">PMTiles</a> 候选，用获准离线使用的本地地图数据打包。样式、字形、精灵图一起保存</td>
+<td>验证服务支持正确的范围请求，检查本地字形完整性。获取不到许可时列为地图交付阻塞，不替换为虚构街区</td>
+</tr>
+<tr>
+<td>地标</td>
+<td>有可用模型时按需用 <a href="https://maplibre.org/maplibre-gl-js/docs/examples/add-3d-tiles-3d-objects-and-models-using-threejs/" target="_blank" rel="noreferrer noopener">Three.js 叠加</a>，先验证尺度、位置、朝向和深度遮挡</td>
+<td>压测单校区加载、模型切换与内存释放。暂不依赖全市实景瓦片</td>
+</tr>
+<tr>
+<td>几何维护</td>
+<td>可先由管理员发布经过验证的 GeoJSON 包。确需浏览器绘制时再评估 <a href="https://github.com/JamesLMilner/terra-draw" target="_blank" rel="noreferrer noopener">Terra Draw</a></td>
+<td>锁定兼容版本实测，不把业务表单修改自动转为几何编辑</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>可用 <a href="https://github.com/fastify/fastify" target="_blank" rel="noreferrer noopener">Fastify</a> 单服务，按领域拆分模块。<a href="https://github.com/exceljs/exceljs" target="_blank" rel="noreferrer noopener">ExcelJS</a> 候选读取 XLSX</td>
+<td>用 A、B 实测合并表头、数字 0、单位、同名列、掩码、行号定位和公式拒绝策略</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>单机演示可用 <a href="https://www.sqlite.org/whentouse.html" target="_blank" rel="noreferrer noopener">SQLite</a>，由应用服务串行处理短写事务。几何文件独立存放</td>
+<td>模拟双端同时修改及导入时人工改值。高写并发、多实例或正式空间检索需求再评估 PostgreSQL 与 PostGIS</td>
+</tr>
+</tbody></table>
+</div><p>候选软件本身不包含现成的郑州市高校几何与联通数据。正式纳入依赖前锁定版本，核对地图、字体、模型、数据与库各自的使用条件。</p>
+<h2 id="ch-05-3">3. 数据对象和不变量</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>关键字段或约束</th>
+<th>业务含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>school</td>
+<td>school_id，学校标识码有值时唯一，规范名、类别、状态</td>
+<td>校级主体。改名保留历史和别名</td>
+</tr>
+<tr>
+<td>site</td>
+<td>site_id，地址、所在区、坐标系、点位、核验状态、证据、有效期</td>
+<td>物理地点。无可靠坐标可空，禁止伪造点位</td>
+</tr>
+<tr>
+<td>campus</td>
+<td>campus_id，school_id，site_id，校区别名、起止日</td>
+<td>一所学校在某校址的业务档案。同址多校按此隔离</td>
+</tr>
+<tr>
+<td>campus_alias</td>
+<td>school_id，原名，来源范围，campus_id，审核记录</td>
+<td>同一作用域内只允许唯一有效映射。存在歧义退回人工</td>
+</tr>
+<tr>
+<td>building</td>
+<td>building_id，site_id，标准楼名、用途、状态、旧名</td>
+<td>建筑有稳定主键，不能用楼名或图层序号关联</td>
+</tr>
+<tr>
+<td>campus_building</td>
+<td>campus_id，building_id，用途、服务范围、起止日</td>
+<td>决定哪栋楼在何月属于哪个校区的服务范围</td>
+</tr>
+<tr>
+<td>scene_version</td>
+<td>site_id，version，源证据、资源清单、建筑 ID 映射、楼高来源、发布状态</td>
+<td>同一校址一个当前生效版本，旧版可追溯</td>
+</tr>
+<tr>
+<td>service_assignment</td>
+<td>campus_id，分公司、网格、责任人、服务状态、起止日</td>
+<td>区别已服务、未服务、待核。业务负责关系与账号授权分开维护。导入 branch 只作来源快照，差异提报管理员核实</td>
+</tr>
+<tr>
+<td>school_monthly_field</td>
+<td>school_id，period，field_key，值、单位、来源、版本</td>
+<td>全校口径单独保存。不能与校区值相加，也不能拆分给各校区</td>
+</tr>
+<tr>
+<td>monthly_field</td>
+<td>campus_id，period，field_key，typed_value，unit，state，source_id，version</td>
+<td>每个校区、统计月、字段一个生效值。校级事实单列，不复制到各校区</td>
+</tr>
+<tr>
+<td>equipment</td>
+<td>campus_id，period，type，planned，installed，规划版本、原因、两端来源和版本</td>
+<td>使用 monthly_field 的配对查询视图，避免计划与实装出现两个写入源</td>
+</tr>
+<tr>
+<td>acceptance</td>
+<td>验收单号、版次、证据、来源行、作用范围、生效时段、发布记录</td>
+<td>专用验收批次，普通台账导入不写此表</td>
+</tr>
+<tr>
+<td>coverage</td>
+<td>campus_id，building_id，period，medium，state，acceptance_id，version</td>
+<td>正式记录必须关联有效验收依据。无记录显示待核，同一校区楼栋、月、接入方式唯一</td>
+</tr>
+<tr>
+<td>coverage_suggestion</td>
+<td>campus_id，building_id，medium，建议状态、发现时间、依据、提交人、处理状态、关联验收单</td>
+<td>与正式结果并存，提报、审核和关闭都不能写正式状态</td>
+</tr>
+<tr>
+<td>evidence</td>
+<td>source_id，来源类型、链接或受控文件引用、位置、发布日期、事实所属期、校区、核验人及结论</td>
+<td>公开线索、导入和现场核验分开。未经核实不能进入正式数字</td>
+</tr>
+<tr>
+<td>import_batch / issue</td>
+<td>批次、月份、目标范围、映射版、源行列、候选值、现值版本、状态、决议</td>
+<td>无争议业务字段与冲突项分开处理，支持重试和复查</td>
+</tr>
+<tr>
+<td>account / grant</td>
+<td>account_id，角色、campus_id 或授权组织、有效期</td>
+<td>服务端校验范围，禁止通过导入表中的“归属部门”自行提权</td>
+</tr>
+<tr>
+<td>correction / audit</td>
+<td>对象、字段、月份、版本、前后值、操作者、时间、理由、来源、请求标识</td>
+<td>空间修正经管理员确认。业务变更与审计在同一事务提交</td>
+</tr>
+</tbody></table>
+</div><p><strong>三个不同的键。</strong> 查学校用 school_id，加载三维用 site_id，查改台账用 campus_id。共址地图只画一套楼，点楼后先确定学校与楼的服务关系，再查该业务档案的覆盖记录。</p>
+<h2 id="ch-05-4">4. API 草案</h2>
+<p>接口统一使用 <code>/api/v1</code> 前缀。除创建会话等必要的公开入口外，业务请求必须带登录会话，服务端按对象、字段、月份、角色和写入版本做检查。统计月份传 <code>YYYY-MM</code>，服务器以统一业务时区判断本月。建议使用北京时间并在界面显示当前数据月。</p>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>输入及行为</th>
+<th>返回与异常边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>POST /sessions，DELETE /sessions/current</td>
+<td>本地账号登录或登出</td>
+<td>身份与会话状态，失败不暴露账号细节</td>
+</tr>
+<tr>
+<td>GET /me</td>
+<td>查询当前身份</td>
+<td>角色、授权范围、能力和当前业务月</td>
+</tr>
+<tr>
+<td>GET /overview</td>
+<td>month、片区、服务状态、建模状态</td>
+<td>同条件学校去重、在用校址、同月已报档案、待核线索和可见点位</td>
+</tr>
+<tr>
+<td>GET /campuses</td>
+<td>q、month、片区、分页</td>
+<td>按学校分组，校区名、地址、分公司、资料期、定位状态。未定位仍返回</td>
+</tr>
+<tr>
+<td>GET /sites/{siteId}/scene</td>
+<td>已发布版本或指定历史版本</td>
+<td>本地边界、建筑清单、资源地址和估高标识。无模型返回原因和可用档案</td>
+</tr>
+<tr>
+<td>GET /campuses/{id}</td>
+<td>month</td>
+<td>本期台账、字段状态与版本、差额、宿舍统计、可用操作及来源</td>
+</tr>
+<tr>
+<td>PATCH /campuses/{id}/fields</td>
+<td>month、字段变更列表、预期版本、原因</td>
+<td>同次表单原子写入，返回新版本、受影响汇总与审计编号</td>
+</tr>
+<tr>
+<td>GET /campuses/{id}/buildings</td>
+<td>month、用途、medium、state</td>
+<td>楼栋清单与分母差异，允许从待核数字下钻</td>
+</tr>
+<tr>
+<td>POST /campuses/{id}/buildings/{buildingId}/suggestions</td>
+<td>month、medium、建议状态、时间、依据、请求标识</td>
+<td>返回建议编号及待核状态。该楼须属于责任范围，正式统计保持不变</td>
+</tr>
+<tr>
+<td>GET /suggestions，POST /suggestions/{id}/review</td>
+<td>查本人或管理员权限内的提报，补充意见或处理结论</td>
+<td>只能处理建议记录，审核通过也不写正式覆盖</td>
+</tr>
+<tr>
+<td>POST /acceptance/preview，POST /acceptance/{id}/publish</td>
+<td>正式验收表、来源核验、适用时段、楼栋映射、版本、理由</td>
+<td>建议管理员发布，逐行校验后更新正式记录与统计，关联已处理建议。无直接改覆盖状态的通用接口</td>
+</tr>
+<tr>
+<td>GET /requests/{requestId}</td>
+<td>查询当前账号发起操作的执行结果</td>
+<td>返回未收到、处理中或已完成。相同请求号换载荷返回 409，不允许查他人请求</td>
+</tr>
+<tr>
+<td>POST /imports/preview</td>
+<td>普通月表、月份、范围、模板</td>
+<td>只生成暂存批次、映射、重复、冲突、无权限、可写项明细</td>
+</tr>
+<tr>
+<td>POST /imports/{batchId}/commit</td>
+<td>预览版本、允许提交项、幂等标识</td>
+<td>跨区批次只允许管理员发布。分别给出已写、相同、待裁决、拒绝和失败数。预览失效需复核</td>
+</tr>
+<tr>
+<td>POST /issues/{id}/resolve</td>
+<td>管理员选择来源或输入修正、依据、预期版本</td>
+<td>写入一项决议、审计和最新版本，重复提交不再写。涉及验收时只接受有效正式来源</td>
+</tr>
+<tr>
+<td>POST /evidence/{id}/verify</td>
+<td>字段、校区、月份、适用性、结论、依据</td>
+<td>普通线索可确认或驳回，冲突进入裁决流程，不能转换为正式覆盖</td>
+</tr>
+<tr>
+<td>POST /corrections，POST /corrections/{id}/review</td>
+<td>纠错范围、证据及管理员决定</td>
+<td>只在同意后更新别名、位置、楼栋映射或发布版本</td>
+</tr>
+<tr>
+<td>GET /changes，POST /changes/{id}/restore</td>
+<td>按对象筛选，恢复需理由及当前版本</td>
+<td>按权限显示脱敏历史。普通台账恢复为新版本，正式覆盖走验收更正，不删除旧记录</td>
+</tr>
+</tbody></table>
+</div><h3 id="ch-05-5">表单提交示例</h3>
+<p>以下是隔离演示库中的虚构请求。月份仅演示格式，实际提交按服务端当前业务月校验。</p>
+<pre><code class="language-json">{
+  &quot;month&quot;: &quot;2026-12&quot;,
+  &quot;changes&quot;: [
+    {&quot;key&quot;: &quot;installed_ap&quot;, &quot;value&quot;: 96, &quot;expectedVersion&quot;: 7}
+  ],
+  &quot;reason&quot;: &quot;演示复核后补登两台&quot;,
+  &quot;requestId&quot;: &quot;demo-change-001&quot;
+}
+</code></pre>
+<p>若规划为 100、原实装为 94，成功后应返回实装 96、差额 −4、新版本 8 和审计编号。另一设备仍以版本 7 提交时，返回 409 及获准展示的当前值，保留本地输入供对照，不静默覆盖。未登录返回 401，越权返回 403，记录缺失返回 404，单位不明、负数或缺必填项返回 422。</p>
+<h2 id="ch-05-6">5. 更新一致性与失败处理</h2>
+<ol>
+<li>读取时统一绑定当前学校、校区、月份和接入方式。快速切换校区应丢弃上一次迟到的响应。切换月份不沿用旧业务值、旧楼栋颜色或其他校区编号。</li>
+<li>修改时使用参数校验、责任范围、月度锁、版本检查和数据库事务。若审计写入失败则回滚同次修改。提交后重取详情、列表和统计计数。其他终端重新读取即见生效值，未保存表单不被后台刷新覆盖。</li>
+<li>所有写入口在提交时重验责任范围、数据类型与当前业务月，包括导入、证据确认、冲突裁决和恢复。跨月预览不能绕过历史锁。历史更正须管理员且理由非空。正式覆盖禁止通用字段写入，只有正式验收发布事务可以更改。导入采用字段级冲突策略，身份匹配失败按整行阻断。并发裁决重验版本。恢复时复核之后的变更，每次恢复产生新记录，不能以旧快照覆盖无关修改。</li>
+<li>本地服务不可达时保留本屏输入并清晰提示未提交。网络恢复后先查请求结果再重试。仅在服务端确认后显示“已保存”。浏览器不能以本地缓存冒充写库成功。</li>
+<li>位置与模型升级先在暂存版本核对映射，验证通过后切换当前版本。失败保留旧版和补救清单。数据备份包含数据库、对应资源版本和必要配置，不将备份暴露为网页目录。</li>
+<li>文件仅允许受支持的工作簿，限制上传体积和解析规模，不能执行宏、公式、外链。日志、前端资源、错误详情和演示录像均排除真实敏感值。保留获准的脱敏审计信息。</li>
+</ol>
+<h2 id="ch-05-7">6. 性能与交付验证</h2>
+<p>先在比赛用电脑和至少一台真实手机上记录设备、浏览器、数据规模与网络状况。建议将冷启动首页、校区切换至可交互、按名查询、写入确认和重启恢复作为独立指标。起始目标可设为电脑冷启动可操作不超过 5 秒、校区可操作不超过 3 秒、查询和保存各不超过 1 秒。以上是工程预算，未做性能承诺。</p>
+<p>城市层只加载所需缩放级别的底图、可见校址及轻量统计。选校后取单校址几何，离开后释放大资源。低性能手机可切换轻量地图与楼栋名单，保持查询和建议提报可用。若三维加载失败，允许业务继续，同时把三维项记为失败。</p>
+</article>
+<article id="ch-06"><div class="kicker"><b>06</b><span>项目开发文档</span></div><h1>开发计划与验收</h1>
+<p><strong>状态说明</strong>　下列是可执行的测试设计，尚未在校园网业务系统中运行。文档和样表分析已完成，不能据此判定应用通过验收。排期按依赖顺序组织，未假设比赛截止日或演示时长。</p>
+<h2 id="ch-06-1">1. 交付顺序</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:504px"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>负责人角色</th>
+<th>工作与依赖</th>
+<th>完成凭证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 范围与数据</td>
+<td>产品、数据</td>
+<td>冻结首版校址定义，按普通、成人、跨市、共址逐条核查，确认校区别名和月表模板</td>
+<td>候选来源、已核在用、排除理由、待核清单和样表预览报告</td>
+</tr>
+<tr>
+<td>② 最短可用流程</td>
+<td>前端、后端</td>
+<td>建立本地登录、学校与校址关联、月表存储、版本和审计。先用一校两址、两校共址验证</td>
+<td>负责员工搜校、选校、看差额、改数、重启复查，另一员工越权失败</td>
+</tr>
+<tr>
+<td>③ 全市地图和模型</td>
+<td>地图、前端</td>
+<td>与②并行，准备可离线分发的地图包和真实布局。一次打通校址加载、选楼、识别点和模型发布，再批量推广</td>
+<td>全量校址进度表、逐址模型验收记录、有布局未完成清单、缺资料原因</td>
+</tr>
+<tr>
+<td>④ 月表治理</td>
+<td>后端、数据</td>
+<td>依赖②，支持多表预览、冲突隔离、无冲突项先入库、管理员裁决、历史修订与恢复</td>
+<td>两版样表测试报告、裁决日志、并发与历史测试结果</td>
+</tr>
+<tr>
+<td>⑤ 楼栋正式结论</td>
+<td>移动网页、后端、业务</td>
+<td>依赖②③，接入手机核验建议、逐栋正式验收表、有效期与汇总。未取得正式模板时只做隔离模拟</td>
+<td>建议不改正式数的前后截图，正式验收导入、错误行和修正证据</td>
+</tr>
+<tr>
+<td>⑥ 比赛交付</td>
+<td>测试、部署、演示</td>
+<td>同一电脑本地启动、局域网手机访问、清缓存断公网，复查地图资产与数据来源</td>
+<td>运行包、启动说明、版本清单、备份恢复记录、测试结果和明确缺口</td>
+</tr>
+</tbody></table>
+</div><p><strong>先验证最难替代的条件。</strong> 首轮同步核实真实布局和离线底图使用条件、联通正式逐栋验收表结构及校址权责清单。缺少这些材料仍能开发测试流程，但不得宣称真实全市建模或正式业务接入完成。</p>
+<h2 id="ch-06-2">2. 隔离测试数据</h2>
+<p>以下均为虚构测试设置。使用独立数据库并显示“演示数据”，不能回写正式库或包装为真实学校实绩。</p>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>代号</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1、S2</td>
+<td>两所测试学校。S1 关联地点 P1、P2，S2 也关联 P1，形成 2 所学校、2 个物理校址、3 份校区业务档案</td>
+</tr>
+<tr>
+<td>甲、乙、管</td>
+<td>甲只负责 S1 在 P1 的档案，乙负责另外两份，管是管理员。三人使用不同本地账号</td>
+</tr>
+<tr>
+<td>M、M−1</td>
+<td>M 为服务端当前业务月，M−1 为上月。M 中 S1/P1 的 AP 规划 100、实装 94，另有设备规划 2、实装 3。S1/P2 无当月值</td>
+</tr>
+<tr>
+<td>楼栋</td>
+<td>S1/P1 有 10 栋应服务宿舍，演示验收记录中 Wi-Fi 全覆盖 6、部分 1、未覆盖 1，另 2 栋无记录。指定 9 号楼为待核，有线状态独立</td>
+</tr>
+<tr>
+<td>模拟验收表</td>
+<td>带独立批次和“模拟”标记，给 9 号楼补一条当月 Wi-Fi 全覆盖记录。生产入口必须拒绝模拟批次</td>
+</tr>
+<tr>
+<td>原表回放</td>
+<td>A、B 样表另设测试批次。选择同一测试月只是构造冲突，不能用来证明样表的实际时间或哪个文件更真</td>
+</tr>
+</tbody></table>
+</div><h2 id="ch-06-3">3. 逐项验收</h2>
+<h3 id="ch-06-4">地图、查校与建模</h3>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>操作</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T01</td>
+<td>登录后按 S1 检索再清除筛选</td>
+<td>S1 两个校区同时高亮，列表可按地址区分。清除后全局 2 校、2 址、3 档，聚合点不重复</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>从地图点 P1，依次选择 S1 和 S2</td>
+<td>同一楼群只加载一份。两校分别读取对应台账和权限。S2 不继承 S1 人数或覆盖</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>以片区、校名、校区别名分别进入同一档案，再返回城市</td>
+<td>三个入口的业务 ID 和月份一致，返回时恢复筛选与地图范围，不串到同名校区</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>查看缺坐标、有点缺布局、有楼无业务三种校址</td>
+<td>依次可查未定位档案、可见布局缺口、可点楼但业务待核。不凭空生成位置、楼栋或数值</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>拿校方资料比对一处校区，检查朝向、校门、操场与标志楼，再加载镜像错图</td>
+<td>正确布局可复核，楼高估计有标识。镜像错图不能发布，保留旧版。未完成项目进入清单</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>员工提报错点、楼名或模型，管理员驳回再批准另一个版本</td>
+<td>只有批准后更改，受影响建筑 ID 映射可查，历史覆盖不丢失</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>汇总全市档案，抽查跨市、共址、在建与成人高校各一类</td>
+<td>排除市外和纯办公线索，核实共址不重计。已核范围内缺档为 0，可建未交付为 0，真实缺口逐项列明</td>
+</tr>
+</tbody></table>
+</div><h3 id="ch-06-5">业务、权限与导入</h3>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>操作</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T08</td>
+<td>查看规划 100、实装 94 及另一类 2、3</td>
+<td>两项分别显示 −6 和 +1。值不抵消，不自动判断浪费或遗漏。缺一端显示待核</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>甲把实装从 94 改为 96，填写理由，刷新、退出登录、重启本机服务后查同校区</td>
+<td>仍为 96，差额 −4。来源、时间、人员、版本和原因可查。S1/P2 仍是本月缺报</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>乙查看同一档案并尝试提交修改，再看审计</td>
+<td>能查看脱敏值，页面只读，服务端拒绝，原值与成功修改历史不变</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>两个已授权会话读同版本。一个先写，另一个以旧版本提交或重试</td>
+<td>旧版本不覆盖新值，保留对比入口。同号同内容只生效一次，同号异内容拒绝</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>预览 B，不预置别名。确认所有映射后，同一测试月同时预览 A、B</td>
+<td>首次 1 个直接匹配、3 个待认定。再次 5 行归成 4 组，识别在校生、宽带户数、5G 专网、电费四项冲突</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>提交无争议项，管理员只裁决其中一项，重复提交同批</td>
+<td>缺现值的冲突项保持待裁决，已有值的继续显示现值。其余可写字段先落库，裁决后剩 3 项。重试不重复写</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>将两份表分别置于两个有依据的月份，另试空白、0、带单位数量、重复分公司异值</td>
+<td>跨月不互相覆盖。空白不清空，0 保留，单位正确，分公司冲突不重授权限</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>甲导入含乙负责校区的跨区批次。管理员在预览后修改其中一项再确认</td>
+<td>甲不能发布跨区批次。管理员确认时已变化的字段重新进入待核，不能覆盖人工新值</td>
+</tr>
+<tr>
+<td>T16</td>
+<td>从 M 切到 M−1，分别尝试表单、月表、裁决、证据确认、恢复，另测月底预览跨月提交</td>
+<td>员工均不能改历史。管理员无理由也失败。有理由更正后保留审计，不改变 M</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>恢复 T09 的原值，再模拟写审计失败</td>
+<td>恢复记录形成新版本并显示 94。审计失败时同次业务变更回滚，不出现部分成功</td>
+</tr>
+<tr>
+<td>T18</td>
+<td>录入公开的校级带宽说明、采购标的、新闻报道</td>
+<td>来源和日期可见，校级数据不拆分，采购量不能当实装量，报道不能替代正式验收。校区、月份或含义未核实的值不进统计</td>
+</tr>
+</tbody></table>
+</div><h3 id="ch-06-6">楼栋、离线与演示安全</h3>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>操作</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T19</td>
+<td>点宿舍 Wi-Fi 四类状态及各自名单，再切有线</td>
+<td>显示全覆盖 6/10、部分 1、未覆盖 1、待核 2，总计 10。每类可追至对应楼，有线与手机信号独立</td>
+</tr>
+<tr>
+<td>T20</td>
+<td>甲用手机对 9 号楼提报“现场已可用”，管理员受理，电脑刷新</td>
+<td>可见建议编号和进度。正式仍为待核，汇总仍是 6/10。建议受理不能直接改变状态</td>
+</tr>
+<tr>
+<td>T21</td>
+<td>尝试用普通台账、现场建议、公开线索、通用编辑接口或恢复操作修改正式覆盖</td>
+<td>全部拒绝正式写入，不改变验收结果。只有带有效正式来源的专用验收导入可以更新</td>
+</tr>
+<tr>
+<td>T22</td>
+<td>在隔离演示库按授权角色导入模拟验收表，再重试</td>
+<td>9 号楼 Wi-Fi 变全覆盖，全覆盖 7/10、部分 1、未覆盖 1、待核 1。可查模拟单号，其他楼、有线、S2 不变</td>
+</tr>
+<tr>
+<td>T23</td>
+<td>试验收表的错楼、同名楼、重复行、无依据、错校区、相互矛盾的正式结论</td>
+<td>争议行隔离，已有结论保留，无依据不得转正。管理员裁决须绑定正式材料</td>
+</tr>
+<tr>
+<td>T24</td>
+<td>总量为 0、名单缺两栋、实有明细超过总量三种情况</td>
+<td>分别显示不适用、待补数量、口径异常。不能虚造两个楼号，也不能给超过 100% 的覆盖率</td>
+</tr>
+<tr>
+<td>T25</td>
+<td>清空浏览器缓存，断公网保留局域网，重启一台电脑上的应用，实体手机连接</td>
+<td>首次加载无需外部服务，中文、地图、模型、查询、编辑、导入与建议可用。记录网络请求和设备信息</td>
+</tr>
+<tr>
+<td>T26</td>
+<td>手机在提交时切断局域网，随后恢复并重试</td>
+<td>未确认时不显示成功，重连后查原请求再决定是否重发，最终最多生成一条建议</td>
+</tr>
+<tr>
+<td>T27</td>
+<td>检查演示库、浏览器网络响应、日志、备份恢复及发布包</td>
+<td>无明文个人联系方式、真实电路标识、账号秘密或生产源文件。恢复后同一数据版本可查，模拟记录有显眼标识</td>
+</tr>
+</tbody></table>
+</div><h2 id="ch-06-7">4. 建议的现场讲解顺序</h2>
+<ol>
+<li>断开公网，电脑显示城市全貌。点开一个暂无布局依据的校址，说明系统如何区分已建档和已建模。</li>
+<li>搜索一校多区，选有资料的校区，指出真实地标和估高标识，切到设备对比。把实装从 94 改为 96，刷新验证差额由 −6 变成 −4。</li>
+<li>用另一个账号证明跨区只读。手机提报 9 号楼现场情况，解释为什么正式数字仍为 6/10。</li>
+<li>导入标注为模拟的逐楼验收表，展示状态变成 7/10，点入查看依据。最后回到月表，演示同月冲突保留原值并由管理员裁决。</li>
+</ol>
+<p>演示前准备可恢复的测试基线。无正式授权数据的环节始终显示“模拟”，讲解时不得将测试校区指标归给真实学校。</p>
+<h2 id="ch-06-8">5. 签收材料</h2>
+<p>每条用例保存执行版本、设备和网络条件、校址清单版本、测试数据批次、操作者角色、实际结果、截图或审计编号、通过或阻塞、复测记录。至少分别出具业务流程、离线运行、建模覆盖和数据真实性四份结果。某一项通过不替代其他项，模拟流程通过也不等于正式验收表对接完成。</p>
+<h2 id="ch-06-9">6. 从访谈决定追到测试</h2>
+<div class="scroll compact" tabindex="0" role="region" aria-label="表格，可横向滚动" style="--mw:460px"><table>
+<thead>
+<tr>
+<th>决策</th>
+<th>重点核查</th>
+<th>对应用例或交付证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D01、D02、D05、D14、D17</td>
+<td>在郑实体校址、共址、真布局、比赛与最终范围</td>
+<td>T01–T07，校址清单和三维验收记录</td>
+</tr>
+<tr>
+<td>D03、D06</td>
+<td>网上找资料并核实业务范围和月份</td>
+<td>T04、T18，公开证据清单</td>
+</tr>
+<tr>
+<td>D04、D13、D20、D21、D22</td>
+<td>俯瞰、查校、差额、编辑后恢复</td>
+<td>T01–T03、T08–T09，首屏截图和重启录像</td>
+</tr>
+<tr>
+<td>D07、D11、D12、D16、D26</td>
+<td>查楼、建议、正式验收、分类与分母</td>
+<td>T19–T24、T26，两条写入路径的审计</td>
+</tr>
+<tr>
+<td>D08、D09、D10、D19、D23、D27</td>
+<td>权限、导入、并发、历史与追溯</td>
+<td>T09–T17、T21、T27，脱敏日志</td>
+</tr>
+<tr>
+<td>D15</td>
+<td>本地运行、同网访问</td>
+<td>T25–T27，断公网冷启动记录</td>
+</tr>
+<tr>
+<td>D18</td>
+<td>错点、别名和楼栋版本</td>
+<td>T06、T12，修正单及审批记录</td>
+</tr>
+<tr>
+<td>D24、D25、D28</td>
+<td>规则提示与开发基线</td>
+<td>T08、T12、T18、T24，分阶段验收表与访谈记录</td>
+</tr>
+</tbody></table>
+</div></article>
+<footer><span>项目开发文档　·　7 篇</span><a href="#ch-00">返回开头 ↑</a></footer>
+</main>
+</div>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const nav=$('#nav'),menu=$('#menu'),all=$('#all'),bar=$('#bar'),field=$('#query'),controls=$('#controls'),counter=$('#counter');
+const small=window.matchMedia('(max-width:980px)');
+$$('.scroll').forEach(w=>{
+  if(!w.classList.contains('compact')){w.classList.add('wide');return}
+  const headings=Array.from(w.querySelectorAll('th')).map(t=>t.textContent);
+  w.querySelectorAll('tbody tr').forEach(row=>Array.from(row.cells).forEach((cell,i)=>cell.dataset.label=headings[i]));
+});
+const buttons=$$('.row button'), links=$$('nav a');
+const anchors=links.map(link=>({link:link,target:document.getElementById(link.hash.slice(1))})).filter(t=>t.target);
+let group=null, active=null, lastTarget=null, nextFrame=0;
+function toggle(button,open){
+  if(!button)return;
+  button.setAttribute('aria-expanded',String(open));
+  document.getElementById(button.getAttribute('aria-controls')).hidden=!open;
+}
+function summary(){all.textContent=buttons.every(b=>b.getAttribute('aria-expanded')==='true')?'收起全部':'展开全部'}
+buttons.forEach(b=>b.addEventListener('click',()=>{toggle(b,b.getAttribute('aria-expanded')!=='true');summary()}));
+all.addEventListener('click',()=>{const open=all.textContent==='展开全部';buttons.forEach(b=>toggle(b,open));summary()});
+function scrollNav(elem){
+  if(!elem||!nav.clientHeight)return;
+  const r=elem.getBoundingClientRect(), box=nav.getBoundingClientRect();
+  if(r.top<box.top+20 || r.bottom>box.bottom-20)nav.scrollTop+=r.top-box.top-box.height*.33;
+}
+function drawer(open){
+  document.body.classList.toggle('open',open&&small.matches);
+  menu.setAttribute('aria-expanded',String(open&&small.matches));
+  menu.setAttribute('aria-label',open?'关闭文档目录':'打开文档目录');
+  if(open)scrollNav(active);
+}
+menu.addEventListener('click',()=>drawer(!document.body.classList.contains('open')));
+$('#shade').addEventListener('click',()=>drawer(false));
+small.addEventListener('change',()=>drawer(false));
+$('header .print').addEventListener('click',()=>{drawer(false);window.print()});
+function track(){
+  nextFrame=0;
+  if(document.body.classList.contains("open"))return;
+  const top=$('header').offsetHeight+42;
+  const bottom=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3;
+  let found=anchors[0];
+  for(const item of anchors){
+    if(item.target.getBoundingClientRect().top>top&&!bottom)break;
+    found=item;
+  }
+  bar.style.transform='scaleX('+Math.min(1,window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight))+')';
+  if(found.link===active)return;
+  if(active)active.removeAttribute('aria-current');
+  active=found.link;
+  active.setAttribute('aria-current','location');
+  const unit=active.closest('.unit');
+  if(unit!==group){
+    if(group){
+      group.classList.remove('active');
+      if(all.textContent==='展开全部')toggle(group.querySelector('button'),false);
+    }
+    group=unit;group.classList.add('active');toggle(group.querySelector('button'),true);summary();
+  }
+  if(!small.matches)scrollNav(active);
+}
+function queue(){if(!nextFrame)nextFrame=requestAnimationFrame(track)}
+window.addEventListener('scroll',queue,{passive:true});
+window.addEventListener('resize',queue,{passive:true});
+window.addEventListener('hashchange',queue);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a)return;
+  drawer(false);
+  if(a.closest('.row')){toggle(a.closest('.row').querySelector('button'),true);summary()}
+  queue();
+});
+track();
+let results=[],at=-1,wait,term='';
+const blocks='p,li,h1,h2,h3,h4,h5,h6,td,th,pre,blockquote,dt,dd';
+function erase(){
+  const parents=new Set();
+  for(const group of results)for(const el of group){parents.add(el.parentNode);el.replaceWith(document.createTextNode(el.textContent))}
+  parents.forEach(p=>p.normalize());results=[];at=-1;
+}
+function jump(delta){
+  if(!results.length)return;
+  if(at>=0)results[at].forEach(el=>el.classList.remove('hit'));
+  at=(at+delta+results.length)%results.length;
+  results[at].forEach(el=>el.classList.add('hit'));
+  counter.textContent=(at+1)+' / '+results.length;
+  results[at][0].scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+}
+function search(){
+  clearTimeout(wait);
+  term=field.value.trim().toLowerCase().replaceAll('　',' ');
+  erase();
+  controls.hidden=!field.value;$('#hotkey').hidden=!!field.value;
+  if(term){
+    const walker=document.createTreeWalker($('#main'),NodeFilter.SHOW_TEXT);
+    let current,nodes=[],text='',node;
+    const add=()=>{
+      if(!nodes.length)return;
+      const added=[];
+      let index=0;
+      while((index=text.indexOf(term,index))!==-1){
+        const marks=[];
+        const end=index+term.length;
+        for(const part of nodes){
+          if(part.end<=index)continue;
+          if(part.start>=end)break;
+          const mark=document.createElement('mark');
+          marks.push(mark);
+          added.push({node:part.node,mark:mark,a:Math.max(index,part.start)-part.start,b:Math.min(end,part.end)-part.start});
+        }
+        if(marks.length)results.push(marks);
+        index=end;
+      }
+      for(let j=added.length-1;j>=0;j--){
+        const entry=added[j];
+        const n=entry.node.splitText(entry.a);
+        n.splitText(entry.b-entry.a);
+        n.replaceWith(entry.mark);entry.mark.append(n);
+      }
+      nodes=[];text='';
+    };
+    const groups=[];
+    while(node=walker.nextNode()){
+      const block=node.parentElement.closest(blocks);
+      if(!block||!node.data)continue;
+      if(block!==current){current=block;groups.push([])}
+      groups[groups.length-1].push(node);
+    }
+    for(const g of groups){
+      for(const n of g){const start=text.length;text+=n.data.toLowerCase().replaceAll('　',' ');nodes.push({node:n,start:start,end:text.length})}
+      add();
+    }
+  }
+  $('#prev').disabled=$('#next').disabled=results.length<2;
+  counter.textContent=term?'无匹配':'';
+  if(results.length)jump(1);
+  queue();
+}
+function clear(){field.value='';search();field.focus()}
+field.addEventListener('focus',()=>drawer(false));
+field.addEventListener('input',e=>{clearTimeout(wait);if(!e.isComposing)wait=setTimeout(search,130)});
+field.addEventListener('compositionend',()=>{clearTimeout(wait);wait=setTimeout(search,130)});
+$('#prev').addEventListener('click',()=>jump(-1));
+$('#next').addEventListener('click',()=>jump(1));
+$('#clear').addEventListener('click',clear);
+document.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&document.activeElement!==field)){
+    e.preventDefault();field.focus();field.select();return;
+  }
+  if(e.key==='Escape'){
+    if(document.body.classList.contains('open')){drawer(false);menu.focus()}
+    else if(field.value)clear();else field.blur();
+  }
+  if(e.key==='Enter'&&document.activeElement===field){
+    e.preventDefault();
+    if(term!==field.value.trim().toLowerCase().replaceAll('　',' '))search();else jump(e.shiftKey?-1:1)
+  }
+});
+})();
+</script>
+</body></html>

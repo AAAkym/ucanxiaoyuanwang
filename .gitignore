@@ -1,0 +1,17 @@
+# Local credentials, data extracts and internal documents
+.env
+.env.*
+!.env.example
+*.xlsx
+*.xls
+*.xlsm
+*.db
+*.sqlite*
+*.log
+*.zip
+!校园网一站式看台-开发文档-v1.0-公开版.zip
+private/
+backups/
+node_modules/
+.DS_Store
+Thumbs.db
