@@ -4,7 +4,7 @@ import type { Campus3DEngineOptions, DeviceTier, EngineMode, EngineDiagnostics, 
   FocusOptions, BuildingStates, SemanticLayerMode, CoverageState, OcclusionMode, FloorSliceState,
   SpatialBlueprint, SiteBlueprint } from './types.js'
 import { cityView, createMap, GeoFrame, maskBuildings, showCampusPins, styleFor, view } from './map.js'
-import { approachCampus, detectTier, fitShadowFrustum, focusMap, illuminate, pointerInput, Sandbox } from './camera.js'
+import { approachCampus, detectTier, fitShadowFrustum, focusMap, illuminate, MapDragRig, pickInput, Sandbox } from './camera.js'
 import { Buildings } from './buildings.js'
 import { foliage, type TreePlacement } from './foliage.js'
 import { enableCampusFade, Materials } from './materials.js'
@@ -59,6 +59,7 @@ export class Campus3DEngine {
   private readonly listeners = new Map<EngineEvent,Set<(payload:never)=>void>>()
   private data!: SpatialBlueprint
   private map?: LibreMap
+  private mapRig?: MapDragRig
   private style?: StyleSpecification
   private mapReady?: Promise<LibreMap>
   private site?: Site
@@ -75,6 +76,7 @@ export class Campus3DEngine {
   private sampled = 0
   private animation = 0
   private renderScheduled = false
+  private rendering = false
 
   constructor(options: Campus3DEngineOptions)
   constructor(container: HTMLElement, options?: Omit<Campus3DEngineOptions,'container'>)
@@ -90,6 +92,7 @@ export class Campus3DEngine {
     const css = document.createElement('style')
     css.textContent = `
       .ucan-engine canvas {display:block;touch-action:none;outline:0}
+      .ucan-engine .maplibregl-canvas-container {touch-action:none}
       .ucan-engine .maplibregl-canvas {position:absolute;top:0;left:0}
       .ucan-engine .maplibregl-ctrl-bottom-right {position:absolute;right:0;bottom:0;z-index:1}
       .ucan-engine .maplibregl-ctrl-attrib {background:#ffffffd9;padding:2px 6px;font:11px/16px sans-serif}
@@ -135,12 +138,13 @@ export class Campus3DEngine {
     const site = this.site
     if (!site?.buildings) return
     if (site.sandbox) {
-      if (this.renderScheduled) return
+      if (this.renderScheduled || this.rendering) return
       this.renderScheduled = true
       this.animation = requestAnimationFrame(now => {
         this.renderScheduled = false
         if (site !== this.site) return
-        this.render(site, now)
+        this.rendering = true
+        try { this.render(site, now) } finally { this.rendering = false }
         if (this.isAnimating(site)) this.invalidate()
         else site.previous = 0
       })
@@ -156,7 +160,10 @@ export class Campus3DEngine {
     const map = this.map = createMap(this.mapDiv,this.style,this.data,this.ratio,this.reduced,pin => {
       this.emit('campusClick',pin)
       if (this.options.autoEnterOnPin !== false && pin.available && pin.campusId) this.enterSite(pin.siteId,pin.campusId,this.month).catch(this.error)
-    },this.error)
+    },this.error,hovered => this.mapRig?.setHover(hovered))
+    this.mapRig = new MapDragRig(map,this.reduced,signal,() => {
+      if (this.site) this.site.orbit = false
+    })
     map.on('move',() => {
       if (this.mode === 'isolated_sandbox') return
       const {lng,lat} = map.getCenter()
@@ -190,7 +197,10 @@ export class Campus3DEngine {
     this.clearSite()
     const map = await this.showMap()
     if (this.obsolete(id)) return
-    if (!initial) map.flyTo({...cityView(this.data,this.mapDiv),duration:this.duration(1350)})
+    if (!initial) {
+      this.mapRig?.stop()
+      map.flyTo({...cityView(this.data,this.mapDiv),duration:this.duration(1350)})
+    }
   }
 
   async enterSite(siteId: string, campusId: string, month: string) {
@@ -333,7 +343,7 @@ export class Campus3DEngine {
       if (c) this.emit('cameraChange',{mode:this.mode,center:c.target.toArray(),
         pitch:T.MathUtils.radToDeg(c.getPolarAngle()),bearing:-T.MathUtils.radToDeg(c.getAzimuthalAngle())})
       this.invalidate()
-    })
+    },this.reduced)
     site.camera = sandbox.camera
     if (new URLSearchParams(location.search).get('debug') !== '1') return
     const tag = panel(this.overlay,'position:absolute;bottom:8px;left:8px;padding:4px 9px;border-radius:6px;color:white;background:#143047c9;')
@@ -353,8 +363,13 @@ export class Campus3DEngine {
         if (site !== this.site || !site.buildings) return
         const visible = map.getZoom() >= 14.5
         if (visible !== site.masked) {
+          const leftCampus = !visible && site.masked
           maskBuildings(map,this.style!,visible ? site.data : undefined)
           site.masked = visible
+          if (leftCampus && site.buildings.selected) {
+            this.resetMapControls(false)
+            this.clearSelection(site)
+          }
         }
         this.overlay.hidden = !visible
         if (!visible) return
@@ -380,7 +395,7 @@ export class Campus3DEngine {
     })
     const overviewZoom=site.data.camera_presets?.campus_overview.zoom ?? 16
     const closeUp=()=>site === this.site && !!site.buildings && !map.isMoving()
-      && !this.isAnimating(site) && map.getZoom()>overviewZoom+.25
+      && !this.mapRig?.active && !this.isAnimating(site) && map.getZoom()>overviewZoom+.25
     const onIdle=()=>{
       if (closeUp()) void site.assets.refine(closeUp,()=>map.triggerRepaint()).catch(reason=>{
         if (site === this.site) this.error(reason)
@@ -414,12 +429,13 @@ export class Campus3DEngine {
     const canvas = site.renderer.domElement
     const hover = (buildingId:string|null) => {
       if (buildings.hover(buildingId)) {
-        canvas.style.cursor = buildingId ? 'pointer' : ''
+        if (site.sandbox) site.sandbox.setHover(!!buildingId)
+        else this.mapRig?.setHover(!!buildingId)
         this.emit('buildingHover',{buildingId})
         this.invalidate()
       }
     }
-    pointerInput(canvas,site.abort.signal,(x,y,tap) => {
+    pickInput(canvas,site.abort.signal,(x,y,tap) => {
       if (site.geo && !site.masked) return
       if (!tap && this.tier.startsWith('mobile')) return
       const {ids,floorId} = buildings.pick(x,y,site.camera)
@@ -434,11 +450,9 @@ export class Campus3DEngine {
       if (buildings.selected?.sections && ids[0]===buildings.selected.buildingId) return
       if (ids.length > 1) this.emit('candidatePick',{buildingIds:ids,x,y})
       void this.focusBuilding(ids[0])
-    },() => hover(null),(dx,dy,pan) => {
-      if (!site.geo || !buildings.selected || !this.map) return
-      if (pan) this.map.panBy([-dx,-dy],{duration:0})
-      else this.map.jumpTo({bearing:this.map.getBearing()-dx*.4,pitch:T.MathUtils.clamp(this.map.getPitch()+dy*.25,0,82)})
-    },() => { site.orbit = false })
+    },() => hover(null),() => site.sandbox ? site.sandbox.busy : !!this.mapRig?.moving,() => {
+      site.orbit = false
+    })
   }
 
   private zone(site: Site) { return site.data.zones?.find(z => z.campus_id === site.campus) }
@@ -470,10 +484,8 @@ export class Campus3DEngine {
     const orbit = !!opts.orbit && !this.reduced
     if (site.sandbox) site.sandbox.building(b,angle,this.duration(760),orbit)
     else if (site.geo && this.map) {
-      this.map.dragPan.disable()
-      this.map.dragRotate.disable()
-      this.map.scrollZoom.disable()
-      this.map.scrollZoom.enable({around:'center'})
+      this.mapRig?.stop()
+      this.mapRig?.setBuildingFocused(true)
       focusMap(this.map,site.geo,b,angle,this.duration(800),!!b.slice?.to)
       site.orbit = orbit
     }
@@ -487,37 +499,50 @@ export class Campus3DEngine {
       const preset = (zone?.camera_presets ?? site.data.zones?.find(z => z.campus_id === zone?.colocated_with)?.camera_presets)?.overview
       if (preset) site.sandbox.overview(preset,this.duration(duration))
     } else if (this.map && site.data.camera_presets) {
-      this.resetMapControls()
+      this.mapRig?.stop()
+      this.resetMapControls(false)
       const target=view(site.data.camera_presets.campus_overview)
       if (entering && !this.reduced) approachCampus(this.map,target,duration,()=>!!site.buildings)
       else this.map.flyTo({...target,duration:this.duration(duration)})
     }
   }
-  private resetMapControls() {
-    this.map?.dragPan.enable()
-    this.map?.dragRotate.enable()
-    this.map?.scrollZoom.disable()
-    this.map?.scrollZoom.enable()
+  private resetMapControls(smoothPadding = false) {
+    this.mapRig?.setBuildingFocused(false)
     this.map?.setMaxZoom(23)
-    this.map?.setPadding({top:0,bottom:0,left:0,right:0})
     this.map?.setCenterClampedToGround(true)
+    if (!this.map) return
+    const p = this.map.getPadding()
+    const padded = !!(p.top || p.bottom || p.left || p.right)
+    if (smoothPadding && padded && !this.reduced) {
+      this.map.easeTo({padding:{top:0,bottom:0,left:0,right:0},duration:this.duration(260)})
+    } else if (padded) {
+      this.map.setPadding({top:0,bottom:0,left:0,right:0})
+    }
   }
-  resetView() {
-    const site = this.site
-    if (!site) { void this.flyToCity(); return }
+  private clearSelection(site: Site) {
     site.orbit = false
     this.setOcclusionMode('none')
     const selected = site.buildings?.selected
     site.buildings?.select(null)
-    if (site.buildings?.hover(null)) this.emit('buildingHover',{buildingId:null})
-    this.overview(site,780)
+    if (site.buildings?.hover(null)) {
+      if (site.sandbox) site.sandbox.setHover(false)
+      else this.mapRig?.setHover(false)
+      this.emit('buildingHover',{buildingId:null})
+    }
     this.invalidate()
     if (selected) this.emit('buildingSelect',{buildingId:null})
+  }
+  resetView() {
+    const site = this.site
+    if (!site) { void this.flyToCity(); return }
+    this.clearSelection(site)
+    this.overview(site,780)
   }
   setTopDownView() { this.orient(true) }
   setNorthUp() { this.orient(false) }
   private orient(top:boolean) {
     if (this.site) this.site.orbit = false
+    this.mapRig?.stop()
     if (this.site?.sandbox) this.site.sandbox.orient(top,this.duration(550))
     else this.map?.easeTo({...(top ? {pitch:0} : {bearing:0}),duration:this.duration(550)})
     this.invalidate()
@@ -616,8 +641,9 @@ export class Campus3DEngine {
     if (site.geo && this.map) {
       if (this.map.getLayer(layerId)) this.map.removeLayer(layerId)
       if (site.masked) maskBuildings(this.map,this.style!)
-      this.resetMapControls()
-      this.map.getCanvas().style.cursor = ''
+      this.mapRig?.stop()
+      this.mapRig?.setHover(false)
+      this.resetMapControls(false)
     }
     if (this.map) showCampusPins(this.map,true)
     site.assets.dispose()
@@ -647,6 +673,7 @@ export class Campus3DEngine {
     this.disposeSite()
     this.map?.remove()
     this.map = undefined
+    this.mapRig = undefined
     this.mapReady = undefined
     this.listeners.clear()
     this.root.remove()

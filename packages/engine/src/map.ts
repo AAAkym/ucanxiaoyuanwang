@@ -1,9 +1,12 @@
 import maplibre, { type Map as LibreMap, type StyleSpecification, type CustomRenderMethodInput,
-  type GeoJSONSource, type FilterSpecification, type MapOptions } from 'maplibre-gl'
+  type GeoJSONSource, type FilterSpecification, type MapOptions, type DragPanOptions } from 'maplibre-gl'
 import { Protocol } from 'pmtiles'
 import * as T from 'three'
 import type { Campus3DEngineOptions, EngineEvents, MapPreset, SiteBlueprint, SpatialBlueprint } from './types.js'
 import { json, local } from './resources.js'
+
+export const ZHENGZHOU_BOUNDS: [[number, number], [number, number]] = [[112.60, 34.15], [114.35, 35.15]]
+export const PAN_INERTIA: DragPanOptions = { linearity: 0.25, deceleration: 2000, maxSpeed: 1800 }
 
 let protocol: Protocol | undefined
 function resource(path: string) {
@@ -43,7 +46,8 @@ export function cityView(data: SpatialBlueprint, container: HTMLElement) {
 }
 
 export function createMap(container: HTMLElement, style: StyleSpecification, data: SpatialBlueprint,
-    ratio: number, reduced: boolean, select: (pin: EngineEvents['campusClick']) => void, error: (e: Error) => void) {
+    ratio: number, reduced: boolean, select: (pin: EngineEvents['campusClick']) => void, error: (e: Error) => void,
+    onHover?: (active: boolean) => void) {
   if (!protocol) {
     protocol = new Protocol()
     maplibre.addProtocol('pmtiles', protocol.tile)
@@ -54,9 +58,16 @@ export function createMap(container: HTMLElement, style: StyleSpecification, dat
     // MapLibre 5 accepts true at runtime but narrows its declaration to false | options.
     attributionControl: true as MapOptions['attributionControl'],
     transformRequest: url => ({url: resource(url)}),
-    maxPitch: 82, maxZoom: 23, minZoom: 8, pixelRatio: ratio,
+    dragPan: reduced ? true : PAN_INERTIA,
+    dragRotate: false,
+    boxZoom: false,
+    clickTolerance: 6,
+    bearingSnap: 0,
+    maxBounds: ZHENGZHOU_BOUNDS,
+    maxPitch: 82, maxZoom: 23, minZoom: 9.2, pixelRatio: ratio,
     renderWorldCopies: false, canvasContextAttributes: { antialias: true }
   })
+  map.scrollZoom.setWheelZoomRate(1 / 380)
   // Enable shader-affecting extensions before MapLibre compiles the city.
   // Enabling them on first entry can invalidate the entire live program cache.
   const gl=map.getCanvas().getContext('webgl2')
@@ -110,8 +121,14 @@ export function createMap(container: HTMLElement, style: StyleSpecification, dat
       select({siteId, campusId, name: f.properties.name, available})
     })
     for (const layer of ['campus-pins', 'campus-groups']) {
-      map.on('mouseenter', layer, () => { map.getCanvas().style.cursor = 'pointer' })
-      map.on('mouseleave', layer, () => { map.getCanvas().style.cursor = '' })
+      map.on('mouseenter', layer, () => {
+        if (onHover) onHover(true)
+        else map.getCanvas().style.cursor = 'pointer'
+      })
+      map.on('mouseleave', layer, () => {
+        if (onHover) onHover(false)
+        else map.getCanvas().style.cursor = ''
+      })
     }
   })
   return map
