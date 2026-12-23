@@ -1,0 +1,12 @@
+brotli==1.2.1
+fonttools==4.69.1
+freetype-py==2.5.1
+mapbox-vector-tile==2.3.0
+numpy==2.5.5
+pillow==13.0.0
+pmtiles==3.8.2
+protobuf==7.37.1
+pyclipper==1.4.0
+scipy==1.18.1
+shapely==2.2.0
+zopfli==0.4.3

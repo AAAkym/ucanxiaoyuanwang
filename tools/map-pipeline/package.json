@@ -1,0 +1,1 @@
+{"name":"zz-offline-map","private":true,"type":"module","dependencies":{"maplibre-gl":"5.24.2","pbf":"5.2.1","playwright-core":"1.66.1","pmtiles":"4.5.0"}}

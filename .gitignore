@@ -16,6 +16,14 @@ backups/
 node_modules/
 dist/
 __pycache__/
+.ruff_cache/
 tools/map-pipeline/bin/
 .DS_Store
 Thumbs.db
+
+# Generated local verification outputs and intermediate model backups
+public/verification/
+public/assets/models/stage1_backup/
+public/assets/models/stage1_glb_report.json
+public/assets/models/wave2/
+data/spatial/verification/*.png
