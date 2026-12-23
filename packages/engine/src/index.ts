@@ -287,7 +287,7 @@ export class Campus3DEngine {
         if (this.obsolete(id)) return
       }
       const buildings = new Buildings(site.assets.scene,root,meta,site.materials,this.overlay,
-        buildingId => { void this.focusBuilding(buildingId) },this.reduced,this.tier.startsWith('mobile'),
+        buildingId => this.pickBuilding(site,buildingId),this.reduced,this.tier.startsWith('mobile'),
         (buildingId,floorId) => this.emit('floorSelect',{buildingId,floorId}))
       if (site.geo) {
         await nextFrame()
@@ -430,6 +430,12 @@ export class Campus3DEngine {
   private input(site: Site) {
     const buildings = site.buildings!
     const canvas = site.renderer.domElement
+    let picked = false
+    // Touch browsers can retarget a synthetic click to a toolbar or drawer
+    // that moved under the finger when pointerup changed the selection.
+    canvas.addEventListener('touchend',event => {
+      if (picked && event.cancelable) event.preventDefault()
+    },{signal:site.abort.signal,passive:false})
     const hover = (buildingId:string|null) => {
       if (buildings.hover(buildingId)) {
         if (site.sandbox) site.sandbox.setHover(!!buildingId)
@@ -444,6 +450,13 @@ export class Campus3DEngine {
       const {ids,floorId} = buildings.pick(x,y,site.camera)
       if (!tap) return hover(ids[0] ?? null)
       if (!ids.length) return
+      picked = true
+      // A fast second tap belongs to the model, not MapLibre's double-tap zoom.
+      const zoom = site.geo && this.map?.doubleClickZoom
+      if (zoom?.isEnabled()) {
+        zoom.disable()
+        requestAnimationFrame(() => zoom.enable())
+      }
       if (floorId) {
         this.emit('floorSelect',{buildingId:ids[0],floorId})
         return
@@ -451,9 +464,11 @@ export class Campus3DEngine {
       // The clock and porticos are part of the selected site, but they
       // have no floor of their own. A tap must not pick a building behind.
       if (buildings.selected?.sections && ids[0]===buildings.selected.buildingId) return
-      if (ids.length > 1) this.emit('candidatePick',{buildingIds:ids,x,y})
-      void this.focusBuilding(ids[0])
+      if (ids.length > 1 && ids[0] !== buildings.selected?.buildingId)
+        this.emit('candidatePick',{buildingIds:ids,x,y})
+      this.pickBuilding(site,ids[0])
     },() => hover(null),() => site.sandbox ? site.sandbox.busy : !!this.mapRig?.moving,() => {
+      picked = false
       site.orbit = false
     })
   }
@@ -475,6 +490,22 @@ export class Campus3DEngine {
     if ((old?.colocated_with ?? old?.campus_id) !== (zone?.colocated_with ?? zone?.campus_id)) this.resetView()
     this.invalidate()
     this.notifyReady(site)
+  }
+
+  // Only direct picks toggle selection. Camera presets and list navigation
+  // can refocus the current building without closing its detail panel.
+  private pickBuilding(site: Site, buildingId: string) {
+    if (site.buildings?.selected?.buildingId !== buildingId) {
+      void this.focusBuilding(buildingId)
+      return
+    }
+    if (site.geo) {
+      this.mapRig?.stop()
+      this.map?.stop()
+      this.resetMapControls(true)
+    }
+    site.sandbox?.release()
+    this.clearSelection(site)
   }
 
   async focusBuilding(buildingId: string, opts: FocusOptions = {}) {
