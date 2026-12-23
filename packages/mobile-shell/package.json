@@ -1,0 +1,14 @@
+{
+  "name": "@ucan/mobile-shell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@ucan/engine": "workspace:*",
+    "maplibre-gl": "^5.3.0"
+  }
+}

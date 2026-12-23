@@ -1,0 +1,1828 @@
+{
+  "schema_version": "1.0.0",
+  "site_id": "site-demo-isolated",
+  "name": "隔离演示沙盘（东苑 / 北辰 / 西湖）",
+  "is_isolated_demo": true,
+  "render_mode": "isolated_sandbox",
+  "compliance_banner": "隔离测试库 · 虚构业务演示沙盘（严格独立于郑州市真实校址底图与正式统计分母）",
+  "wgs84_origin": null,
+  "north_bearing_deg": 0.0,
+  "coordinate_frame": "local_enu_meters_x_east_y_north_z_up",
+  "zones": [
+    {
+      "campus_id": "east-demo",
+      "school_id": "demo-school-a",
+      "name": "东苑（示范演示区）",
+      "service_buildings": [
+        "d01",
+        "d02",
+        "d03",
+        "d04",
+        "d05",
+        "d06",
+        "d07",
+        "d08",
+        "d09",
+        "d10"
+      ],
+      "baseline_2026_11": {
+        "full": 6,
+        "partial": 1,
+        "uncovered": 1,
+        "unknown": 2,
+        "total": 10
+      },
+      "baseline_2026_12": {
+        "full": 6,
+        "partial": 1,
+        "uncovered": 1,
+        "unknown": 2,
+        "total": 10
+      },
+      "camera_presets": {
+        "overview": {
+          "target_enu": [
+            0.0,
+            0.0,
+            8.0
+          ],
+          "camera_enu": [
+            25.0,
+            -185.0,
+            138.0
+          ]
+        },
+        "xray_occluded_d10": {
+          "target_enu": [
+            111.0,
+            0.0,
+            10.0
+          ],
+          "camera_enu": [
+            111.0,
+            -108.0,
+            18.0
+          ],
+          "expected_occluders": [
+            "d03",
+            "d04"
+          ]
+        },
+        "xray_occluded_d09": {
+          "target_enu": [
+            37.0,
+            0.0,
+            10.0
+          ],
+          "camera_enu": [
+            37.0,
+            -108.0,
+            18.0
+          ],
+          "expected_occluders": [
+            "d02",
+            "d03",
+            "d04"
+          ]
+        },
+        "g07_slice_d10": {
+          "target_enu": [
+            111.0,
+            0.0,
+            14.0
+          ],
+          "camera_enu": [
+            172.0,
+            -56.0,
+            34.0
+          ]
+        }
+      }
+    },
+    {
+      "campus_id": "beichen-demo",
+      "school_id": "demo-school-a",
+      "name": "北辰（示范演示区）",
+      "service_buildings": [
+        "bc01",
+        "bc02",
+        "bc03",
+        "bc04",
+        "bc05",
+        "bc06",
+        "bc07",
+        "bc08"
+      ],
+      "baseline_2026_11": {
+        "full": 7,
+        "partial": 0,
+        "uncovered": 0,
+        "unknown": 1,
+        "total": 8
+      },
+      "baseline_2026_12": {
+        "full": 8,
+        "partial": 0,
+        "uncovered": 0,
+        "unknown": 0,
+        "total": 8
+      },
+      "equipment_note": {
+        "ap_planned": 100,
+        "ap_installed": 94,
+        "diff": -6,
+        "change_reason": null
+      },
+      "camera_presets": {
+        "overview": {
+          "target_enu": [
+            337.0,
+            -6.0,
+            8.0
+          ],
+          "camera_enu": [
+            337.0,
+            -165.0,
+            118.0
+          ]
+        }
+      }
+    },
+    {
+      "campus_id": "xihu-demo",
+      "school_id": "demo-school-a",
+      "name": "西湖（示范演示区）",
+      "service_buildings": [
+        "xh01",
+        "xh02",
+        "xh03",
+        "xh04",
+        "xh05",
+        "xh06"
+      ],
+      "baseline_2026_11": {
+        "full": 6,
+        "partial": 0,
+        "uncovered": 0,
+        "unknown": 0,
+        "total": 6
+      },
+      "baseline_2026_12": {
+        "full": 6,
+        "partial": 0,
+        "uncovered": 0,
+        "unknown": 0,
+        "total": 6
+      },
+      "camera_presets": {
+        "overview": {
+          "target_enu": [
+            -307.0,
+            -2.0,
+            8.0
+          ],
+          "camera_enu": [
+            -307.0,
+            -160.0,
+            112.0
+          ]
+        }
+      }
+    },
+    {
+      "campus_id": "east-demo-colocated-b",
+      "school_id": "demo-school-b",
+      "name": "东苑共址合作学院（同址双档案演练）",
+      "colocated_with": "east-demo",
+      "service_buildings": [
+        "d01",
+        "d02",
+        "d03",
+        "d04",
+        "d05",
+        "d06"
+      ],
+      "note": "与东苑共享同一 site-demo-isolated 物理楼群几何，切换后仅重载该校业务档案、覆盖图层与写权限，零模型重载（G01 #4 / T28）。"
+    }
+  ],
+  "context_features": {
+    "west_lake_pond_enu": [
+      [
+        -410,
+        -82
+      ],
+      [
+        -200,
+        -82
+      ],
+      [
+        -200,
+        -125
+      ],
+      [
+        -410,
+        -125
+      ],
+      [
+        -410,
+        -82
+      ]
+    ],
+    "east_athletic_field_enu": [
+      [
+        -145,
+        78
+      ],
+      [
+        145,
+        78
+      ],
+      [
+        145,
+        148
+      ],
+      [
+        -145,
+        148
+      ],
+      [
+        -145,
+        78
+      ]
+    ],
+    "campus_ring_roads_enu": [
+      [
+        [
+          -430,
+          -76
+        ],
+        [
+          490,
+          -76
+        ]
+      ],
+      [
+        [
+          -430,
+          -24
+        ],
+        [
+          490,
+          -24
+        ]
+      ],
+      [
+        [
+          -430,
+          24
+        ],
+        [
+          490,
+          24
+        ]
+      ],
+      [
+        [
+          -165,
+          -135
+        ],
+        [
+          -165,
+          155
+        ]
+      ],
+      [
+        [
+          165,
+          -135
+        ],
+        [
+          165,
+          155
+        ]
+      ]
+    ]
+  },
+  "buildings": [
+    {
+      "building_id": "d01",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑1号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -111.0,
+        -48.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -140.0,
+          -56.0
+        ],
+        [
+          -82.0,
+          -56.0
+        ],
+        [
+          -82.0,
+          -40.0
+        ],
+        [
+          -140.0,
+          -40.0
+        ],
+        [
+          -140.0,
+          -56.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "d02",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑2号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -37.0,
+        -48.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -66.0,
+          -56.0
+        ],
+        [
+          -8.0,
+          -56.0
+        ],
+        [
+          -8.0,
+          -40.0
+        ],
+        [
+          -66.0,
+          -40.0
+        ],
+        [
+          -66.0,
+          -56.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "d03",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑3号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        37.0,
+        -48.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          8.0,
+          -56.0
+        ],
+        [
+          66.0,
+          -56.0
+        ],
+        [
+          66.0,
+          -40.0
+        ],
+        [
+          8.0,
+          -40.0
+        ],
+        [
+          8.0,
+          -56.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "d04",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑4号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        111.0,
+        -48.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          82.0,
+          -56.0
+        ],
+        [
+          140.0,
+          -56.0
+        ],
+        [
+          140.0,
+          -40.0
+        ],
+        [
+          82.0,
+          -40.0
+        ],
+        [
+          82.0,
+          -56.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "d07",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑7号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -111.0,
+        0.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -140.0,
+          -8.0
+        ],
+        [
+          -82.0,
+          -8.0
+        ],
+        [
+          -82.0,
+          8.0
+        ],
+        [
+          -140.0,
+          8.0
+        ],
+        [
+          -140.0,
+          -8.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "d01",
+        "d02"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "partial",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "field_recheck"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "partial",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "d08",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑8号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -37.0,
+        0.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -66.0,
+          -8.0
+        ],
+        [
+          -8.0,
+          -8.0
+        ],
+        [
+          -8.0,
+          8.0
+        ],
+        [
+          -66.0,
+          8.0
+        ],
+        [
+          -66.0,
+          -8.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "d02",
+        "d03"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "uncovered",
+        "wired": "unknown",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "plan_construction"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "uncovered",
+        "wired": "unknown"
+      }
+    },
+    {
+      "building_id": "d09",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑9号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        37.0,
+        0.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          8.0,
+          -8.0
+        ],
+        [
+          66.0,
+          -8.0
+        ],
+        [
+          66.0,
+          8.0
+        ],
+        [
+          8.0,
+          8.0
+        ],
+        [
+          8.0,
+          -8.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "d02",
+        "d03",
+        "d04"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "unknown",
+        "wired": "unknown",
+        "cellular_5g": "available",
+        "suggestion_id": "JY-01",
+        "next_action": "follow_acceptance"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "unknown",
+        "wired": "unknown"
+      }
+    },
+    {
+      "building_id": "d10",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑10号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        111.0,
+        0.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          82.0,
+          -8.0
+        ],
+        [
+          140.0,
+          -8.0
+        ],
+        [
+          140.0,
+          8.0
+        ],
+        [
+          82.0,
+          8.0
+        ],
+        [
+          82.0,
+          -8.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "d03",
+        "d04"
+      ],
+      "g07_slice_authorized": true,
+      "g07_slice_spec": {
+        "floors": [
+          {
+            "floor_id": "d10-F1",
+            "label": "1F",
+            "z_min_m": 0.0,
+            "z_max_m": 3.3,
+            "floor_acceptance_available": false
+          },
+          {
+            "floor_id": "d10-F2",
+            "label": "2F",
+            "z_min_m": 3.3,
+            "z_max_m": 6.6,
+            "floor_acceptance_available": false
+          },
+          {
+            "floor_id": "d10-F3",
+            "label": "3F",
+            "z_min_m": 6.6,
+            "z_max_m": 9.9,
+            "floor_acceptance_available": false
+          },
+          {
+            "floor_id": "d10-F4",
+            "label": "4F",
+            "z_min_m": 9.9,
+            "z_max_m": 13.2,
+            "floor_acceptance_available": false
+          },
+          {
+            "floor_id": "d10-F5",
+            "label": "5F",
+            "z_min_m": 13.2,
+            "z_max_m": 16.5,
+            "floor_acceptance_available": false
+          },
+          {
+            "floor_id": "d10-F6",
+            "label": "6F",
+            "z_min_m": 16.5,
+            "z_max_m": 19.8,
+            "floor_acceptance_available": false
+          }
+        ],
+        "roof": {
+          "floor_id": "d10-ROOF",
+          "label": "屋顶",
+          "z_min_m": 19.8,
+          "z_max_m": 22.8
+        },
+        "exploded_gap_m": 4.2,
+        "compliance_notice": "本示范楼已获授权建筑分层轮廓；当前仅具整栋口径记录，严禁自动推算单层或单房间覆盖状态。"
+      },
+      "g07_disabled_reason": null,
+      "demo_seed_2026_12": {
+        "wifi": "unknown",
+        "wired": "unknown",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "check_with_owner"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "unknown",
+        "wired": "unknown"
+      }
+    },
+    {
+      "building_id": "d05",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑5号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -37.0,
+        48.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -66.0,
+          40.0
+        ],
+        [
+          -8.0,
+          40.0
+        ],
+        [
+          -8.0,
+          56.0
+        ],
+        [
+          -66.0,
+          56.0
+        ],
+        [
+          -66.0,
+          40.0
+        ]
+      ],
+      "occlusion_role": "back_north",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "d06",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "east-demo",
+      "name": "东苑6号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        37.0,
+        48.0
+      ],
+      "dimensions_m": [
+        58.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          8.0,
+          40.0
+        ],
+        [
+          66.0,
+          40.0
+        ],
+        [
+          66.0,
+          56.0
+        ],
+        [
+          8.0,
+          56.0
+        ],
+        [
+          8.0,
+          40.0
+        ]
+      ],
+      "occlusion_role": "back_north",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "bc01",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "beichen-demo",
+      "name": "北辰1号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        235.0,
+        -32.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          208.0,
+          -40.0
+        ],
+        [
+          262.0,
+          -40.0
+        ],
+        [
+          262.0,
+          -24.0
+        ],
+        [
+          208.0,
+          -24.0
+        ],
+        [
+          208.0,
+          -40.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "bc02",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "beichen-demo",
+      "name": "北辰2号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        303.0,
+        -32.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          276.0,
+          -40.0
+        ],
+        [
+          330.0,
+          -40.0
+        ],
+        [
+          330.0,
+          -24.0
+        ],
+        [
+          276.0,
+          -24.0
+        ],
+        [
+          276.0,
+          -40.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "bc03",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "beichen-demo",
+      "name": "北辰3号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        371.0,
+        -32.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          344.0,
+          -40.0
+        ],
+        [
+          398.0,
+          -40.0
+        ],
+        [
+          398.0,
+          -24.0
+        ],
+        [
+          344.0,
+          -24.0
+        ],
+        [
+          344.0,
+          -40.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "bc04",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "beichen-demo",
+      "name": "北辰4号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        439.0,
+        -32.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          412.0,
+          -40.0
+        ],
+        [
+          466.0,
+          -40.0
+        ],
+        [
+          466.0,
+          -24.0
+        ],
+        [
+          412.0,
+          -24.0
+        ],
+        [
+          412.0,
+          -40.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "bc05",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "beichen-demo",
+      "name": "北辰5号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        235.0,
+        20.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          208.0,
+          12.0
+        ],
+        [
+          262.0,
+          12.0
+        ],
+        [
+          262.0,
+          28.0
+        ],
+        [
+          208.0,
+          28.0
+        ],
+        [
+          208.0,
+          12.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "bc01"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "bc06",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "beichen-demo",
+      "name": "北辰6号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        303.0,
+        20.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          276.0,
+          12.0
+        ],
+        [
+          330.0,
+          12.0
+        ],
+        [
+          330.0,
+          28.0
+        ],
+        [
+          276.0,
+          28.0
+        ],
+        [
+          276.0,
+          12.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "bc02"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "bc07",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "beichen-demo",
+      "name": "北辰7号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        371.0,
+        20.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          344.0,
+          12.0
+        ],
+        [
+          398.0,
+          12.0
+        ],
+        [
+          398.0,
+          28.0
+        ],
+        [
+          344.0,
+          28.0
+        ],
+        [
+          344.0,
+          12.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "bc03"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "bc08",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "beichen-demo",
+      "name": "北辰8号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        439.0,
+        20.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          412.0,
+          12.0
+        ],
+        [
+          466.0,
+          12.0
+        ],
+        [
+          466.0,
+          28.0
+        ],
+        [
+          412.0,
+          28.0
+        ],
+        [
+          412.0,
+          12.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "bc04"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "unknown",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "xh01",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "xihu-demo",
+      "name": "西湖1号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -375.0,
+        -28.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -402.0,
+          -36.0
+        ],
+        [
+          -348.0,
+          -36.0
+        ],
+        [
+          -348.0,
+          -20.0
+        ],
+        [
+          -402.0,
+          -20.0
+        ],
+        [
+          -402.0,
+          -36.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "xh02",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "xihu-demo",
+      "name": "西湖2号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -307.0,
+        -28.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -334.0,
+          -36.0
+        ],
+        [
+          -280.0,
+          -36.0
+        ],
+        [
+          -280.0,
+          -20.0
+        ],
+        [
+          -334.0,
+          -20.0
+        ],
+        [
+          -334.0,
+          -36.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "xh03",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "xihu-demo",
+      "name": "西湖3号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -239.0,
+        -28.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -266.0,
+          -36.0
+        ],
+        [
+          -212.0,
+          -36.0
+        ],
+        [
+          -212.0,
+          -20.0
+        ],
+        [
+          -266.0,
+          -20.0
+        ],
+        [
+          -266.0,
+          -36.0
+        ]
+      ],
+      "occlusion_role": "front_south",
+      "default_front_occluders": [],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "xh04",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "xihu-demo",
+      "name": "西湖4号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -375.0,
+        24.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -402.0,
+          16.0
+        ],
+        [
+          -348.0,
+          16.0
+        ],
+        [
+          -348.0,
+          32.0
+        ],
+        [
+          -402.0,
+          32.0
+        ],
+        [
+          -402.0,
+          16.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "xh01"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "xh05",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "xihu-demo",
+      "name": "西湖5号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -307.0,
+        24.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -334.0,
+          16.0
+        ],
+        [
+          -280.0,
+          16.0
+        ],
+        [
+          -280.0,
+          32.0
+        ],
+        [
+          -334.0,
+          32.0
+        ],
+        [
+          -334.0,
+          16.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "xh02"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    },
+    {
+      "building_id": "xh06",
+      "site_id": "site-demo-isolated",
+      "zone_campus_id": "xihu-demo",
+      "name": "西湖6号宿舍楼",
+      "category": "dorm",
+      "levels": 6,
+      "floor_height_m": 3.3,
+      "height_m": 20.4,
+      "height_source": "demo_parametric_spec",
+      "geometry_source": "isolated_demo_sandbox",
+      "center_enu": [
+        -239.0,
+        24.0
+      ],
+      "dimensions_m": [
+        54.0,
+        16.0,
+        20.4
+      ],
+      "facing": "south",
+      "footprint_enu": [
+        [
+          -266.0,
+          16.0
+        ],
+        [
+          -212.0,
+          16.0
+        ],
+        [
+          -212.0,
+          32.0
+        ],
+        [
+          -266.0,
+          32.0
+        ],
+        [
+          -266.0,
+          16.0
+        ]
+      ],
+      "occlusion_role": "middle_occluded",
+      "default_front_occluders": [
+        "xh03"
+      ],
+      "g07_slice_authorized": false,
+      "g07_slice_spec": null,
+      "g07_disabled_reason": "未获该楼栋分层建筑图纸授权，仅展示已核层数（6层）。",
+      "demo_seed_2026_12": {
+        "wifi": "full",
+        "wired": "full",
+        "cellular_5g": "available",
+        "suggestion_id": null,
+        "next_action": "none"
+      },
+      "demo_seed_2026_11": {
+        "wifi": "full",
+        "wired": "full"
+      }
+    }
+  ]
+}

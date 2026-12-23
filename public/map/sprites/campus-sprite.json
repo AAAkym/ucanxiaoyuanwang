@@ -1,0 +1,86 @@
+{
+  "pin-campus-unicom": {
+    "x": 0,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "pin-campus-pending": {
+    "x": 40,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "badge-full": {
+    "x": 80,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "badge-partial": {
+    "x": 120,
+    "y": 0,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "badge-uncovered": {
+    "x": 0,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "badge-unknown": {
+    "x": 40,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "badge-outofscope": {
+    "x": 80,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "badge-suggestion": {
+    "x": 120,
+    "y": 40,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "icon-gate": {
+    "x": 0,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "icon-library": {
+    "x": 40,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "icon-dorm": {
+    "x": 80,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  },
+  "icon-sport": {
+    "x": 120,
+    "y": 80,
+    "width": 40,
+    "height": 40,
+    "pixelRatio": 1
+  }
+}

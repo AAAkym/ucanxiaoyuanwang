@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>郑州联通 · 校园网一站式看台</title>
+    <link rel="icon" href="data:,">
+  </head>
+  <body>
+    <main id="stage" aria-label="郑州校园三维地图"></main>
+    <header class="glass">
+      <h1>
+        <svg class="knot" viewBox="0 0 52 38" fill="none" stroke="currentColor" stroke-width="3.3" aria-hidden="true">
+          <g transform="translate(26,19)">
+            <path id="loop" d="M-8 0 -2-6C6-14 -5-22 -10-14C-12-11-10-8-8-6L4 6C12 14 23 4 16-3L13-6"/>
+            <use href="#loop" transform="scale(-1 -1)"/>
+            <use href="#loop" transform="scale(-1 1)"/>
+            <use href="#loop" transform="scale(1 -1)"/>
+          </g>
+        </svg>
+        郑州联通 · 校园网一站式看台
+      </h1>
+      <div id="search">
+        <i data-icon="search"></i>
+        <input id="query" type="search" placeholder="搜索学校、校区或区域" aria-label="搜索校区" autocomplete="off" aria-controls="matches">
+        <div id="matches" class="glass popup" hidden></div>
+      </div>
+      <nav class="segments" aria-label="视图">
+        <button data-mode="city">郑州全市</button>
+        <button data-mode="site" data-site="site-henau-longzihu" data-site-campus="campus-henau-longzihu">河农龙子湖</button>
+        <button data-mode="site" data-site="site-huel-zhengdong" data-site-campus="campus-huel-zhengdong">河财郑东</button>
+      </nav>
+      <div class="account">
+        <label><i data-icon="month"></i><select aria-label="月份" id="month"></select></label>
+        <label><i data-icon="person"></i><select aria-label="演示账号" id="account"></select></label>
+        <a href="/m/" aria-label="手机H5壳" title="打开手机H5壳"><i data-icon="phone"></i><span>手机H5壳</span></a>
+      </div>
+    </header>
+    <div id="ribbon" hidden>隔离测试库 · 虚构业务演示沙盘</div>
+    <aside id="kpis" class="glass" aria-label="概览" hidden></aside>
+    <aside id="legend" class="glass" aria-label="覆盖筛选" hidden></aside>
+    <section id="controls" aria-label="场景控制"></section>
+    <aside id="drawer" class="glass" aria-label="校区详情" hidden></aside>
+    <section id="candidates" class="glass popup" hidden></section>
+    <div id="telemetry" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

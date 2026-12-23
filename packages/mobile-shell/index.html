@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#edf4f9" />
+    <link rel="icon" href="data:,">
+    <title>郑州联通 · 校园网一站式看台</title>
+  </head>
+  <body>
+    <main id="scene" aria-label="校园三维看台"></main>
+    <header id="header" class="frost">
+      <div class="top-bar">
+        <span id="brand" aria-label="中国联通"></span>
+        <form id="search-form" role="search">
+          <span id="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" aria-label="搜学校/校区/楼号" placeholder="搜学校/校区/楼号" autocomplete="off" enterkeyhint="search" aria-controls="search-results" />
+        </form>
+        <label class="account">
+          <span class="sr-only">切换演示账号</span>
+          <select id="account">
+            <option value="emp_east">张明</option>
+            <option value="emp_beichen">李华</option>
+            <option value="admin_zz">王主管</option>
+          </select>
+        </label>
+        <a class="desktop-link" href="/">桌面版</a>
+      </div>
+      <nav class="places" aria-label="切换校址">
+        <button type="button" data-action="henau">河农龙子湖</button>
+        <button type="button" data-action="huel">河财郑东</button>
+        <button type="button" data-action="city">郑州全市</button>
+      </nav>
+    </header>
+    <section id="search-results" class="frost" aria-label="搜索结果" hidden></section>
+    <div class="lower">
+      <nav id="tools" class="tools" aria-label="三维快捷操作"></nav>
+      <section id="drawer" class="drawer frost" aria-label="校区与楼栋详情" data-state="peek">
+        <button id="handle" type="button" class="handle" aria-controls="detail"><span></span></button>
+        <div id="drawer-heading"></div>
+        <div id="detail" class="drawer-scroll"></div>
+      </section>
+    </div>
+    <dialog id="sheet" aria-labelledby="sheet-title">
+      <div class="sheet-panel frost">
+        <header class="sheet-header">
+          <div><h2 id="sheet-title"></h2><p id="sheet-context" class="muted"></p></div>
+          <button type="button" data-action="close-sheet" id="close-sheet" class="close" aria-label="关闭"></button>
+        </header>
+        <div id="sheet-body" class="sheet-scroll"></div>
+      </div>
+    </dialog>
+    <div id="toast" class="frost" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

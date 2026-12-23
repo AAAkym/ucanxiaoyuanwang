@@ -1,0 +1,17 @@
+郑州离线底图 / Zhengzhou offline basemap
+
+© OpenStreetMap contributors. OpenStreetMap data is available under the Open
+Database License (ODbL) 1.0. This derived regional database is likewise
+distributed under ODbL 1.0. Keep visible attribution on the map.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Protomaps Basemap, including public-domain Natural Earth data.
+https://protomaps.com/
+See verification/offline_map_report.json for the daily build and OSM timestamp.
+The additional transit layer reuses rail lines and transit POIs in that build.
+These are general map features, not operational data from Zhengzhou Unicom.
+Unspecified building heights use a 16 metre display estimate.
+
+Fonts and SDF subsets: Noto, Source Han Sans and Plangothic, SIL OFL 1.1.
+See fonts/OFL.txt for copyright and license terms.

@@ -1,0 +1,1602 @@
+{
+  "version": 8,
+  "name": "郑州 · 龙子湖日景",
+  "center": [
+    113.68,
+    34.76
+  ],
+  "zoom": 11,
+  "light": {
+    "anchor": "map",
+    "position": [
+      1.4,
+      220,
+      36
+    ],
+    "intensity": 0.38,
+    "color": "#fffdf7"
+  },
+  "sources": {
+    "zz": {
+      "type": "vector",
+      "url": "pmtiles:///map/zhengzhou.pmtiles",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0 · Protomaps · Natural Earth"
+    }
+  },
+  "sprite": "/map/sprites/campus-sprite",
+  "glyphs": "/map/glyphs/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "land",
+      "type": "background",
+      "paint": {
+        "background-color": "#F3F5F2"
+      }
+    },
+    {
+      "id": "earth",
+      "type": "fill",
+      "source": "zz",
+      "source-layer": "earth",
+      "paint": {
+        "fill-color": "#F3F5F2"
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ]
+    },
+    {
+      "id": "vegetation",
+      "type": "fill",
+      "source": "zz",
+      "source-layer": "landcover",
+      "paint": {
+        "fill-color": "#DCEBD1"
+      },
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "wood",
+            "forest",
+            "grass"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "land-use",
+      "type": "fill",
+      "source": "zz",
+      "source-layer": "landuse",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "wood",
+            "forest",
+            "garden",
+            "nature_reserve"
+          ],
+          "#BFE0AC",
+          [
+            "grass",
+            "grassland",
+            "park",
+            "golf_course",
+            "scrub"
+          ],
+          "#CFE8BF",
+          [
+            "school",
+            "kindergarten"
+          ],
+          "#E5EEDC",
+          [
+            "university",
+            "college"
+          ],
+          "#DAECCD",
+          [
+            "pitch",
+            "playground"
+          ],
+          "#ACD6AC",
+          "residential",
+          "#EDEFEA",
+          "hospital",
+          "#F6EAE7",
+          "industrial",
+          "#E7E8E7",
+          "commercial",
+          "#F2EEE6",
+          "farmland",
+          "#EBF1E1",
+          "wetland",
+          "#C4E2D3",
+          "#EEF2EC"
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ]
+    },
+    {
+      "id": "campus-edge",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "landuse",
+      "paint": {
+        "line-color": "#AACB9F",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.5,
+          16,
+          2
+        ]
+      },
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "college",
+            "university"
+          ]
+        ]
+      ],
+      "minzoom": 12,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "district-borders",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "boundaries",
+      "paint": {
+        "line-color": "#A0ADB8",
+        "line-width": 1.2,
+        "line-dasharray": [
+          4,
+          4
+        ],
+        "line-opacity": 0.65
+      },
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "locality",
+            "county"
+          ]
+        ]
+      ],
+      "minzoom": 8,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "shore",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "water",
+      "paint": {
+        "line-color": "#70B7DB",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.8,
+          15,
+          3
+        ]
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "minzoom": 6,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "lakes",
+      "type": "fill",
+      "source": "zz",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "#8ECAE6"
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ]
+    },
+    {
+      "id": "rivers",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "water",
+      "paint": {
+        "line-color": "#80C3E2",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          1,
+          11,
+          2.4,
+          15,
+          7,
+          18,
+          14
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "river",
+              "canal"
+            ]
+          ]
+        ]
+      ],
+      "minzoom": 8,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "streams",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "water",
+      "paint": {
+        "line-color": "#8ECAE6",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          1,
+          17,
+          3
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "stream",
+              "ditch",
+              "drain"
+            ]
+          ]
+        ]
+      ],
+      "minzoom": 12,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "rail",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "transit",
+      "paint": {
+        "line-color": "#C1C7C8",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          0.9,
+          16,
+          2.5
+        ],
+        "line-dasharray": [
+          4,
+          2
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "kind_detail"
+          ],
+          "rail"
+        ]
+      ],
+      "minzoom": 10,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "walkways",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#FFFCF3",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          1,
+          17,
+          3.2
+        ]
+      },
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "path"
+          ]
+        ]
+      ],
+      "minzoom": 14,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "local-case",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#DADBD4",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.25,
+          11,
+          1.9,
+          13,
+          3.2,
+          15,
+          5.5,
+          18,
+          11.5
+        ],
+        "line-opacity": [
+          "case",
+          [
+            "has",
+            "is_tunnel"
+          ],
+          0.52,
+          1
+        ]
+      },
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "minor_road",
+            "other"
+          ]
+        ]
+      ],
+      "minzoom": 12,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "local",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#FBFAF6",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.25,
+          11,
+          0.4,
+          13,
+          1.7,
+          15,
+          4,
+          18,
+          10
+        ],
+        "line-opacity": [
+          "case",
+          [
+            "has",
+            "is_tunnel"
+          ],
+          0.52,
+          1
+        ]
+      },
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "minor_road",
+            "other"
+          ]
+        ]
+      ],
+      "minzoom": 12,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "arterial-case",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#CED6D5",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.25,
+          11,
+          2.6,
+          13,
+          5.1,
+          15,
+          8.5,
+          18,
+          17.5
+        ],
+        "line-opacity": [
+          "case",
+          [
+            "has",
+            "is_tunnel"
+          ],
+          0.52,
+          1
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "major_road"
+            ]
+          ]
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "kind_detail"
+          ],
+          "trunk"
+        ]
+      ],
+      "minzoom": 8,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "arterial",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#FFFFFF",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.25,
+          11,
+          1.1,
+          13,
+          3.6,
+          15,
+          7,
+          18,
+          16
+        ],
+        "line-opacity": [
+          "case",
+          [
+            "has",
+            "is_tunnel"
+          ],
+          0.52,
+          1
+        ]
+      },
+      "filter": [
+        "all",
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "major_road"
+            ]
+          ]
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "kind_detail"
+          ],
+          "trunk"
+        ]
+      ],
+      "minzoom": 8,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "express-case",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#E4CBA0",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.25,
+          11,
+          3.7,
+          13,
+          6.5,
+          15,
+          10.5,
+          18,
+          21.5
+        ],
+        "line-opacity": [
+          "case",
+          [
+            "has",
+            "is_tunnel"
+          ],
+          0.52,
+          1
+        ]
+      },
+      "filter": [
+        "any",
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "highway"
+            ]
+          ]
+        ],
+        [
+          "==",
+          [
+            "get",
+            "kind_detail"
+          ],
+          "trunk"
+        ]
+      ],
+      "minzoom": 6,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "express",
+      "type": "line",
+      "source": "zz",
+      "source-layer": "roads",
+      "paint": {
+        "line-color": "#FFE7B5",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7,
+          0.25,
+          11,
+          2.2,
+          13,
+          5,
+          15,
+          9,
+          18,
+          20
+        ],
+        "line-opacity": [
+          "case",
+          [
+            "has",
+            "is_tunnel"
+          ],
+          0.52,
+          1
+        ]
+      },
+      "filter": [
+        "any",
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "highway"
+            ]
+          ]
+        ],
+        [
+          "==",
+          [
+            "get",
+            "kind_detail"
+          ],
+          "trunk"
+        ]
+      ],
+      "minzoom": 6,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    {
+      "id": "urban-blocks",
+      "type": "fill-extrusion",
+      "source": "zz",
+      "source-layer": "buildings",
+      "paint": {
+        "fill-extrusion-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "coalesce",
+            [
+              "get",
+              "height"
+            ],
+            16
+          ],
+          0,
+          "#F2EFE6",
+          18,
+          "#E8E6DF",
+          50,
+          "#DFE3E6",
+          120,
+          "#CAD6DF"
+        ],
+        "fill-extrusion-height": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14.5,
+          [
+            "coalesce",
+            [
+              "get",
+              "height"
+            ],
+            16
+          ]
+        ],
+        "fill-extrusion-base": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0,
+          14.5,
+          [
+            "to-number",
+            [
+              "get",
+              "min_height"
+            ],
+            0
+          ]
+        ],
+        "fill-extrusion-vertical-gradient": true,
+        "fill-extrusion-opacity": 0.98
+      },
+      "filter": [
+        "==",
+        [
+          "geometry-type"
+        ],
+        "Polygon"
+      ],
+      "minzoom": 13
+    },
+    {
+      "id": "minor-road-names",
+      "type": "symbol",
+      "source": "zz",
+      "source-layer": "roads",
+      "paint": {
+        "text-color": "#67757B",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.65,
+        "text-halo-blur": 0.45
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:zh"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          ""
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "minor_road"
+            ]
+          ]
+        ]
+      ],
+      "minzoom": 15,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 13,
+        "text-max-width": 12,
+        "text-padding": 5,
+        "symbol-placement": "line",
+        "symbol-spacing": 420
+      }
+    },
+    {
+      "id": "road-names",
+      "type": "symbol",
+      "source": "zz",
+      "source-layer": "roads",
+      "paint": {
+        "text-color": "#586970",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.65,
+        "text-halo-blur": 0.45
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:zh"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          ""
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "major_road",
+              "highway"
+            ]
+          ]
+        ]
+      ],
+      "minzoom": 11,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          12,
+          14,
+          15,
+          17,
+          17
+        ],
+        "text-max-width": 12,
+        "text-padding": 5,
+        "symbol-placement": "line",
+        "symbol-spacing": 460,
+        "text-letter-spacing": 0.06
+      }
+    },
+    {
+      "id": "river-names",
+      "type": "symbol",
+      "source": "zz",
+      "source-layer": "water",
+      "paint": {
+        "text-color": "#20688C",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.65,
+        "text-halo-blur": 0.45
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:zh"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          ""
+        ],
+        [
+          "all",
+          [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "LineString"
+          ],
+          [
+            "in",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "literal",
+              [
+                "canal",
+                "river"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "minzoom": 10,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Medium"
+        ],
+        "text-size": 16,
+        "text-max-width": 12,
+        "text-padding": 5,
+        "symbol-placement": "line",
+        "symbol-spacing": 520,
+        "text-letter-spacing": 0.16
+      }
+    },
+    {
+      "id": "neighbourhoods",
+      "type": "symbol",
+      "source": "zz",
+      "source-layer": "places",
+      "paint": {
+        "text-color": "#4C6572",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.65,
+        "text-halo-blur": 0.45
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:zh"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          ""
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "neighbourhood",
+              "macrohood"
+            ]
+          ]
+        ]
+      ],
+      "minzoom": 12,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Medium"
+        ],
+        "text-size": 15,
+        "text-max-width": 12,
+        "text-padding": 5
+      }
+    },
+    {
+      "id": "districts",
+      "type": "symbol",
+      "source": "zz",
+      "source-layer": "places",
+      "paint": {
+        "text-color": "#344D5C",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.65,
+        "text-halo-blur": 0.45
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:zh"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          ""
+        ],
+        [
+          "in",
+          [
+            "get",
+            "kind_detail"
+          ],
+          [
+            "literal",
+            [
+              "city",
+              "town"
+            ]
+          ]
+        ]
+      ],
+      "minzoom": 7,
+      "maxzoom": 14,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Medium"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          13,
+          11,
+          [
+            "case",
+            [
+              "==",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "name:zh"
+                ],
+                [
+                  "get",
+                  "name"
+                ]
+              ],
+              "郑州市"
+            ],
+            29,
+            [
+              "==",
+              [
+                "get",
+                "kind_detail"
+              ],
+              "town"
+            ],
+            15,
+            20
+          ],
+          14,
+          23
+        ],
+        "text-max-width": 12,
+        "text-padding": 5,
+        "symbol-sort-key": [
+          "to-number",
+          [
+            "get",
+            "min_zoom"
+          ],
+          10
+        ],
+        "text-letter-spacing": 0.08
+      }
+    },
+    {
+      "id": "city-lakes",
+      "type": "symbol",
+      "source": "zz",
+      "source-layer": "pois",
+      "paint": {
+        "text-color": "#17688F",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.65,
+        "text-halo-blur": 0.45
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:zh"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          ""
+        ],
+        [
+          "all",
+          [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Point"
+          ],
+          [
+            "in",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "literal",
+              [
+                "water"
+              ]
+            ]
+          ],
+          [
+            "==",
+            [
+              "coalesce",
+              [
+                "get",
+                "name:zh"
+              ],
+              [
+                "get",
+                "name"
+              ]
+            ],
+            "龙子湖"
+          ]
+        ]
+      ],
+      "minzoom": 10,
+      "maxzoom": 13,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Medium"
+        ],
+        "text-size": 16,
+        "text-max-width": 12,
+        "text-padding": 5
+      }
+    },
+    {
+      "id": "lake-names",
+      "type": "symbol",
+      "source": "zz",
+      "source-layer": "water",
+      "paint": {
+        "text-color": "#17688F",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.65,
+        "text-halo-blur": 0.45
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:zh"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          ""
+        ],
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ]
+      ],
+      "minzoom": 13,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Medium"
+        ],
+        "text-size": 19,
+        "text-max-width": 12,
+        "text-padding": 5,
+        "text-letter-spacing": 0.15
+      }
+    },
+    {
+      "id": "universities",
+      "type": "symbol",
+      "source": "zz",
+      "source-layer": "pois",
+      "paint": {
+        "text-color": "#263F50",
+        "text-halo-color": "#FFFFFF",
+        "text-halo-width": 1.65,
+        "text-halo-blur": 0.45
+      },
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:zh"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          ""
+        ],
+        [
+          "all",
+          [
+            "==",
+            [
+              "geometry-type"
+            ],
+            "Point"
+          ],
+          [
+            "in",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "literal",
+              [
+                "university",
+                "college"
+              ]
+            ]
+          ],
+          [
+            "!=",
+            [
+              "slice",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "name:zh"
+                ],
+                [
+                  "get",
+                  "name"
+                ]
+              ],
+              -1
+            ],
+            "门"
+          ]
+        ]
+      ],
+      "minzoom": 12,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:zh"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Medium"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          14,
+          14.5,
+          18,
+          17,
+          21
+        ],
+        "text-max-width": 12,
+        "text-padding": 5,
+        "icon-image": "pin-campus-pending",
+        "icon-size": 0.81,
+        "icon-anchor": "bottom",
+        "text-anchor": "top",
+        "text-offset": [
+          0,
+          0.12
+        ],
+        "symbol-sort-key": [
+          "case",
+          [
+            "in",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "literal",
+              [
+                "university"
+              ]
+            ]
+          ],
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

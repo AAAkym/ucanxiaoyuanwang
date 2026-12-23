@@ -1,0 +1,20 @@
+{
+  "name": "ucanxiaoyuanwang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:engine": "pnpm --filter @ucan/engine build",
+    "build:desktop": "pnpm --filter @ucan/desktop-shell build",
+    "build:mobile": "pnpm --filter @ucan/mobile-shell build",
+    "build:api": "pnpm --filter @ucan/api build",
+    "build": "pnpm build:engine && pnpm build:desktop && pnpm build:mobile && pnpm build:api",
+    "serve": "pnpm --filter @ucan/api start",
+    "verify:stage1": "node tools/verify/stage1_verify.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

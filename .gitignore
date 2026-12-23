@@ -14,5 +14,8 @@
 private/
 backups/
 node_modules/
+dist/
+__pycache__/
+tools/map-pipeline/bin/
 .DS_Store
 Thumbs.db

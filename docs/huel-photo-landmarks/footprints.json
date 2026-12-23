@@ -1,0 +1,62 @@
+[
+  {
+    "id": "huel-bldg-574058098",
+    "baseBoundaryError_mm": 0.06786901389778748,
+    "deltaGroundArea_m2": 0.011570570679312381,
+    "minZ_m": 0.0,
+    "maxZ_m": 29.898033142089844,
+    "triangles": 19185,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "huel-bldg-574058100",
+    "baseBoundaryError_mm": 0.05743752086468651,
+    "deltaGroundArea_m2": 0.010396078835352818,
+    "minZ_m": 0.0,
+    "maxZ_m": 29.898033142089844,
+    "triangles": 17612,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "huel-bldg-east-s",
+    "baseBoundaryError_mm": 0.035700770080072185,
+    "deltaGroundArea_m2": 0.005962692204808938,
+    "minZ_m": 0.0,
+    "maxZ_m": 24.880006790161133,
+    "triangles": 17957,
+    "uvLayers": 2,
+    "holes": 1
+  },
+  {
+    "id": "huel-bldg-574058097",
+    "baseBoundaryError_mm": 0.0736804718446226,
+    "deltaGroundArea_m2": 0.012858273397803866,
+    "minZ_m": 0.0,
+    "maxZ_m": 28.879987716674805,
+    "triangles": 18184,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "huel-bldg-574058125",
+    "baseBoundaryError_mm": 0.06536986801099871,
+    "deltaGroundArea_m2": 0.005650744616792355,
+    "minZ_m": 0.0,
+    "maxZ_m": 18.1149959564209,
+    "triangles": 17642,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "huel-bldg-574058136",
+    "baseBoundaryError_mm": 0.034769998353795926,
+    "deltaGroundArea_m2": 0.004504172218979485,
+    "minZ_m": 0.0,
+    "maxZ_m": 18.879989624023438,
+    "triangles": 20738,
+    "uvLayers": 2,
+    "holes": 0
+  }
+]

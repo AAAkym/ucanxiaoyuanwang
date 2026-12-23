@@ -1,0 +1,4749 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-23T06:49:02Z",
+  "project": {
+    "name": "郑州联通 · 校园网一站式看台",
+    "subsystem": "三维数字孪生与双端空间交互底座",
+    "stage_locked": "Stage 0"
+  },
+  "spatial_truth_policy": {
+    "sole_geometry_truth": [
+      "OpenStreetMap Overpass API WGS84 (EPSG:4326, ODbL 1.0)",
+      "Esri World Imagery Z18 (~0.49 m/px, EPSG:3857/WGS84)",
+      "Offline Zhengzhou PMTiles (Protomaps OSM build 20261222.pmtiles, z0-z15)"
+    ],
+    "forbidden_coordinate_sources": [
+      "private/3d-bootstrap/north-star-renders/ (visual art style, lighting, shader & UI reference only)",
+      "private/3d-bootstrap/blender-prototype/ (procedural geometry & material technique reference only)",
+      "Unverified schematic plans such as plan_ground_clean.jpg / buildings_v21.json / campus.pdf (metadata join only)"
+    ],
+    "crs": "EPSG:4326 (WGS84)",
+    "local_enu_convention": {
+      "data_and_blender": "Right-handed ENU meters (+X East, +Y North, +Z Up), origin at site wgs84_origin, north_bearing_deg = 0.0",
+      "gltf_and_threejs": "Right-handed Y-up meters (+X East, +Y Up, +Z South = -Y_enu), composed in Float64 into MapLibre Mercator MVP",
+      "ellipsoid": "WGS84 (a=6378137.0, e2=0.00669437999014), exact local meridian M(lat0) and prime-vertical N(lat0)*cos(lat0) radii"
+    }
+  },
+  "offline_basemap": {
+    "pmtiles_path": "public/map/zhengzhou.pmtiles",
+    "pmtiles_url": "/map/zhengzhou.pmtiles",
+    "style_path": "public/map/style.daylight.json",
+    "style_loader_path": "public/map/offline.js",
+    "glyphs_dir": "public/map/glyphs",
+    "sprites_dir": "public/map/sprites",
+    "size_bytes": 21135795,
+    "sha256": "31892bdb369bdf63afd64d5df8b4ba3b2f9a6354024088a0210104f3f32e60c3",
+    "bounds_wgs84": [
+      112.7,
+      34.25,
+      114.25,
+      35
+    ],
+    "minzoom": 0,
+    "maxzoom": 15,
+    "addressed_tiles": 16067,
+    "layers": [
+      "boundaries",
+      "buildings",
+      "earth",
+      "landcover",
+      "landuse",
+      "places",
+      "pois",
+      "roads",
+      "water",
+      "transit"
+    ],
+    "source_build": "20261222.pmtiles",
+    "osm_timestamp": "2026-12-22T04:00:00Z",
+    "license": "Open Database License (ODbL) 1.0",
+    "verification": {
+      "report_path": "public/map/verification/offline_map_report.json",
+      "proof_screenshots": [
+        "public/map/verification/zhengzhou_city_offline_proof.png",
+        "public/map/verification/longzihu_3d_basemap_offline_proof.png"
+      ],
+      "external_requests": 0,
+      "http_errors": 0,
+      "console_errors": 0,
+      "map_errors": 0,
+      "local_ideograph_fallback_enabled": false
+    }
+  },
+  "city_overview_camera": {
+    "zhengzhou_city": {
+      "center_wgs84": [
+        113.68,
+        34.76
+      ],
+      "zoom": 11.0,
+      "pitch": 0.0,
+      "bearing": 0.0
+    },
+    "longzihu_corridor": {
+      "center_wgs84": [
+        113.8155,
+        34.7965
+      ],
+      "zoom": 14.2,
+      "pitch": 55.0,
+      "bearing": -18.0
+    }
+  },
+  "candidate_ledger_summary": {
+    "ordinary_university_candidates": 76,
+    "adult_university_candidates": 4,
+    "verified_3d_sites_stage0_calibrated": 3,
+    "isolated_demo_sites": 1,
+    "disclosure_note": "已核实并完成 Stage 0 真实空间底座校准的在郑实体校址 3 处（河农龙子湖、河财郑东、河大龙子湖），另收录龙子湖与高新区真实 OSM 校址锚点供全市点聚合检索；其余 76 所普通高校底册与 4 条成人高校线索待后续逐校核验，严禁宣称已完成全郑州建模。"
+  },
+  "schools": [
+    {
+      "school_id": "school-henau",
+      "moe_code": "4141010466",
+      "name": "河南农业大学",
+      "level": "本科"
+    },
+    {
+      "school_id": "school-huel",
+      "moe_code": "4141010484",
+      "name": "河南财经政法大学",
+      "level": "本科"
+    },
+    {
+      "school_id": "school-henu",
+      "moe_code": "4141010475",
+      "name": "河南大学",
+      "level": "本科",
+      "note": "教育部所在地为开封，仅在郑龙子湖校区纳入郑州看台"
+    },
+    {
+      "school_id": "school-zzu",
+      "moe_code": "4141010459",
+      "name": "郑州大学",
+      "level": "本科"
+    },
+    {
+      "school_id": "school-zzuli",
+      "moe_code": "4141010462",
+      "name": "郑州轻工业大学",
+      "level": "本科"
+    },
+    {
+      "school_id": "school-ncwu",
+      "moe_code": "4141010078",
+      "name": "华北水利水电大学",
+      "level": "本科"
+    },
+    {
+      "school_id": "school-hactcm",
+      "moe_code": "4141010471",
+      "name": "河南中医药大学",
+      "level": "本科"
+    },
+    {
+      "school_id": "school-hnpc",
+      "moe_code": "4141011788",
+      "name": "河南警察学院",
+      "level": "本科"
+    },
+    {
+      "school_id": "school-hnuahe",
+      "moe_code": "4141010469",
+      "name": "河南牧业经济学院",
+      "level": "本科"
+    },
+    {
+      "school_id": "demo-school-a",
+      "moe_code": null,
+      "name": "演示示范高校（隔离测试库）",
+      "is_isolated_demo": true
+    },
+    {
+      "school_id": "demo-school-b",
+      "moe_code": null,
+      "name": "共址合作学院（隔离测试库）",
+      "is_isolated_demo": true
+    }
+  ],
+  "campuses": [
+    {
+      "campus_id": "campus-henau-longzihu",
+      "school_id": "school-henau",
+      "site_id": "site-henau-longzihu",
+      "name": "龙子湖校区",
+      "district": "郑东新区 · 龙子湖高校区",
+      "modeling_status": "layout_calibrated_stage0",
+      "is_isolated_demo": false
+    },
+    {
+      "campus_id": "campus-henau-wenhua",
+      "school_id": "school-henau",
+      "site_id": "site-henau-wenhua",
+      "name": "文化路校区",
+      "district": "金水区",
+      "modeling_status": "located_missing_layout",
+      "is_isolated_demo": false
+    },
+    {
+      "campus_id": "campus-huel-zhengdong",
+      "school_id": "school-huel",
+      "site_id": "site-huel-zhengdong",
+      "name": "郑东校区",
+      "district": "郑东新区 · 龙子湖高校区",
+      "modeling_status": "layout_calibrated_stage0",
+      "is_isolated_demo": false
+    },
+    {
+      "campus_id": "campus-huel-wenbei",
+      "school_id": "school-huel",
+      "site_id": "site-huel-wenbei",
+      "name": "文北校区",
+      "district": "金水区",
+      "modeling_status": "located_missing_layout",
+      "is_isolated_demo": false
+    },
+    {
+      "campus_id": "campus-henu-longzihu",
+      "school_id": "school-henu",
+      "site_id": "site-henu-longzihu",
+      "name": "郑州龙子湖校区",
+      "district": "郑东新区 · 龙子湖高校区",
+      "modeling_status": "layout_calibrated_stage0_partial",
+      "is_isolated_demo": false
+    },
+    {
+      "campus_id": "east-demo",
+      "school_id": "demo-school-a",
+      "site_id": "site-demo-isolated",
+      "name": "东苑（隔离演示区）",
+      "district": "隔离演示沙盘",
+      "modeling_status": "demo_sandbox_ready",
+      "is_isolated_demo": true
+    },
+    {
+      "campus_id": "beichen-demo",
+      "school_id": "demo-school-a",
+      "site_id": "site-demo-isolated",
+      "name": "北辰（隔离演示区）",
+      "district": "隔离演示沙盘",
+      "modeling_status": "demo_sandbox_ready",
+      "is_isolated_demo": true
+    },
+    {
+      "campus_id": "xihu-demo",
+      "school_id": "demo-school-a",
+      "site_id": "site-demo-isolated",
+      "name": "西湖（隔离演示区）",
+      "district": "隔离演示沙盘",
+      "modeling_status": "demo_sandbox_ready",
+      "is_isolated_demo": true
+    },
+    {
+      "campus_id": "east-demo-colocated-b",
+      "school_id": "demo-school-b",
+      "site_id": "site-demo-isolated",
+      "name": "东苑共址合作学院（同址双档案演练）",
+      "district": "隔离演示沙盘",
+      "modeling_status": "demo_sandbox_ready",
+      "is_isolated_demo": true,
+      "colocated_with": "east-demo"
+    }
+  ],
+  "sites": {
+    "site-henau-longzihu": {
+      "site_id": "site-henau-longzihu",
+      "name": "河南农业大学 · 龙子湖校区",
+      "priority_tier": "stage1_golden_vertical_slice",
+      "is_isolated_demo": false,
+      "render_mode": "georeferenced_maplibre_three",
+      "address": "郑州市郑东新区平安大道218号",
+      "wgs84_origin": [
+        113.816,
+        34.7995
+      ],
+      "north_bearing_deg": 0.0,
+      "meters_per_degree": [
+        91510.28511908588,
+        110936.9079511528
+      ],
+      "bbox_wgs84": [
+        113.8095725,
+        34.7948497,
+        113.8230679,
+        34.8063312
+      ],
+      "boundary_osm_id": 545129410,
+      "dataset_path": "data/spatial/campuses/henau-longzihu.json",
+      "counts": {
+        "buildings_total": 92,
+        "osm_wgs84": 55,
+        "esri_z18_verified": 37,
+        "hero_landmarks": 14,
+        "dorms": 25
+      },
+      "georef_audit": {
+        "osm_timestamp": "2026-12-23T06:12:02Z",
+        "legacy_latitude_scale_delta_pct": 0.3591,
+        "legacy_max_boundary_north_delta_m": 2.711,
+        "inverted_boundary_hausdorff_m": 0.0059,
+        "overlay_50_path": "data/spatial/verification/henau_longzihu_sat_overlay_50.png",
+        "imagery_off_nadir_note": "近正射（<5° 倾角），OSM 基底与卫星屋顶直接重合。"
+      },
+      "camera_presets": {
+        "campus_overview": {
+          "center_wgs84": [
+            113.816,
+            34.7995
+          ],
+          "zoom": 16.0,
+          "pitch": 52.0,
+          "bearing": -12.0
+        },
+        "south_gate_axis": {
+          "center_wgs84": [
+            113.8164,
+            34.7966
+          ],
+          "zoom": 17.4,
+          "pitch": 62.0,
+          "bearing": 0.0
+        },
+        "east_dorm_district": {
+          "center_wgs84": [
+            113.8206,
+            34.8003
+          ],
+          "zoom": 17.2,
+          "pitch": 58.0,
+          "bearing": -25.0
+        }
+      },
+      "buildings": [
+        {
+          "building_id": "henau-bldg-545129412",
+          "osm_id": 545129412,
+          "name": "繁塔楼A区",
+          "category": "academic",
+          "levels": 4,
+          "height_m": 16.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.818405,
+            34.7982231
+          ],
+          "center_enu": [
+            220.09,
+            -141.66
+          ]
+        },
+        {
+          "building_id": "henau-bldg-545129413",
+          "osm_id": 545129413,
+          "name": "繁塔楼B区",
+          "category": "academic",
+          "levels": 4,
+          "height_m": 16.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.818584,
+            34.7986897
+          ],
+          "center_enu": [
+            236.47,
+            -89.89
+          ]
+        },
+        {
+          "building_id": "henau-bldg-545129414",
+          "osm_id": 545129414,
+          "name": "繁塔楼C区",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 18.0,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8185983,
+            34.7992864
+          ],
+          "center_enu": [
+            237.77,
+            -23.7
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091416",
+          "osm_id": 574091416,
+          "name": "第一餐厅",
+          "category": "canteen",
+          "levels": 3,
+          "height_m": 14.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8211158,
+            34.7991907
+          ],
+          "center_enu": [
+            468.15,
+            -34.31
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091417",
+          "osm_id": 574091417,
+          "name": "运动馆",
+          "category": "gym",
+          "levels": 2,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.819227,
+            34.8030607
+          ],
+          "center_enu": [
+            295.3,
+            395.02
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091418",
+          "osm_id": 574091418,
+          "name": "行政综合楼",
+          "category": "admin",
+          "levels": 5,
+          "height_m": 20.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8151927,
+            34.8003199
+          ],
+          "center_enu": [
+            -73.87,
+            90.96
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091419",
+          "osm_id": 574091419,
+          "name": "第一实验楼",
+          "category": "lab",
+          "levels": 4,
+          "height_m": 17.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8146418,
+            34.7972468
+          ],
+          "center_enu": [
+            -124.29,
+            -249.97
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091420",
+          "osm_id": 574091420,
+          "name": "图书馆",
+          "category": "library",
+          "levels": 5,
+          "height_m": 43.4,
+          "height_source": "roof_estimate",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8168131,
+            34.8018688
+          ],
+          "center_enu": [
+            74.4,
+            262.78
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091421",
+          "osm_id": 574091421,
+          "name": "生活区住宅 574091421",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8126237,
+            34.8033205
+          ],
+          "center_enu": [
+            -308.97,
+            423.83
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091422",
+          "osm_id": 574091422,
+          "name": "生活区住宅 574091422",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.813062,
+            34.8024635
+          ],
+          "center_enu": [
+            -268.85,
+            328.76
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091423",
+          "osm_id": 574091423,
+          "name": "生活区住宅 574091423",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8136074,
+            34.8021776
+          ],
+          "center_enu": [
+            -218.95,
+            297.04
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091424",
+          "osm_id": 574091424,
+          "name": "生活区住宅 574091424",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8134717,
+            34.8017753
+          ],
+          "center_enu": [
+            -231.36,
+            252.42
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091425",
+          "osm_id": 574091425,
+          "name": "生活区住宅 574091425",
+          "category": "support",
+          "levels": 18,
+          "height_m": 54.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8123102,
+            34.8013781
+          ],
+          "center_enu": [
+            -337.65,
+            208.35
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091426",
+          "osm_id": 574091426,
+          "name": "生活区住宅 574091426",
+          "category": "support",
+          "levels": 18,
+          "height_m": 54.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8122547,
+            34.8008847
+          ],
+          "center_enu": [
+            -342.73,
+            153.62
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091427",
+          "osm_id": 574091427,
+          "name": "生活区住宅 574091427",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.811999,
+            34.8003965
+          ],
+          "center_enu": [
+            -366.13,
+            99.45
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091429",
+          "osm_id": 574091429,
+          "name": "生活区住宅 574091429",
+          "category": "support",
+          "levels": 18,
+          "height_m": 54.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.813099,
+            34.7999739
+          ],
+          "center_enu": [
+            -265.48,
+            52.58
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091430",
+          "osm_id": 574091430,
+          "name": "生活区住宅 574091430",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8131699,
+            34.8004572
+          ],
+          "center_enu": [
+            -258.99,
+            106.19
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091431",
+          "osm_id": 574091431,
+          "name": "生活区住宅 574091431",
+          "category": "support",
+          "levels": 18,
+          "height_m": 54.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.813176,
+            34.8009202
+          ],
+          "center_enu": [
+            -258.42,
+            157.55
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091432",
+          "osm_id": 574091432,
+          "name": "生活区住宅 574091432",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8129943,
+            34.7994781
+          ],
+          "center_enu": [
+            -275.06,
+            -2.43
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091433",
+          "osm_id": 574091433,
+          "name": "生活区住宅 574091433",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8119251,
+            34.7997488
+          ],
+          "center_enu": [
+            -372.9,
+            27.6
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091434",
+          "osm_id": 574091434,
+          "name": "生活区住宅 574091434",
+          "category": "support",
+          "levels": 19,
+          "height_m": 57.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8116971,
+            34.7992555
+          ],
+          "center_enu": [
+            -393.76,
+            -27.13
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091435",
+          "osm_id": 574091435,
+          "name": "生活区住宅 574091435",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8127847,
+            34.7989089
+          ],
+          "center_enu": [
+            -294.23,
+            -65.58
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091436",
+          "osm_id": 574091436,
+          "name": "生活区住宅 574091436",
+          "category": "support",
+          "levels": 18,
+          "height_m": 54.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8126954,
+            34.798332
+          ],
+          "center_enu": [
+            -302.41,
+            -129.57
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091438",
+          "osm_id": 574091438,
+          "name": "生活区住宅 574091438",
+          "category": "support",
+          "levels": 18,
+          "height_m": 54.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8117464,
+            34.798666
+          ],
+          "center_enu": [
+            -389.25,
+            -92.53
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091440",
+          "osm_id": 574091440,
+          "name": "生活区住宅 574091440",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8117341,
+            34.7982637
+          ],
+          "center_enu": [
+            -390.38,
+            -137.15
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091442",
+          "osm_id": 574091442,
+          "name": "生活区住宅 574091442",
+          "category": "support",
+          "levels": 18,
+          "height_m": 54.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.812315,
+            34.8027884
+          ],
+          "center_enu": [
+            -337.22,
+            364.8
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091444",
+          "osm_id": 574091444,
+          "name": "生活区住宅 574091444",
+          "category": "support",
+          "levels": 18,
+          "height_m": 54.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8119122,
+            34.8021806
+          ],
+          "center_enu": [
+            -374.08,
+            297.37
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091445",
+          "osm_id": 574091445,
+          "name": "生活区住宅 574091445",
+          "category": "support",
+          "levels": 19,
+          "height_m": 57.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8114312,
+            34.8015325
+          ],
+          "center_enu": [
+            -418.1,
+            225.48
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091447",
+          "osm_id": 574091447,
+          "name": "生活区住宅 574091447",
+          "category": "support",
+          "levels": 18,
+          "height_m": 54.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8110365,
+            34.8010014
+          ],
+          "center_enu": [
+            -454.21,
+            166.56
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091449",
+          "osm_id": 574091449,
+          "name": "生活区住宅 574091449",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8106793,
+            34.8005451
+          ],
+          "center_enu": [
+            -486.9,
+            115.94
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091451",
+          "osm_id": 574091451,
+          "name": "生活区住宅 574091451",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8103874,
+            34.8000657
+          ],
+          "center_enu": [
+            -513.61,
+            62.76
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091453",
+          "osm_id": 574091453,
+          "name": "生活区住宅 574091453",
+          "category": "support",
+          "levels": 19,
+          "height_m": 57.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8108007,
+            34.7994905
+          ],
+          "center_enu": [
+            -475.79,
+            -1.05
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091455",
+          "osm_id": 574091455,
+          "name": "生活区住宅 574091455",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8109479,
+            34.7983557
+          ],
+          "center_enu": [
+            -462.32,
+            -126.94
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091456",
+          "osm_id": 574091456,
+          "name": "生活区住宅 574091456",
+          "category": "support",
+          "levels": 19,
+          "height_m": 57.9,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8125681,
+            34.8019156
+          ],
+          "center_enu": [
+            -314.05,
+            267.98
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574091458",
+          "osm_id": 574091458,
+          "name": "生活区住宅 574091458",
+          "category": "support",
+          "levels": 17,
+          "height_m": 51.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8133343,
+            34.8013457
+          ],
+          "center_enu": [
+            -243.93,
+            204.76
+          ]
+        },
+        {
+          "building_id": "henau-bldg-574392449",
+          "osm_id": 574392449,
+          "name": "英林讲堂",
+          "category": "lecture_hall",
+          "levels": 4,
+          "height_m": 28.5,
+          "height_source": "model_estimate",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8160285,
+            34.8043276
+          ],
+          "center_enu": [
+            2.6,
+            535.56
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079679064",
+          "osm_id": 1079679064,
+          "name": "创新大厦",
+          "category": "landmark",
+          "levels": 5,
+          "height_m": 21.0,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8213765,
+            34.7970239
+          ],
+          "center_enu": [
+            492.01,
+            -274.69
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079679065",
+          "osm_id": 1079679065,
+          "name": "第二实验楼(中)",
+          "category": "lab",
+          "levels": 4,
+          "height_m": 17.0,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.811988,
+            34.7961343
+          ],
+          "center_enu": [
+            -367.14,
+            -373.38
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079679066",
+          "osm_id": 1079679066,
+          "name": "第二实验楼(北)",
+          "category": "lab",
+          "levels": 4,
+          "height_m": 16.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8119853,
+            34.79652
+          ],
+          "center_enu": [
+            -367.39,
+            -330.59
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079679067",
+          "osm_id": 1079679067,
+          "name": "第二实验楼(南)",
+          "category": "lab",
+          "levels": 4,
+          "height_m": 16.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8119887,
+            34.7957506
+          ],
+          "center_enu": [
+            -367.08,
+            -415.95
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770647",
+          "osm_id": 1079770647,
+          "name": "第二餐厅",
+          "category": "canteen",
+          "levels": 3,
+          "height_m": 14.0,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200619,
+            34.8012447
+          ],
+          "center_enu": [
+            371.7,
+            193.55
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770648",
+          "osm_id": 1079770648,
+          "name": "菊潭园门厅",
+          "category": "gate",
+          "levels": 2,
+          "height_m": 7.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8203308,
+            34.7982733
+          ],
+          "center_enu": [
+            396.31,
+            -136.08
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770649",
+          "osm_id": 1079770649,
+          "name": "紫竹园门厅",
+          "category": "gate",
+          "levels": 2,
+          "height_m": 7.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8203333,
+            34.7995756
+          ],
+          "center_enu": [
+            396.54,
+            8.39
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770650",
+          "osm_id": 1079770650,
+          "name": "青梅北门厅",
+          "category": "gate",
+          "levels": 2,
+          "height_m": 7.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8203302,
+            34.8005481
+          ],
+          "center_enu": [
+            396.25,
+            116.27
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770651",
+          "osm_id": 1079770651,
+          "name": "兰亭园门厅",
+          "category": "gate",
+          "levels": 2,
+          "height_m": 7.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8209161,
+            34.7982917
+          ],
+          "center_enu": [
+            449.87,
+            -134.04
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770652",
+          "osm_id": 1079770652,
+          "name": "玉兰园门厅",
+          "category": "gate",
+          "levels": 2,
+          "height_m": 7.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8209121,
+            34.800081
+          ],
+          "center_enu": [
+            449.51,
+            64.45
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770653",
+          "osm_id": 1079770653,
+          "name": "海棠园门厅",
+          "category": "gate",
+          "levels": 2,
+          "height_m": 7.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8209208,
+            34.8005668
+          ],
+          "center_enu": [
+            450.31,
+            118.35
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770657",
+          "osm_id": 1079770657,
+          "name": "桂花园门厅",
+          "category": "gate",
+          "levels": 2,
+          "height_m": 7.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8203643,
+            34.8019386
+          ],
+          "center_enu": [
+            399.38,
+            270.54
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770658",
+          "osm_id": 1079770658,
+          "name": "桃李园门厅",
+          "category": "gate",
+          "levels": 2,
+          "height_m": 7.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8203612,
+            34.8024133
+          ],
+          "center_enu": [
+            399.09,
+            323.19
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770659",
+          "osm_id": 1079770659,
+          "name": "牡丹园门厅",
+          "category": "gate",
+          "levels": 2,
+          "height_m": 7.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8208732,
+            34.8014885
+          ],
+          "center_enu": [
+            445.95,
+            220.6
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770660",
+          "osm_id": 1079770660,
+          "name": "东区后勤楼",
+          "category": "support",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8219529,
+            34.8016645
+          ],
+          "center_enu": [
+            544.75,
+            240.13
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770663",
+          "osm_id": 1079770663,
+          "name": "繁塔楼D区",
+          "category": "academic",
+          "levels": 4,
+          "height_m": 16.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8185777,
+            34.7998721
+          ],
+          "center_enu": [
+            235.89,
+            41.28
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770664",
+          "osm_id": 1079770664,
+          "name": "繁塔楼E区",
+          "category": "academic",
+          "levels": 4,
+          "height_m": 16.5,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8183904,
+            34.8003279
+          ],
+          "center_enu": [
+            218.74,
+            91.85
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1079770665",
+          "osm_id": 1079770665,
+          "name": "南门",
+          "category": "gate",
+          "levels": 1,
+          "height_m": 10.5,
+          "height_source": "model_estimate",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8167926,
+            34.7957782
+          ],
+          "center_enu": [
+            72.54,
+            -412.89
+          ]
+        },
+        {
+          "building_id": "henau-bldg-1183688791",
+          "osm_id": 1183688791,
+          "name": "北门",
+          "category": "gate",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.817151,
+            34.8047996
+          ],
+          "center_enu": [
+            105.33,
+            587.92
+          ]
+        },
+        {
+          "building_id": "henau-dorm-taoli-n",
+          "osm_id": null,
+          "name": "桃李园_北翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200438,
+            34.8026422
+          ],
+          "center_enu": [
+            370.05,
+            348.59
+          ]
+        },
+        {
+          "building_id": "henau-dorm-taoli-guihua-m",
+          "osm_id": null,
+          "name": "桃李桂花_中翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200438,
+            34.8021643
+          ],
+          "center_enu": [
+            370.05,
+            295.57
+          ]
+        },
+        {
+          "building_id": "henau-dorm-guihua-s",
+          "osm_id": null,
+          "name": "桂花园_南翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200438,
+            34.8016907
+          ],
+          "center_enu": [
+            370.05,
+            243.03
+          ]
+        },
+        {
+          "building_id": "henau-dorm-taoli-w",
+          "osm_id": null,
+          "name": "桃李园_西脊",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.2,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8197622,
+            34.8024087
+          ],
+          "center_enu": [
+            344.28,
+            322.69
+          ]
+        },
+        {
+          "building_id": "henau-dorm-guihua-w",
+          "osm_id": null,
+          "name": "桂花园_西脊",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.2,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8197622,
+            34.8019352
+          ],
+          "center_enu": [
+            344.28,
+            270.15
+          ]
+        },
+        {
+          "building_id": "henau-dorm-qingmei-n",
+          "osm_id": null,
+          "name": "青梅北_北翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200438,
+            34.8007789
+          ],
+          "center_enu": [
+            370.05,
+            141.88
+          ]
+        },
+        {
+          "building_id": "henau-dorm-qingmei-s",
+          "osm_id": null,
+          "name": "青梅北_南翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200438,
+            34.8003098
+          ],
+          "center_enu": [
+            370.05,
+            89.84
+          ]
+        },
+        {
+          "building_id": "henau-dorm-qingmei-w",
+          "osm_id": null,
+          "name": "青梅北_西脊",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.2,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8197702,
+            34.8005543
+          ],
+          "center_enu": [
+            345.01,
+            116.96
+          ]
+        },
+        {
+          "building_id": "henau-dorm-zizhu-n",
+          "osm_id": null,
+          "name": "紫竹园_北翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200438,
+            34.7998076
+          ],
+          "center_enu": [
+            370.05,
+            34.13
+          ]
+        },
+        {
+          "building_id": "henau-dorm-zizhu-s",
+          "osm_id": null,
+          "name": "紫竹园_南翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200438,
+            34.7993363
+          ],
+          "center_enu": [
+            370.05,
+            -18.16
+          ]
+        },
+        {
+          "building_id": "henau-dorm-zizhu-w",
+          "osm_id": null,
+          "name": "紫竹园_西脊",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.2,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8197702,
+            34.7995874
+          ],
+          "center_enu": [
+            345.01,
+            9.69
+          ]
+        },
+        {
+          "building_id": "henau-dorm-jutan-n",
+          "osm_id": null,
+          "name": "菊潭园_北翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200438,
+            34.7985125
+          ],
+          "center_enu": [
+            370.05,
+            -109.55
+          ]
+        },
+        {
+          "building_id": "henau-dorm-jutan-s",
+          "osm_id": null,
+          "name": "菊潭园_南翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200438,
+            34.7980412
+          ],
+          "center_enu": [
+            370.05,
+            -161.83
+          ]
+        },
+        {
+          "building_id": "henau-dorm-jutan-w",
+          "osm_id": null,
+          "name": "菊潭园_西脊",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.2,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8197702,
+            34.7982835
+          ],
+          "center_enu": [
+            345.01,
+            -134.96
+          ]
+        },
+        {
+          "building_id": "henau-dorm-mudan-n",
+          "osm_id": null,
+          "name": "牡丹园_北翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8211864,
+            34.8017172
+          ],
+          "center_enu": [
+            474.61,
+            245.97
+          ]
+        },
+        {
+          "building_id": "henau-dorm-mudan-s",
+          "osm_id": null,
+          "name": "牡丹园_南翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8211864,
+            34.8012458
+          ],
+          "center_enu": [
+            474.61,
+            193.68
+          ]
+        },
+        {
+          "building_id": "henau-dorm-mudan-e",
+          "osm_id": null,
+          "name": "牡丹园_东脊",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.2,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8214627,
+            34.8014837
+          ],
+          "center_enu": [
+            499.89,
+            220.07
+          ]
+        },
+        {
+          "building_id": "henau-dorm-haitang-n",
+          "osm_id": null,
+          "name": "海棠园_北翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8211891,
+            34.8007767
+          ],
+          "center_enu": [
+            474.86,
+            141.64
+          ]
+        },
+        {
+          "building_id": "henau-dorm-haitang-yulan-m",
+          "osm_id": null,
+          "name": "海棠玉兰_中翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8211891,
+            34.8003054
+          ],
+          "center_enu": [
+            474.86,
+            89.35
+          ]
+        },
+        {
+          "building_id": "henau-dorm-yulan-s",
+          "osm_id": null,
+          "name": "玉兰园_南翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8211891,
+            34.7998341
+          ],
+          "center_enu": [
+            474.86,
+            37.06
+          ]
+        },
+        {
+          "building_id": "henau-dorm-haitang-e",
+          "osm_id": null,
+          "name": "海棠园_东脊",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.2,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8214681,
+            34.8005543
+          ],
+          "center_enu": [
+            500.38,
+            116.96
+          ]
+        },
+        {
+          "building_id": "henau-dorm-yulan-e",
+          "osm_id": null,
+          "name": "玉兰园_东脊",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.2,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8214681,
+            34.8000851
+          ],
+          "center_enu": [
+            500.38,
+            64.91
+          ]
+        },
+        {
+          "building_id": "henau-dorm-lanting-n",
+          "osm_id": null,
+          "name": "兰亭园_北翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8211891,
+            34.7985125
+          ],
+          "center_enu": [
+            474.86,
+            -109.55
+          ]
+        },
+        {
+          "building_id": "henau-dorm-lanting-s",
+          "osm_id": null,
+          "name": "兰亭园_南翼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8211891,
+            34.7980412
+          ],
+          "center_enu": [
+            474.86,
+            -161.83
+          ]
+        },
+        {
+          "building_id": "henau-dorm-lanting-e",
+          "osm_id": null,
+          "name": "兰亭园_东脊",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 19.2,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8214681,
+            34.7982857
+          ],
+          "center_enu": [
+            500.38,
+            -134.71
+          ]
+        },
+        {
+          "building_id": "henau-bldg-nw-a",
+          "osm_id": null,
+          "name": "西北教研楼A",
+          "category": "academic",
+          "levels": 6,
+          "height_m": 22.0,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.814041,
+            34.8050164
+          ],
+          "center_enu": [
+            -179.27,
+            611.97
+          ]
+        },
+        {
+          "building_id": "henau-bldg-nw-b",
+          "osm_id": null,
+          "name": "西北教研楼B",
+          "category": "academic",
+          "levels": 6,
+          "height_m": 22.0,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8149637,
+            34.8050164
+          ],
+          "center_enu": [
+            -94.83,
+            611.97
+          ]
+        },
+        {
+          "building_id": "henau-bldg-nw-c",
+          "osm_id": null,
+          "name": "西北教研楼C",
+          "category": "academic",
+          "levels": 6,
+          "height_m": 22.0,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8139874,
+            34.8044878
+          ],
+          "center_enu": [
+            -184.18,
+            553.33
+          ]
+        },
+        {
+          "building_id": "henau-bldg-nw-d",
+          "osm_id": null,
+          "name": "西北教研楼D",
+          "category": "academic",
+          "levels": 6,
+          "height_m": 22.0,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8139874,
+            34.8039416
+          ],
+          "center_enu": [
+            -184.18,
+            492.74
+          ]
+        },
+        {
+          "building_id": "henau-bldg-nw-e",
+          "osm_id": null,
+          "name": "西北实验综合楼",
+          "category": "academic",
+          "levels": 5,
+          "height_m": 20.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8149892,
+            34.8041299
+          ],
+          "center_enu": [
+            -92.5,
+            513.63
+          ]
+        },
+        {
+          "building_id": "henau-bldg-nw-f1",
+          "osm_id": null,
+          "name": "西北附属楼1",
+          "category": "academic",
+          "levels": 5,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8132346,
+            34.804479
+          ],
+          "center_enu": [
+            -253.07,
+            552.35
+          ]
+        },
+        {
+          "building_id": "henau-bldg-nw-f2",
+          "osm_id": null,
+          "name": "西北附属楼2",
+          "category": "academic",
+          "levels": 5,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8130432,
+            34.8042323
+          ],
+          "center_enu": [
+            -270.57,
+            524.99
+          ]
+        },
+        {
+          "building_id": "henau-bldg-nw-f3",
+          "osm_id": null,
+          "name": "西北附属楼3",
+          "category": "academic",
+          "levels": 5,
+          "height_m": 19.5,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.813058,
+            34.8040231
+          ],
+          "center_enu": [
+            -269.22,
+            501.78
+          ]
+        },
+        {
+          "building_id": "henau-bldg-west-svc-n",
+          "osm_id": null,
+          "name": "生活区配套楼（北·名称待核）",
+          "category": "support",
+          "levels": 3,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8109873,
+            34.8001798
+          ],
+          "center_enu": [
+            -458.71,
+            75.42
+          ]
+        },
+        {
+          "building_id": "henau-bldg-west-svc-s",
+          "osm_id": null,
+          "name": "生活区配套楼（南·名称待核）",
+          "category": "support",
+          "levels": 3,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8108242,
+            34.7992592
+          ],
+          "center_enu": [
+            -473.64,
+            -26.71
+          ]
+        },
+        {
+          "building_id": "henau-bldg-nw-g",
+          "osm_id": null,
+          "name": "西北角配套建筑（名称待核）",
+          "category": "academic",
+          "levels": 3,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8148484,
+            34.8056639
+          ],
+          "center_enu": [
+            -105.39,
+            683.8
+          ]
+        },
+        {
+          "building_id": "henau-bldg-east-service",
+          "osm_id": null,
+          "name": "东区浴室与综合服务",
+          "category": "support",
+          "levels": null,
+          "height_m": 9.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8221931,
+            34.801193
+          ],
+          "center_enu": [
+            566.74,
+            187.81
+          ]
+        }
+      ]
+    },
+    "site-huel-zhengdong": {
+      "site_id": "site-huel-zhengdong",
+      "name": "河南财经政法大学 · 郑东校区",
+      "priority_tier": "stage2_showcase_campus",
+      "is_isolated_demo": false,
+      "render_mode": "georeferenced_maplibre_three",
+      "address": "郑州市郑东新区金水东路180号",
+      "wgs84_origin": [
+        113.813338,
+        34.782387
+      ],
+      "north_bearing_deg": 0.0,
+      "meters_per_degree": [
+        91529.19106329785,
+        110936.59545309309
+      ],
+      "bbox_wgs84": [
+        113.8077579,
+        34.7785091,
+        113.820427,
+        34.7899171
+      ],
+      "boundary_osm_id": 182722916,
+      "dataset_path": "data/spatial/campuses/huel-zhengdong.json",
+      "counts": {
+        "buildings_total": 68,
+        "osm_wgs84": 54,
+        "esri_z18_verified": 14,
+        "hero_landmarks": 9,
+        "dorms": 42,
+        "review_required": 16
+      },
+      "georef_audit": {
+        "osm_timestamp": "2026-12-23T06:12:02Z",
+        "legacy_raw_origin_wgs84": [
+          113.8206,
+          34.7837
+        ],
+        "corrected_library_origin_wgs84": [
+          113.813338,
+          34.782387
+        ],
+        "legacy_raw_drift_mean_m": 671.99,
+        "legacy_raw_drift_max_m": 686.26,
+        "metadata_join_affine_control_count": 10,
+        "metadata_join_affine_rmse_m": 12.21,
+        "metadata_join_affine_max_m": 20.99,
+        "metadata_join_policy": "affine_fit_for_attribute_join_only_never_for_coordinates",
+        "esri_z18_off_nadir_note": "Esri Z18 本片区呈约 27° 侧视（屋顶向北北东倾倒 ΔN≈0.50·H），54 栋 OSM 基底严格对齐墙脚地面真值与离线 PMTiles 路网；11 栋影像描绘轮廓记录为可见屋顶包络并在 Stage 2 建模时核对墙脚。",
+        "overlay_50_path": "data/spatial/verification/huel_zhengdong_sat_overlay_50.png",
+        "before_vs_after_overlay_path": "data/spatial/verification/huel_zhengdong_before_vs_after_overlay_50.png"
+      },
+      "camera_presets": {
+        "campus_overview": {
+          "center_wgs84": [
+            113.8134,
+            34.7836
+          ],
+          "zoom": 16.0,
+          "pitch": 52.0,
+          "bearing": -8.0
+        },
+        "library_south_axis": {
+          "center_wgs84": [
+            113.8133,
+            34.7815
+          ],
+          "zoom": 17.5,
+          "pitch": 62.0,
+          "bearing": 0.0
+        },
+        "west_dorms_jing_ya": {
+          "center_wgs84": [
+            113.8109,
+            34.7836
+          ],
+          "zoom": 17.2,
+          "pitch": 58.0,
+          "bearing": 20.0
+        }
+      },
+      "buildings": [
+        {
+          "building_id": "huel-bldg-574058097",
+          "osm_id": 574058097,
+          "name": "行政楼",
+          "category": "admin",
+          "levels": 6,
+          "height_m": 26,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8120296,
+            34.7797066
+          ],
+          "center_enu": [
+            -119.76,
+            -297.35
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058098",
+          "osm_id": 574058098,
+          "name": "第一教学楼",
+          "category": "academic",
+          "levels": 6,
+          "height_m": 26,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8121521,
+            34.7808894
+          ],
+          "center_enu": [
+            -108.55,
+            -166.14
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058100",
+          "osm_id": 574058100,
+          "name": "第二教学楼",
+          "category": "academic",
+          "levels": 6,
+          "height_m": 26,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8145658,
+            34.780865
+          ],
+          "center_enu": [
+            112.38,
+            -168.85
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058101",
+          "osm_id": 574058101,
+          "name": "知行楼（综合实验楼）",
+          "category": "lab",
+          "levels": 6,
+          "height_m": 26,
+          "height_source": "model_estimate",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8160664,
+            34.7819699
+          ],
+          "center_enu": [
+            249.73,
+            -46.27
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058102",
+          "osm_id": 574058102,
+          "name": "教学科研楼",
+          "category": "academic",
+          "levels": 7,
+          "height_m": 30,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8150876,
+            34.7834268
+          ],
+          "center_enu": [
+            160.14,
+            115.35
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058103",
+          "osm_id": 574058103,
+          "name": "图书馆",
+          "category": "library",
+          "levels": 12,
+          "height_m": 60,
+          "height_source": "model_estimate",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8132706,
+            34.7823233
+          ],
+          "center_enu": [
+            -6.17,
+            -7.06
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058104",
+          "osm_id": 574058104,
+          "name": "第一食堂",
+          "category": "canteen",
+          "levels": 3,
+          "height_m": 14,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8106055,
+            34.7819689
+          ],
+          "center_enu": [
+            -250.11,
+            -46.39
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058105",
+          "osm_id": 574058105,
+          "name": "博治书院 静1",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8101012,
+            34.7825584
+          ],
+          "center_enu": [
+            -296.26,
+            19.01
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058106",
+          "osm_id": 574058106,
+          "name": "通达书院 静4",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.811387,
+            34.7825459
+          ],
+          "center_enu": [
+            -178.57,
+            17.63
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058107",
+          "osm_id": 574058107,
+          "name": "博治书院 静2",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8099931,
+            34.7829544
+          ],
+          "center_enu": [
+            -306.16,
+            62.94
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058108",
+          "osm_id": 574058108,
+          "name": "静苑3号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.809956,
+            34.7833923
+          ],
+          "center_enu": [
+            -309.55,
+            111.53
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058109",
+          "osm_id": 574058109,
+          "name": "通达书院 静6",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8115324,
+            34.7833949
+          ],
+          "center_enu": [
+            -165.27,
+            111.81
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058111",
+          "osm_id": 574058111,
+          "name": "通达书院 静5",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8115114,
+            34.7829737
+          ],
+          "center_enu": [
+            -167.18,
+            65.08
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058113",
+          "osm_id": 574058113,
+          "name": "明理书院 雅7",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8119302,
+            34.7838436
+          ],
+          "center_enu": [
+            -128.85,
+            161.59
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058114",
+          "osm_id": 574058114,
+          "name": "明理书院 雅8",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8119587,
+            34.784236
+          ],
+          "center_enu": [
+            -126.25,
+            205.12
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058115",
+          "osm_id": 574058115,
+          "name": "致远书院 雅5",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8106191,
+            34.7842477
+          ],
+          "center_enu": [
+            -248.86,
+            206.42
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058116",
+          "osm_id": 574058116,
+          "name": "致远书院 雅6",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8106008,
+            34.784665
+          ],
+          "center_enu": [
+            -250.53,
+            252.71
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058117",
+          "osm_id": 574058117,
+          "name": "弘毅书院 雅3",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8094076,
+            34.784675
+          ],
+          "center_enu": [
+            -359.75,
+            253.83
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058118",
+          "osm_id": 574058118,
+          "name": "弘毅书院 雅2",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8094361,
+            34.784266
+          ],
+          "center_enu": [
+            -357.14,
+            208.45
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058119",
+          "osm_id": 574058119,
+          "name": "致远书院 雅4",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8106892,
+            34.7838487
+          ],
+          "center_enu": [
+            -242.44,
+            162.16
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058120",
+          "osm_id": 574058120,
+          "name": "弘毅书院 雅1",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8094686,
+            34.783872
+          ],
+          "center_enu": [
+            -354.16,
+            164.75
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058122",
+          "osm_id": 574058122,
+          "name": "笃行书院 馨苑1",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8111293,
+            34.7855773
+          ],
+          "center_enu": [
+            -202.16,
+            353.92
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058123",
+          "osm_id": 574058123,
+          "name": "笃行书院 馨苑2",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8111375,
+            34.7860242
+          ],
+          "center_enu": [
+            -201.41,
+            403.5
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058124",
+          "osm_id": 574058124,
+          "name": "笃行书院 馨苑3",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8111655,
+            34.7863927
+          ],
+          "center_enu": [
+            -198.85,
+            444.38
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058125",
+          "osm_id": 574058125,
+          "name": "第二食堂",
+          "category": "canteen",
+          "levels": 3,
+          "height_m": 13,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8122039,
+            34.7855963
+          ],
+          "center_enu": [
+            -103.8,
+            356.03
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058126",
+          "osm_id": 574058126,
+          "name": "浴池",
+          "category": "support",
+          "levels": 2,
+          "height_m": 10,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8125763,
+            34.7860574
+          ],
+          "center_enu": [
+            -69.72,
+            407.18
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058128",
+          "osm_id": 574058128,
+          "name": "艺术学院楼",
+          "category": "academic",
+          "levels": 2,
+          "height_m": 11,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8114571,
+            34.7867428
+          ],
+          "center_enu": [
+            -172.15,
+            483.21
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058130",
+          "osm_id": 574058130,
+          "name": "配套建筑 130",
+          "category": "support",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8099273,
+            34.7873411
+          ],
+          "center_enu": [
+            -312.18,
+            549.59
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058132",
+          "osm_id": 574058132,
+          "name": "校医院",
+          "category": "support",
+          "levels": 3,
+          "height_m": 15,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8104265,
+            34.7871462
+          ],
+          "center_enu": [
+            -266.49,
+            527.97
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058133",
+          "osm_id": 574058133,
+          "name": "怡苑1号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8136352,
+            34.7868625
+          ],
+          "center_enu": [
+            27.2,
+            496.49
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058134",
+          "osm_id": 574058134,
+          "name": "怡苑2号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8149069,
+            34.7868251
+          ],
+          "center_enu": [
+            143.6,
+            492.35
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058135",
+          "osm_id": 574058135,
+          "name": "怡苑3号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8161948,
+            34.786858
+          ],
+          "center_enu": [
+            261.48,
+            496.0
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058136",
+          "osm_id": 574058136,
+          "name": "第三食堂",
+          "category": "canteen",
+          "levels": 4,
+          "height_m": 16,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.816166,
+            34.786279
+          ],
+          "center_enu": [
+            258.84,
+            431.77
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058137",
+          "osm_id": 574058137,
+          "name": "敏苑3号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8114301,
+            34.7893462
+          ],
+          "center_enu": [
+            -174.63,
+            772.03
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058138",
+          "osm_id": 574058138,
+          "name": "敏苑2号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8112468,
+            34.7886847
+          ],
+          "center_enu": [
+            -191.4,
+            698.64
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058139",
+          "osm_id": 574058139,
+          "name": "敏苑1号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8109603,
+            34.7881103
+          ],
+          "center_enu": [
+            -217.63,
+            634.92
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058140",
+          "osm_id": 574058140,
+          "name": "敏苑4号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8126518,
+            34.7891098
+          ],
+          "center_enu": [
+            -62.81,
+            745.8
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058141",
+          "osm_id": 574058141,
+          "name": "敏苑8号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8132433,
+            34.788257
+          ],
+          "center_enu": [
+            -8.67,
+            651.2
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058142",
+          "osm_id": 574058142,
+          "name": "敏苑15号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.816044,
+            34.7885177
+          ],
+          "center_enu": [
+            247.68,
+            680.12
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058143",
+          "osm_id": 574058143,
+          "name": "敏苑16号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8171809,
+            34.788338
+          ],
+          "center_enu": [
+            351.74,
+            660.18
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058144",
+          "osm_id": 574058144,
+          "name": "敏苑5号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8122389,
+            34.7883432
+          ],
+          "center_enu": [
+            -100.6,
+            660.76
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058145",
+          "osm_id": 574058145,
+          "name": "敏苑6号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8118278,
+            34.787661
+          ],
+          "center_enu": [
+            -138.23,
+            585.07
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058146",
+          "osm_id": 574058146,
+          "name": "敏苑7号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8128848,
+            34.787443
+          ],
+          "center_enu": [
+            -41.48,
+            560.9
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058147",
+          "osm_id": 574058147,
+          "name": "敏苑12号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8140918,
+            34.7874075
+          ],
+          "center_enu": [
+            68.99,
+            556.96
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058148",
+          "osm_id": 574058148,
+          "name": "敏苑11号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8146066,
+            34.7880466
+          ],
+          "center_enu": [
+            116.11,
+            627.85
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058149",
+          "osm_id": 574058149,
+          "name": "敏苑13号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8152606,
+            34.7874752
+          ],
+          "center_enu": [
+            175.97,
+            564.47
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058150",
+          "osm_id": 574058150,
+          "name": "敏苑26号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8157759,
+            34.7879322
+          ],
+          "center_enu": [
+            223.14,
+            615.17
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058151",
+          "osm_id": 574058151,
+          "name": "敏苑17号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8169637,
+            34.7878141
+          ],
+          "center_enu": [
+            331.86,
+            602.06
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058152",
+          "osm_id": 574058152,
+          "name": "敏苑18号楼",
+          "category": "dorm",
+          "levels": 18.0,
+          "height_m": 55.0,
+          "height_source": "osm_measured",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8165775,
+            34.7873867
+          ],
+          "center_enu": [
+            296.5,
+            554.65
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058153",
+          "osm_id": 574058153,
+          "name": "幼儿园",
+          "category": "support",
+          "levels": 3,
+          "height_m": 14,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8119447,
+            34.7873396
+          ],
+          "center_enu": [
+            -127.53,
+            549.42
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058154",
+          "osm_id": 574058154,
+          "name": "办公楼",
+          "category": "admin",
+          "levels": 4,
+          "height_m": 19,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8124349,
+            34.7868913
+          ],
+          "center_enu": [
+            -82.66,
+            499.69
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058155",
+          "osm_id": 574058155,
+          "name": "怡苑4号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8177309,
+            34.7871453
+          ],
+          "center_enu": [
+            402.08,
+            527.87
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058156",
+          "osm_id": 574058156,
+          "name": "体育训练馆（北部综合楼）",
+          "category": "gym",
+          "levels": 3,
+          "height_m": 20,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.818986,
+            34.7873294
+          ],
+          "center_enu": [
+            516.96,
+            548.29
+          ]
+        },
+        {
+          "building_id": "huel-bldg-574058157",
+          "osm_id": 574058157,
+          "name": "敏苑21号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8190137,
+            34.7879843
+          ],
+          "center_enu": [
+            519.49,
+            620.94
+          ]
+        },
+        {
+          "building_id": "huel-bldg-shop-west",
+          "osm_id": null,
+          "name": "西北商业长廊",
+          "category": "support",
+          "levels": 2,
+          "height_m": 11,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8107011,
+            34.7891349
+          ],
+          "center_enu": [
+            -241.35,
+            748.59
+          ]
+        },
+        {
+          "building_id": "huel-bldg-ne-2",
+          "osm_id": null,
+          "name": "敏苑22号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8195235,
+            34.7878918
+          ],
+          "center_enu": [
+            566.15,
+            610.68
+          ]
+        },
+        {
+          "building_id": "huel-bldg-ne-3",
+          "osm_id": null,
+          "name": "敏苑23号楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 21,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8200636,
+            34.7877998
+          ],
+          "center_enu": [
+            615.59,
+            600.48
+          ]
+        },
+        {
+          "building_id": "huel-bldg-north-west",
+          "osm_id": null,
+          "name": "敏苑9号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8136941,
+            34.7889405
+          ],
+          "center_enu": [
+            32.6,
+            727.02
+          ]
+        },
+        {
+          "building_id": "huel-bldg-north-east",
+          "osm_id": null,
+          "name": "敏苑10号楼",
+          "category": "dorm",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8149709,
+            34.7886762
+          ],
+          "center_enu": [
+            149.45,
+            697.7
+          ]
+        },
+        {
+          "building_id": "huel-bldg-ne-annex-n",
+          "osm_id": null,
+          "name": "东北区配套楼（北·名称待核）",
+          "category": "support",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8180965,
+            34.7882591
+          ],
+          "center_enu": [
+            435.54,
+            651.43
+          ]
+        },
+        {
+          "building_id": "huel-bldg-ne-annex-m",
+          "osm_id": null,
+          "name": "东北区配套楼（中·名称待核）",
+          "category": "support",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8180093,
+            34.7879893
+          ],
+          "center_enu": [
+            427.56,
+            621.5
+          ]
+        },
+        {
+          "building_id": "huel-bldg-ne-annex-s",
+          "osm_id": null,
+          "name": "东北区配套楼（南·名称待核）",
+          "category": "support",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8179222,
+            34.7878119
+          ],
+          "center_enu": [
+            419.59,
+            601.82
+          ]
+        },
+        {
+          "building_id": "huel-bldg-east-n",
+          "osm_id": null,
+          "name": "东侧教学组团北翼",
+          "category": "academic",
+          "levels": 5,
+          "height_m": 22,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8179758,
+            34.7836727
+          ],
+          "center_enu": [
+            424.5,
+            142.64
+          ]
+        },
+        {
+          "building_id": "huel-bldg-east-s",
+          "osm_id": null,
+          "name": "东侧教学组团南翼",
+          "category": "academic",
+          "levels": 5,
+          "height_m": 22,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": true,
+          "center_wgs84": [
+            113.8177612,
+            34.7831793
+          ],
+          "center_enu": [
+            404.86,
+            87.89
+          ]
+        },
+        {
+          "building_id": "huel-bldg-central-w",
+          "osm_id": null,
+          "name": "鼎新楼B座",
+          "category": "training",
+          "levels": 5,
+          "height_m": 22,
+          "height_source": "model_estimate",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8138439,
+            34.7852957
+          ],
+          "center_enu": [
+            46.3,
+            322.69
+          ]
+        },
+        {
+          "building_id": "huel-bldg-central-ne",
+          "osm_id": null,
+          "name": "鼎新楼A座（钟塔）",
+          "category": "auditorium",
+          "levels": 5,
+          "height_m": 40,
+          "height_source": "clock_estimate",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8149422,
+            34.7856906
+          ],
+          "center_enu": [
+            146.83,
+            366.49
+          ]
+        },
+        {
+          "building_id": "huel-bldg-central-se",
+          "osm_id": null,
+          "name": "中部在建组团东南栋",
+          "category": "support",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.814851,
+            34.7853073
+          ],
+          "center_enu": [
+            138.49,
+            323.97
+          ]
+        },
+        {
+          "building_id": "huel-bldg-south-w",
+          "osm_id": null,
+          "name": "南门（正门）",
+          "category": "gate",
+          "levels": 1,
+          "height_m": 12.6,
+          "height_source": "model_estimate",
+          "geometry_source": "esri_z18_verified",
+          "is_hero_landmark": true,
+          "review_required": false,
+          "center_wgs84": [
+            113.8133933,
+            34.7787044
+          ],
+          "center_enu": [
+            5.06,
+            -408.54
+          ]
+        }
+      ]
+    },
+    "site-henu-longzihu": {
+      "site_id": "site-henu-longzihu",
+      "name": "河南大学 · 郑州龙子湖校区",
+      "priority_tier": "stage2_expansion_longzihu_corridor",
+      "is_isolated_demo": false,
+      "render_mode": "georeferenced_maplibre_three",
+      "address": "郑州市郑东新区明理路北段379号",
+      "wgs84_origin": [
+        113.8144,
+        34.8185
+      ],
+      "north_bearing_deg": 0.0,
+      "meters_per_degree": [
+        91489.28488974314,
+        110937.25499050674
+      ],
+      "bbox_wgs84": [
+        113.8101604,
+        34.8162971,
+        113.8186791,
+        34.8206944
+      ],
+      "boundary_osm_id": 1036208264,
+      "dataset_path": "data/spatial/campuses/henu-longzihu.json",
+      "counts": {
+        "buildings_total": 15,
+        "osm_wgs84": 15,
+        "esri_z18_verified": 0,
+        "pending_stage2_places": 42
+      },
+      "camera_presets": {
+        "campus_overview": {
+          "center_wgs84": [
+            113.8144,
+            34.8185
+          ],
+          "zoom": 16.2,
+          "pitch": 52.0,
+          "bearing": 0.0
+        }
+      },
+      "buildings": [
+        {
+          "building_id": "henu-bldg-1294840245",
+          "osm_id": 1294840245,
+          "name": "右岸餐厅",
+          "category": "canteen",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8109331,
+            34.8183453
+          ],
+          "center_enu": [
+            -317.18,
+            -17.16
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1294927412",
+          "osm_id": 1294927412,
+          "name": "友兰学堂南楼C座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8143482,
+            34.8179918
+          ],
+          "center_enu": [
+            -4.74,
+            -56.38
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1294927413",
+          "osm_id": 1294927413,
+          "name": "友兰学堂南楼B座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8137297,
+            34.8178443
+          ],
+          "center_enu": [
+            -61.32,
+            -72.74
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1294927414",
+          "osm_id": 1294927414,
+          "name": "友兰学堂南楼A座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.813761,
+            34.8183141
+          ],
+          "center_enu": [
+            -58.46,
+            -20.62
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1294938703",
+          "osm_id": 1294938703,
+          "name": "九章学堂南楼B座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8166636,
+            34.8178657
+          ],
+          "center_enu": [
+            207.1,
+            -70.37
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1294938704",
+          "osm_id": 1294938704,
+          "name": "九章学堂南楼A座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8166318,
+            34.8183259
+          ],
+          "center_enu": [
+            204.19,
+            -19.32
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1294938705",
+          "osm_id": 1294938705,
+          "name": "九章学堂南楼C座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8160214,
+            34.8180004
+          ],
+          "center_enu": [
+            148.35,
+            -55.42
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1294938706",
+          "osm_id": 1294938706,
+          "name": "友兰学堂中楼",
+          "category": "academic",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8141367,
+            34.8189292
+          ],
+          "center_enu": [
+            -24.09,
+            47.61
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1296134617",
+          "osm_id": 1296134617,
+          "name": "九章学堂北楼B座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8166578,
+            34.8200082
+          ],
+          "center_enu": [
+            206.56,
+            167.32
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1296134618",
+          "osm_id": 1296134618,
+          "name": "九章学堂北楼A座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8166265,
+            34.8195358
+          ],
+          "center_enu": [
+            203.7,
+            114.91
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1296134619",
+          "osm_id": 1296134619,
+          "name": "九章学堂南北楼C座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8160238,
+            34.8198612
+          ],
+          "center_enu": [
+            148.56,
+            151.01
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1296134620",
+          "osm_id": 1296134620,
+          "name": "友兰学堂南北楼C座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8143675,
+            34.8198496
+          ],
+          "center_enu": [
+            -2.97,
+            149.72
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1296134621",
+          "osm_id": 1296134621,
+          "name": "友兰学堂北楼B座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8137168,
+            34.8200198
+          ],
+          "center_enu": [
+            -62.5,
+            168.6
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1296134622",
+          "osm_id": 1296134622,
+          "name": "友兰学堂北楼A座",
+          "category": "academic",
+          "levels": 4.0,
+          "height_m": 14.4,
+          "height_source": "estimated_from_levels",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8137455,
+            34.8195358
+          ],
+          "center_enu": [
+            -59.88,
+            114.91
+          ]
+        },
+        {
+          "building_id": "henu-bldg-1296134623",
+          "osm_id": 1296134623,
+          "name": "九章学堂中楼",
+          "category": "academic",
+          "levels": null,
+          "height_m": 10.8,
+          "height_source": "assumed",
+          "geometry_source": "osm_wgs84",
+          "is_hero_landmark": false,
+          "review_required": false,
+          "center_wgs84": [
+            113.8162557,
+            34.818938
+          ],
+          "center_enu": [
+            169.78,
+            48.59
+          ]
+        }
+      ]
+    },
+    "site-demo-isolated": {
+      "site_id": "site-demo-isolated",
+      "name": "隔离演示沙盘（东苑 / 北辰 / 西湖）",
+      "priority_tier": "stage1_golden_vertical_slice",
+      "is_isolated_demo": true,
+      "render_mode": "isolated_sandbox",
+      "compliance_banner": "隔离测试库 · 虚构业务演示沙盘（严格独立于郑州市真实校址底图与正式统计分母）",
+      "wgs84_origin": null,
+      "north_bearing_deg": 0.0,
+      "dataset_path": "data/spatial/campuses/demo-isolated.json",
+      "counts": {
+        "buildings_total": 24,
+        "east_dorms": 10,
+        "beichen_dorms": 8,
+        "xihu_dorms": 6,
+        "g07_slice_authorized_count": 1
+      },
+      "zones": [
+        {
+          "campus_id": "east-demo",
+          "school_id": "demo-school-a",
+          "name": "东苑（示范演示区）",
+          "service_buildings": [
+            "d01",
+            "d02",
+            "d03",
+            "d04",
+            "d05",
+            "d06",
+            "d07",
+            "d08",
+            "d09",
+            "d10"
+          ],
+          "baseline_2026_11": {
+            "full": 6,
+            "partial": 1,
+            "uncovered": 1,
+            "unknown": 2,
+            "total": 10
+          },
+          "baseline_2026_12": {
+            "full": 6,
+            "partial": 1,
+            "uncovered": 1,
+            "unknown": 2,
+            "total": 10
+          },
+          "camera_presets": {
+            "overview": {
+              "target_enu": [
+                0.0,
+                0.0,
+                8.0
+              ],
+              "camera_enu": [
+                25.0,
+                -185.0,
+                138.0
+              ]
+            },
+            "xray_occluded_d10": {
+              "target_enu": [
+                111.0,
+                0.0,
+                10.0
+              ],
+              "camera_enu": [
+                111.0,
+                -108.0,
+                18.0
+              ],
+              "expected_occluders": [
+                "d03",
+                "d04"
+              ]
+            },
+            "xray_occluded_d09": {
+              "target_enu": [
+                37.0,
+                0.0,
+                10.0
+              ],
+              "camera_enu": [
+                37.0,
+                -108.0,
+                18.0
+              ],
+              "expected_occluders": [
+                "d02",
+                "d03",
+                "d04"
+              ]
+            },
+            "g07_slice_d10": {
+              "target_enu": [
+                111.0,
+                0.0,
+                14.0
+              ],
+              "camera_enu": [
+                172.0,
+                -56.0,
+                34.0
+              ]
+            }
+          }
+        },
+        {
+          "campus_id": "beichen-demo",
+          "school_id": "demo-school-a",
+          "name": "北辰（示范演示区）",
+          "service_buildings": [
+            "bc01",
+            "bc02",
+            "bc03",
+            "bc04",
+            "bc05",
+            "bc06",
+            "bc07",
+            "bc08"
+          ],
+          "baseline_2026_11": {
+            "full": 7,
+            "partial": 0,
+            "uncovered": 0,
+            "unknown": 1,
+            "total": 8
+          },
+          "baseline_2026_12": {
+            "full": 8,
+            "partial": 0,
+            "uncovered": 0,
+            "unknown": 0,
+            "total": 8
+          },
+          "equipment_note": {
+            "ap_planned": 100,
+            "ap_installed": 94,
+            "diff": -6,
+            "change_reason": null
+          },
+          "camera_presets": {
+            "overview": {
+              "target_enu": [
+                337.0,
+                -6.0,
+                8.0
+              ],
+              "camera_enu": [
+                337.0,
+                -165.0,
+                118.0
+              ]
+            }
+          }
+        },
+        {
+          "campus_id": "xihu-demo",
+          "school_id": "demo-school-a",
+          "name": "西湖（示范演示区）",
+          "service_buildings": [
+            "xh01",
+            "xh02",
+            "xh03",
+            "xh04",
+            "xh05",
+            "xh06"
+          ],
+          "baseline_2026_11": {
+            "full": 6,
+            "partial": 0,
+            "uncovered": 0,
+            "unknown": 0,
+            "total": 6
+          },
+          "baseline_2026_12": {
+            "full": 6,
+            "partial": 0,
+            "uncovered": 0,
+            "unknown": 0,
+            "total": 6
+          },
+          "camera_presets": {
+            "overview": {
+              "target_enu": [
+                -307.0,
+                -2.0,
+                8.0
+              ],
+              "camera_enu": [
+                -307.0,
+                -160.0,
+                112.0
+              ]
+            }
+          }
+        },
+        {
+          "campus_id": "east-demo-colocated-b",
+          "school_id": "demo-school-b",
+          "name": "东苑共址合作学院（同址双档案演练）",
+          "colocated_with": "east-demo",
+          "service_buildings": [
+            "d01",
+            "d02",
+            "d03",
+            "d04",
+            "d05",
+            "d06"
+          ],
+          "note": "与东苑共享同一 site-demo-isolated 物理楼群几何，切换后仅重载该校业务档案、覆盖图层与写权限，零模型重载（G01 #4 / T28）。"
+        }
+      ],
+      "occlusion_verification": {
+        "design": "东苑三排南北向布局：南排 d01-d04（y=-48m）正对遮挡中排 d07-d10（y=0m），北排 d05-d06（y=+48m）。",
+        "xray_sightline_d10": {
+          "camera_enu": [
+            111.0,
+            -108.0,
+            18.0
+          ],
+          "target_enu": [
+            111.0,
+            0.0,
+            10.0
+          ],
+          "occluder_building_id": "d04",
+          "ray_height_at_occluder_m": 13.56,
+          "occluder_height_m": 20.4,
+          "verified_occluded": true
+        },
+        "g07_slice_building_id": "d10"
+      },
+      "buildings": [
+        {
+          "building_id": "d01",
+          "zone_campus_id": "east-demo",
+          "name": "东苑1号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -111.0,
+            -48.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "d02",
+          "zone_campus_id": "east-demo",
+          "name": "东苑2号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -37.0,
+            -48.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "d03",
+          "zone_campus_id": "east-demo",
+          "name": "东苑3号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            37.0,
+            -48.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "d04",
+          "zone_campus_id": "east-demo",
+          "name": "东苑4号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            111.0,
+            -48.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "d07",
+          "zone_campus_id": "east-demo",
+          "name": "东苑7号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -111.0,
+            0.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "d01",
+            "d02"
+          ],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "d08",
+          "zone_campus_id": "east-demo",
+          "name": "东苑8号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -37.0,
+            0.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "d02",
+            "d03"
+          ],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "d09",
+          "zone_campus_id": "east-demo",
+          "name": "东苑9号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            37.0,
+            0.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "d02",
+            "d03",
+            "d04"
+          ],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "d10",
+          "zone_campus_id": "east-demo",
+          "name": "东苑10号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            111.0,
+            0.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "d03",
+            "d04"
+          ],
+          "g07_slice_authorized": true
+        },
+        {
+          "building_id": "d05",
+          "zone_campus_id": "east-demo",
+          "name": "东苑5号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -37.0,
+            48.0
+          ],
+          "occlusion_role": "back_north",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "d06",
+          "zone_campus_id": "east-demo",
+          "name": "东苑6号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            37.0,
+            48.0
+          ],
+          "occlusion_role": "back_north",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "bc01",
+          "zone_campus_id": "beichen-demo",
+          "name": "北辰1号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            235.0,
+            -32.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "bc02",
+          "zone_campus_id": "beichen-demo",
+          "name": "北辰2号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            303.0,
+            -32.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "bc03",
+          "zone_campus_id": "beichen-demo",
+          "name": "北辰3号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            371.0,
+            -32.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "bc04",
+          "zone_campus_id": "beichen-demo",
+          "name": "北辰4号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            439.0,
+            -32.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "bc05",
+          "zone_campus_id": "beichen-demo",
+          "name": "北辰5号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            235.0,
+            20.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "bc01"
+          ],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "bc06",
+          "zone_campus_id": "beichen-demo",
+          "name": "北辰6号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            303.0,
+            20.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "bc02"
+          ],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "bc07",
+          "zone_campus_id": "beichen-demo",
+          "name": "北辰7号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            371.0,
+            20.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "bc03"
+          ],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "bc08",
+          "zone_campus_id": "beichen-demo",
+          "name": "北辰8号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            439.0,
+            20.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "bc04"
+          ],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "xh01",
+          "zone_campus_id": "xihu-demo",
+          "name": "西湖1号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -375.0,
+            -28.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "xh02",
+          "zone_campus_id": "xihu-demo",
+          "name": "西湖2号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -307.0,
+            -28.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "xh03",
+          "zone_campus_id": "xihu-demo",
+          "name": "西湖3号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -239.0,
+            -28.0
+          ],
+          "occlusion_role": "front_south",
+          "default_front_occluders": [],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "xh04",
+          "zone_campus_id": "xihu-demo",
+          "name": "西湖4号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -375.0,
+            24.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "xh01"
+          ],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "xh05",
+          "zone_campus_id": "xihu-demo",
+          "name": "西湖5号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -307.0,
+            24.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "xh02"
+          ],
+          "g07_slice_authorized": false
+        },
+        {
+          "building_id": "xh06",
+          "zone_campus_id": "xihu-demo",
+          "name": "西湖6号宿舍楼",
+          "category": "dorm",
+          "levels": 6,
+          "height_m": 20.4,
+          "height_source": "demo_parametric_spec",
+          "geometry_source": "isolated_demo_sandbox",
+          "center_enu": [
+            -239.0,
+            24.0
+          ],
+          "occlusion_role": "middle_occluded",
+          "default_front_occluders": [
+            "xh03"
+          ],
+          "g07_slice_authorized": false
+        }
+      ]
+    }
+  },
+  "city_context_verified_anchors": [
+    {
+      "site_id": "site-henau-wenhua",
+      "school_id": "school-henau",
+      "name": "河南农业大学（文化路校区）",
+      "osm_id": 724672125,
+      "wgs84": [
+        113.656406,
+        34.786459
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-huel-wenbei",
+      "school_id": "school-huel",
+      "name": "河南财经政法大学（文北校区）",
+      "osm_id": 10044718,
+      "wgs84": [
+        113.656333,
+        34.804545
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-zzu-main",
+      "school_id": "school-zzu",
+      "name": "郑州大学（主校区）",
+      "osm_id": 738060348,
+      "wgs84": [
+        113.529267,
+        34.818571
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-zzu-south",
+      "school_id": "school-zzu",
+      "name": "郑州大学（南校区）",
+      "osm_id": 736382720,
+      "wgs84": [
+        113.632656,
+        34.745003
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-zzu-north",
+      "school_id": "school-zzu",
+      "name": "郑州大学（北校区）",
+      "osm_id": 724847302,
+      "wgs84": [
+        113.656425,
+        34.782869
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-zzuli-kexue",
+      "school_id": "school-zzuli",
+      "name": "郑州轻工业大学（科学校区）",
+      "osm_id": 738645026,
+      "wgs84": [
+        113.503501,
+        34.812298
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-zzuli-dongfeng",
+      "school_id": "school-zzuli",
+      "name": "郑州轻工业大学（东风校区）",
+      "osm_id": 724784733,
+      "wgs84": [
+        113.648791,
+        34.798017
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-ncwu-longzihu",
+      "school_id": "school-ncwu",
+      "name": "华北水利水电大学（龙子湖校区）",
+      "osm_id": 182722904,
+      "wgs84": [
+        113.786056,
+        34.782283
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-hactcm-longzihu",
+      "school_id": "school-hactcm",
+      "name": "河南中医药大学（龙子湖校区）",
+      "osm_id": 182722906,
+      "wgs84": [
+        113.799467,
+        34.781489
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-hnpc-longzihu",
+      "school_id": "school-hnpc",
+      "name": "河南警察学院（龙子湖校区）",
+      "osm_id": 182728402,
+      "wgs84": [
+        113.816633,
+        34.791922
+      ],
+      "status": "located_missing_layout"
+    },
+    {
+      "site_id": "site-hnuahe-longzihu",
+      "school_id": "school-hnuahe",
+      "name": "河南牧业经济学院（龙子湖校区）",
+      "osm_id": 182728409,
+      "wgs84": [
+        113.80951,
+        34.804855
+      ],
+      "status": "located_missing_layout"
+    }
+  ]
+}

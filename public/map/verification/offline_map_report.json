@@ -1,0 +1,1330 @@
+{
+  "pmtiles": {
+    "file": "zhengzhou.pmtiles",
+    "sizeBytes": 21135795,
+    "sha256": "31892bdb369bdf63afd64d5df8b4ba3b2f9a6354024088a0210104f3f32e60c3",
+    "bounds": [
+      112.7,
+      34.25,
+      114.25,
+      35
+    ],
+    "minzoom": 0,
+    "maxzoom": 15,
+    "addressedTiles": 16067,
+    "tileEntries": 15591,
+    "tileContents": 14994,
+    "layers": [
+      "boundaries",
+      "buildings",
+      "earth",
+      "landcover",
+      "landuse",
+      "places",
+      "pois",
+      "roads",
+      "water",
+      "transit"
+    ],
+    "features": {
+      "boundaries": 5533,
+      "earth": 16106,
+      "landcover": 48,
+      "water": 12651,
+      "places": 36097,
+      "landuse": 59102,
+      "roads": 79487,
+      "pois": 23598,
+      "buildings": 39413,
+      "transit": 14043
+    },
+    "transit": "Derived from roads (rail) and pois (station, bus_stop, bus_station, subway_entrance, stop)",
+    "sourceBuild": "20261222.pmtiles",
+    "version": "4.15.2",
+    "osmTime": "2026-12-22T04:00:00Z",
+    "attribution": "<a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">&copy; OpenStreetMap</a>",
+    "license": "Open Database License (ODbL) 1.0",
+    "source": "Basemap layers derived from OpenStreetMap and Natural Earth"
+  },
+  "browser": "160.0.8195.19",
+  "localIdeographFontFamily": false,
+  "views": [
+    {
+      "file": "zhengzhou_city_offline_proof.png",
+      "center": [
+        113.68,
+        34.76
+      ],
+      "zoom": 11,
+      "pitch": 0,
+      "bearing": 0,
+      "pixelRatio": 1,
+      "count": {
+        "city-lakes": 1,
+        "districts": 23,
+        "river-names": 13,
+        "road-names": 19,
+        "express": 89,
+        "express-case": 89,
+        "arterial": 84,
+        "arterial-case": 84,
+        "rail": 75,
+        "rivers": 76,
+        "lakes": 46,
+        "shore": 46,
+        "district-borders": 27,
+        "land-use": 3215,
+        "earth": 15
+      },
+      "labels": {
+        "city-lakes": [
+          "龙子湖"
+        ],
+        "districts": [
+          "万滩镇",
+          "中牟县",
+          "乔楼镇",
+          "二七区",
+          "侯寨街道",
+          "古荥镇",
+          "姚家镇",
+          "崔庙镇",
+          "广武镇",
+          "惠济区",
+          "樱桃沟街道",
+          "沟赵乡",
+          "管城区",
+          "花园口镇",
+          "荥阳市",
+          "贾峪镇",
+          "郑州市",
+          "郑庵镇",
+          "金寨乡",
+          "金水区",
+          "马寨镇",
+          "高村乡",
+          "龙湖街道"
+        ],
+        "river-names": [
+          "东西运河",
+          "东风渠",
+          "南干渠",
+          "南水北调中线工程总干渠",
+          "杨桥总干渠",
+          "潮河",
+          "索须河",
+          "贾鲁河",
+          "赵口总干渠"
+        ],
+        "road-names": [
+          "京港澳高速",
+          "连霍高速",
+          "郑云高速",
+          "郑少高速",
+          "郑州机场高速",
+          "郑州绕城高速",
+          "郑州西南绕城高速",
+          "郑民高速"
+        ]
+      }
+    },
+    {
+      "file": "longzihu_3d_basemap_offline_proof.png",
+      "center": [
+        113.82,
+        34.792
+      ],
+      "zoom": 14.5,
+      "pitch": 55,
+      "bearing": -35,
+      "pixelRatio": 2,
+      "padding": {
+        "top": 310,
+        "left": 500,
+        "bottom": 0,
+        "right": 0
+      },
+      "count": {
+        "universities": 12,
+        "lake-names": 2,
+        "neighbourhoods": 6,
+        "river-names": 6,
+        "road-names": 98,
+        "urban-blocks": 60,
+        "express": 115,
+        "express-case": 115,
+        "arterial": 321,
+        "arterial-case": 321,
+        "local": 148,
+        "local-case": 148,
+        "walkways": 28,
+        "rail": 72,
+        "rivers": 27,
+        "lakes": 42,
+        "shore": 42,
+        "district-borders": 30,
+        "campus-edge": 27,
+        "land-use": 431,
+        "earth": 35
+      },
+      "labels": {
+        "universities": [
+          "华北水利水电大学",
+          "河南中医药大学",
+          "河南农业大学（龙子湖校区）",
+          "河南司法警官职业学院",
+          "河南大学(郑州校区)",
+          "河南牧业经济学院(龙子湖校区)",
+          "河南经贸职业学院",
+          "河南职业技术学院",
+          "河南警察学院",
+          "河南财政金融学院（龙子湖校区）",
+          "河南财经政法大学",
+          "郑州航空工业管理学院"
+        ],
+        "lake-names": [
+          "龙子湖",
+          "龙湖"
+        ],
+        "neighbourhoods": [
+          "兴达路街道",
+          "博学路街道",
+          "郑东新区",
+          "金光路街道",
+          "龙子湖街道",
+          "龙湖街道"
+        ],
+        "river-names": [
+          "东风渠",
+          "熊儿河",
+          "贾鲁河",
+          "黄河"
+        ],
+        "road-names": [
+          "东三环",
+          "东四环",
+          "中兴路",
+          "中道西路",
+          "九如路",
+          "京港澳高速",
+          "众意路",
+          "修业街",
+          "刘江西街",
+          "北三环",
+          "北三环东延",
+          "北三环隧道",
+          "博学路",
+          "四季街",
+          "如意河东七街",
+          "如意河东十街",
+          "如意河西四街",
+          "如意西路",
+          "姚夏路",
+          "姚桥路",
+          "平安大道",
+          "文苑北路",
+          "文苑南路",
+          "文苑西路",
+          "明哲路",
+          "明理路",
+          "春雷街",
+          "朝阳路",
+          "杨金路",
+          "沿黄线",
+          "王新街",
+          "相济路",
+          "秋澄街",
+          "育翔路",
+          "连霍高速",
+          "郑开大道",
+          "金水东路",
+          "鸿宝路",
+          "龙子湖东路",
+          "龙子湖北路",
+          "龙子湖南路",
+          "龙子湖西路",
+          "龙泽东路",
+          "龙湖中环北路",
+          "龙湖中环路",
+          "龙湖内环南路",
+          "龙湖内环路",
+          "龙湖外环东路",
+          "龙湖外环北路",
+          "龙源东八街",
+          "龙源十三街隧道",
+          "龙翔一街",
+          "龙翔二街",
+          "龙腾四街"
+        ]
+      }
+    }
+  ],
+  "sprites": 12,
+  "glyphs": {
+    "Regular": {
+      "glyphs": 10640,
+      "ranges": 118
+    },
+    "Medium": {
+      "glyphs": 10640,
+      "ranges": 118
+    }
+  },
+  "totalRequests": 246,
+  "localhostRequests": 246,
+  "externalRequests": 0,
+  "httpErrors": 0,
+  "consoleErrors": 0,
+  "failedRequests": 0,
+  "mapErrors": 0,
+  "rangeResponses": 56,
+  "details": {
+    "external": [],
+    "httpErrors": [],
+    "consoleErrors": [],
+    "failures": [],
+    "mapErrors": []
+  },
+  "requests": [
+    {
+      "url": "http://127.0.0.1:28097/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/lib/maplibre.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/lib/maplibre.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/lib/pmtiles.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/offline.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/style.daylight.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=0-16383",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/sprites/campus-sprite.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/sprites/campus-sprite.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=1540-9634",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2244075-2304607",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2304608-2340642",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2369469-2404610",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2340643-2369468",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2215650-2244074",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2165587-2186880",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2418011-2442251",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2404611-2418010",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=1985290-2002547",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2442252-2459430",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2002548-2021155",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2197340-2215649",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=1934677-1945849",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2186881-2197339",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=2459431-2468689",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/19968-20223.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/20736-20991.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/21248-21503.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/22016-22271.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/22272-22527.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/23296-23551.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/23808-24063.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/24064-24319.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/24576-24831.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/27648-27903.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/27904-28159.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/28160-28415.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/28928-29183.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/31232-31487.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/31488-31743.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/32000-32255.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/32256-32511.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/33280-33535.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/33536-33791.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/35072-35327.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/35840-36095.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/36096-36351.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/36608-36863.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/36864-37119.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/37120-37375.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/38144-38399.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/38912-39167.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/39424-39679.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/39936-40191.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/36608-36863.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/36864-37119.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/38656-38911.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/39424-39679.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/20224-20479.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/26624-26879.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/27136-27391.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/30208-30463.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/34816-35071.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/40704-40959.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/21248-21503.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/22272-22527.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/23808-24063.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/26368-26623.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/26624-26879.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/32256-32511.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/35072-35327.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/26368-26623.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/28416-28671.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/40448-40703.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/19968-20223.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/28160-28415.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/28416-28671.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/23552-23807.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/24320-24575.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/27648-27903.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/26880-27135.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/27392-27647.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/38400-38655.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/20992-21247.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/30976-31231.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/32768-33023.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/33792-34047.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/35328-35583.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/38656-38911.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/25856-26111.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/26112-26367.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/40448-40703.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/23552-23807.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/20736-20991.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/29184-29439.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/31744-31999.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/22784-23039.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/29440-29695.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/22528-22783.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/25856-26111.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/26112-26367.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/34304-34559.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/34560-34815.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/lib/maplibre.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/lib/maplibre.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/lib/pmtiles.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/offline.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/style.daylight.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=0-16383",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/sprites/campus-sprite@2x.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/sprites/campus-sprite@2x.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=1540-9634",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10479353-10485801",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10608071-10617244",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10475288-10479352",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10617245-10625996",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10485802-10488034",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10500161-10505560",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10468752-10473417",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10598721-10608070",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10592835-10598720",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10681241-10684273",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10625997-10630331",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10505561-10512052",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10634599-10638327",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10558087-10568032",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10584840-10592834",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10679321-10681240",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10630332-10632196",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10638328-10643680",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10632197-10634598",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10568033-10579026",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10579027-10584839",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10677894-10679320",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10653473-10657088",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10669359-10671320",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10643681-10648036",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10668272-10669358",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10648037-10653472",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10657089-10660788",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=9553145-9560227",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10671321-10673091",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=9445310-9449150",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10667160-10668271",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=9442295-9445309",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=9545778-9553144",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=10763964-10764886",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=9449151-9456343",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/zhengzhou.pmtiles",
+      "range": "bytes=9537424-9545777",
+      "status": 206
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/20736-20991.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/23296-23551.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/28160-28415.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/34816-35071.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/36096-36351.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/36864-37119.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/37120-37375.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/40704-40959.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/19968-20223.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/22016-22271.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/22784-23039.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/23296-23551.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/24064-24319.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/24320-24575.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/26368-26623.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/27648-27903.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/28160-28415.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/28416-28671.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/29440-29695.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/36096-36351.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/36864-37119.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/37120-37375.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/39424-39679.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/19968-20223.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/21248-21503.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/22784-23039.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/25856-26111.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/27648-27903.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/32256-32511.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/32768-33023.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/33536-33791.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/35584-35839.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/38400-38655.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/20224-20479.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/21248-21503.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/23552-23807.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/26112-26367.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/29696-29951.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/34816-35071.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/35072-35327.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/40704-40959.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/35840-36095.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/39936-40191.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/25856-26111.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/26624-26879.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/33280-33535.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/0-255.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/20224-20479.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/23808-24063.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/24576-24831.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/25088-25343.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/26624-26879.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/27904-28159.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/29184-29439.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/30976-31231.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/34560-34815.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/65280-65535.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/38912-39167.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/24064-24319.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/26368-26623.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/35840-36095.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/20992-21247.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/29696-29951.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/29952-30207.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/31232-31487.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/31488-31743.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/33280-33535.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/20992-21247.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/36608-36863.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/38656-38911.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/32512-32767.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/32768-33023.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/38400-38655.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/22272-22527.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/28928-29183.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/20736-20991.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/24576-24831.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/24832-25087.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/27904-28159.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/28928-29183.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/30208-30463.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/30976-31231.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/38912-39167.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/40448-40703.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/21504-21759.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/35072-35327.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/36608-36863.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/32256-32511.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/40448-40703.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/33024-33279.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/23808-24063.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/29952-30207.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/37888-38143.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/22272-22527.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Regular/29184-29439.pbf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:28097/map/glyphs/Noto%20Sans%20Medium/22016-22271.pbf",
+      "status": 200
+    }
+  ]
+}
