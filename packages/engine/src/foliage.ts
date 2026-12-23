@@ -2,6 +2,9 @@ import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { DeviceTier, SiteBlueprint } from './types.js'
 import type { Resources } from './resources.js'
+import { SUN_DIR } from './camera.js'
+
+const sunGLSL = `vec3(${SUN_DIR.x.toFixed(4)}, ${SUN_DIR.y.toFixed(4)}, ${SUN_DIR.z.toFixed(4)})`
 
 export interface TreePlacement {
   x: number; y: number; z: number; scale: number; rotY: number; species: string
@@ -117,7 +120,7 @@ export function foliage(assets: Resources, placements: TreePlacement[], site: Si
   // Render all 4 species' sculpted 3D branching trunks in ONE BatchedMesh DrawCall.
   const activeKeys = speciesOrder.filter(k => species[k].length > 0)
   if (trees.length && activeKeys.length) {
-    const barkMat = new T.MeshStandardMaterial({color: '#644B3A', roughness: .92, metalness: 0})
+    const barkMat = new T.MeshStandardMaterial({color: '#735946', roughness: .92, metalness: 0})
     const fallbackTrunk = new T.CylinderGeometry(.085, .21, 5.2, 5, 1, true).translate(0, 2.6, 0)
     const rawTrunks = new Map<SpeciesKey, T.BufferGeometry>()
     for (const k of activeKeys) {
@@ -193,6 +196,10 @@ export function foliage(assets: Resources, placements: TreePlacement[], site: Si
   for (const key of activeKeys) {
     const group = species[key]
     const sculpted = extractGeometry(speciesRoot, 'CANOPY_' + key)
+    const canopyGeo = sculpted ?? fallbackCrown(key === 'willow')
+    canopyGeo.computeBoundingBox()
+    const crownMinY = canopyGeo.boundingBox?.min.y ?? 1.5
+    const crownSpan = Math.max(1.0, (canopyGeo.boundingBox?.max.y ?? 7.5) - crownMinY)
     const family = textures[key]
     const map = assets.texture(family + '_albedo.webp', true)
     const normalMap = assets.texture(family + '_normal.webp', false)
@@ -202,33 +209,56 @@ export function foliage(assets: Resources, placements: TreePlacement[], site: Si
     map.wrapS = map.wrapT = T.ClampToEdgeWrapping
     normalMap.wrapS = normalMap.wrapT = T.ClampToEdgeWrapping
     const leaves = new T.MeshStandardMaterial({
-      map, normalMap, normalScale: new T.Vector2(.55, .55),
+      map, normalMap, normalScale: new T.Vector2(.45, .45),
       alphaTest: key === 'autumn' || key === 'pine' ? .48 : .44,
-      side: T.DoubleSide, roughness: .74, metalness: 0,
+      side: T.DoubleSide, roughness: .76, metalness: 0,
     })
     // Three's default program key only sees the callback source, not the captured species.
-    leaves.customProgramCacheKey = () => key === 'autumn' || key === 'pine' ? 'foliage/' + key : 'foliage/green'
+    leaves.customProgramCacheKey = () => 'foliage/' + key
+    const sssTint = key === 'autumn' ? 'vec3(1.35, 0.90, 0.38)'
+      : key === 'pine' ? 'vec3(0.55, 0.98, 0.48)'
+      : 'vec3(1.15, 1.28, 0.40)'
     leaves.onBeforeCompile = shader => {
+      shader.vertexShader = 'varying float vCrownFrac;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
+        #include <begin_vertex>
+        vCrownFrac = clamp((position.y - ${crownMinY.toFixed(2)}) / ${crownSpan.toFixed(2)}, 0.0, 1.0);
+      `)
+      shader.fragmentShader = 'varying float vCrownFrac;\n' + shader.fragmentShader
       if (key === 'pine') {
         // Convert warm feathery redwood needles to neutral luminance before multiplying evergreen pine instance tints.
         shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
           #include <map_fragment>
           float pineLum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-          diffuseColor.rgb = vec3(clamp(pineLum * 1.48, 0.28, 1.0));
+          diffuseColor.rgb = vec3(clamp(pineLum * 1.62, 0.30, 1.0)) * mix(0.76, 1.12, vCrownFrac);
         `)
       } else if (key === 'autumn') {
         // Lift warm russet redwood fronds slightly toward sunlit golden autumn foliage under AgX.
         shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
           #include <map_fragment>
-          diffuseColor.rgb = clamp(diffuseColor.rgb * vec3(1.22, 1.32, 1.05), 0.0, 1.0);
+          diffuseColor.rgb = clamp(diffuseColor.rgb * vec3(1.25, 1.35, 1.05), 0.0, 1.0) * mix(0.78, 1.14, vCrownFrac);
+        `)
+      } else {
+        // Lift dark linear camphor/willow albedo toward lush chlorophyll green with volumetric crown shading.
+        shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+          #include <map_fragment>
+          diffuseColor.rgb = clamp(diffuseColor.rgb * vec3(1.02, 1.30, 0.76), 0.0, 1.0) * mix(0.68, 1.16, vCrownFrac);
         `)
       }
-      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', `
-        #include <normal_fragment_begin>
-        normal = normalize(normal + mat3(viewMatrix) * vec3(0., .50, 0.));
-      `)
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <normal_fragment_begin>', `
+          #include <normal_fragment_begin>
+          normal = normalize(normal + mat3(viewMatrix) * vec3(0., .55, 0.));
+        `)
+        .replace('#include <opaque_fragment>', `
+          vec3 fWN = normalize(inverseTransformDirection(normal, viewMatrix));
+          vec3 fWV = normalize(inverseTransformDirection(normalize(vViewPosition), viewMatrix));
+          float fBack = pow(clamp(dot(fWV, -${sunGLSL}), 0.0, 1.0), 2.5);
+          float fWrap = clamp((dot(fWN, ${sunGLSL}) + 0.55) / 1.55, 0.0, 1.0);
+          outgoingLight += diffuseColor.rgb * ${sssTint} * (0.14 * fWrap + 0.22 * fBack) * mix(0.45, 1.0, vCrownFrac);
+          #include <opaque_fragment>
+        `)
     }
-    batchCanopy(group, sculpted ?? fallbackCrown(key === 'willow'), leaves, tints[key])
+    batchCanopy(group, canopyGeo, leaves, tints[key])
   }
   return {count:trees.length, update}
 }

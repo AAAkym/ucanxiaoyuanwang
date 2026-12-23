@@ -4,10 +4,10 @@ import type { Campus3DEngineOptions, DeviceTier, EngineMode, EngineDiagnostics, 
   FocusOptions, BuildingStates, SemanticLayerMode, CoverageState, OcclusionMode, FloorSliceState,
   SpatialBlueprint, SiteBlueprint } from './types.js'
 import { cityView, createMap, GeoFrame, maskBuildings, showCampusPins, styleFor, view } from './map.js'
-import { approachCampus, detectTier, fitShadowFrustum, focusMap, illuminate, MapDragRig, pickInput, Sandbox } from './camera.js'
+import { approachCampus, detectTier, fitFocusShadowFrustum, fitShadowFrustum, focusMap, illuminate, MapDragRig, pickInput, Sandbox } from './camera.js'
 import { Buildings } from './buildings.js'
 import { foliage, type TreePlacement } from './foliage.js'
-import { enableCampusFade, Materials } from './materials.js'
+import { enableCampusFade, enableRadialFog, Materials } from './materials.js'
 import { json, nextFrame, Resources } from './resources.js'
 
 export { floorPlan } from './floor-plan.js'
@@ -35,6 +35,7 @@ class Site {
   sandbox?: Sandbox
   geo?: GeoFrame
   buildings?: Buildings
+  campusRoot?: T.Object3D
   trees?: ReturnType<typeof foliage>
   masked = false
   fade = new T.Uniform(1)
@@ -293,7 +294,9 @@ export class Campus3DEngine {
         if (this.obsolete(id)) return
       }
       await buildings.assemble(root,site.abort.signal)
+      site.campusRoot = root
       site.trees = foliage(site.assets,Array.isArray(trees) ? trees : trees.trees, meta, this.tier, speciesRoot)
+      enableRadialFog(site.assets.scene, sandbox ? 180 : 620)
       if (site.geo && !this.reduced) enableCampusFade(site.assets.scene,site.fade)
       await site.assets.prepare(site.camera)
       if (this.obsolete(id)) return
@@ -480,6 +483,10 @@ export class Campus3DEngine {
     if (!b || !site?.buildings) return
     const changed = site.buildings.selected !== b
     site.buildings.select(b)
+    if (changed && site.renderer.shadowMap.enabled && site.campusRoot) {
+      fitFocusShadowFrustum(site.sun, b.bounds, site.campusRoot, !!site.sandbox)
+      site.buildings.shadowDirty = true
+    }
     const angle = opts.angle ?? 'auto'
     const orbit = !!opts.orbit && !this.reduced
     if (site.sandbox) site.sandbox.building(b,angle,this.duration(760),orbit)
@@ -524,6 +531,10 @@ export class Campus3DEngine {
     this.setOcclusionMode('none')
     const selected = site.buildings?.selected
     site.buildings?.select(null)
+    if (selected && site.renderer.shadowMap.enabled && site.campusRoot && site.buildings) {
+      fitShadowFrustum(site.sun, site.campusRoot, !!site.sandbox)
+      site.buildings.shadowDirty = true
+    }
     if (site.buildings?.hover(null)) {
       if (site.sandbox) site.sandbox.setHover(false)
       else this.mapRig?.setHover(false)

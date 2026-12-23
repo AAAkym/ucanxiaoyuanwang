@@ -16,27 +16,38 @@ export function detectTier(container: HTMLElement): DeviceTier {
   return mobile ? low ? 'mobile-low' : 'mobile-medium' : low ? 'desktop-medium' : 'desktop-high'
 }
 
+// Crisp golden late-morning sunlight: 33.5° elevation (polar 56.5°), SSE azimuth 140° (theta 40°).
+export const SUN_DIR = new T.Vector3()
+  .setFromSphericalCoords(1, T.MathUtils.degToRad(56.5), T.MathUtils.degToRad(40))
+  .normalize()
+
+export function shadowResolution(tier: DeviceTier) {
+  return tier === 'desktop-high' ? 4096 : tier === 'desktop-medium' ? 2048 : tier === 'mobile-medium' ? 1024 : 0
+}
+
 export function illuminate(renderer: T.WebGLRenderer, scene: T.Scene, tier: DeviceTier, sandbox: boolean) {
   renderer.toneMapping = T.AgXToneMapping
-  renderer.toneMappingExposure = 1.04
+  renderer.toneMappingExposure = 1.05
   renderer.outputColorSpace = T.SRGBColorSpace
   renderer.autoClear = sandbox
-  renderer.shadowMap.enabled = tier.startsWith('desktop')
+  const mapSize = shadowResolution(tier)
+  renderer.shadowMap.enabled = mapSize > 0
   renderer.shadowMap.type = T.PCFSoftShadowMap
   renderer.shadowMap.autoUpdate = false
   renderer.shadowMap.needsUpdate = true
-  const sun = new T.DirectionalLight('#FFF1D6', 3.25)
-  // Golden oblique sunlight at 26.5° elevation (polar angle 63.5°) from SSE
-  sun.position.setFromSphericalCoords(1450, T.MathUtils.degToRad(63.5), T.MathUtils.degToRad(44))
+  // Align HDRI sun spot (azimuth 73.8° in equirect) with SUN_DIR (50.0° in XZ).
+  scene.environmentRotation.set(0, T.MathUtils.degToRad(23.8), 0)
+  const sun = new T.DirectionalLight('#FFF1D8', 3.65)
+  sun.position.copy(SUN_DIR).multiplyScalar(1450)
   sun.castShadow = renderer.shadowMap.enabled
-  sun.shadow.mapSize.setScalar(2048)
-  sun.shadow.normalBias = 0.08
-  sun.shadow.bias = -0.0002
-  sun.shadow.radius = 2
+  if (mapSize > 0) sun.shadow.mapSize.setScalar(mapSize)
+  sun.shadow.normalBias = mapSize >= 4096 ? 0.05 : 0.075
+  sun.shadow.bias = -0.00018
   const r = sandbox ? 460 : 720
   Object.assign(sun.shadow.camera, {left:-r,right:r,top:r,bottom:-r,near:50,far:2800})
   sun.shadow.camera.updateProjectionMatrix()
-  scene.add(new T.HemisphereLight('#C6E2FF', '#7B7466', 0.22), sun, sun.target)
+  // Crisp cool-blue sky fill + warm stone bounce with ~4.8:1 sunlit contrast ratio.
+  scene.add(new T.HemisphereLight('#A8D4FF', '#B8AA92', 0.38), sun, sun.target)
   return sun
 }
 
@@ -44,9 +55,8 @@ export function fitShadowFrustum(sun: T.DirectionalLight, root: T.Object3D, sand
   const box = new T.Box3().setFromObject(root)
   if (box.isEmpty()) return
   const center = box.getCenter(new T.Vector3())
-  const dir = sun.position.clone().sub(sun.target.position).normalize()
   sun.target.position.copy(center)
-  sun.position.copy(center).addScaledVector(dir, sandbox ? 1000 : 1600)
+  sun.position.copy(center).addScaledVector(SUN_DIR, sandbox ? 1000 : 1600)
   // Fit each axis in light space. A square based on the ground diagonal
   // wastes much of the map along the foreshortened direction.
   const lightView = new T.Matrix4().lookAt(sun.position, center, sun.up)
@@ -57,6 +67,37 @@ export function fitShadowFrustum(sun: T.DirectionalLight, root: T.Object3D, sand
     left: min.x-pad, right: max.x+pad, top: max.y+pad, bottom: min.y-pad,
     near: Math.max(1,-max.z-pad), far: -min.z+pad,
   })
+  sun.shadow.normalBias = sun.shadow.mapSize.x >= 4096 ? 0.05 : 0.075
+  sun.shadow.bias = -0.00018
+  sun.shadow.camera.updateProjectionMatrix()
+  sun.target.updateMatrixWorld()
+  sun.updateMatrixWorld()
+}
+
+/** Tighten shadow frustum around a focused building for crisp ~5-20 cm close-up shadows
+ * while retaining full-campus depth (near/far) so upwind towers never clip out. */
+export function fitFocusShadowFrustum(sun: T.DirectionalLight, targetBounds: T.Box3, root: T.Object3D, sandbox: boolean) {
+  const fullBox = new T.Box3().setFromObject(root)
+  if (fullBox.isEmpty() || targetBounds.isEmpty()) return
+  const center = targetBounds.getCenter(new T.Vector3())
+  const radius = targetBounds.getBoundingSphere(new T.Sphere()).radius
+  const margin = Math.max(115, radius * 4.2)
+  const focusBox = targetBounds.clone().expandByScalar(margin).intersect(fullBox)
+  if (focusBox.isEmpty()) return
+  sun.target.position.copy(center)
+  sun.position.copy(center).addScaledVector(SUN_DIR, sandbox ? 1000 : 1600)
+  const lightView = new T.Matrix4().lookAt(sun.position, center, sun.up)
+    .setPosition(sun.position).invert()
+  const fullLight = fullBox.clone().applyMatrix4(lightView)
+  const focusLight = focusBox.applyMatrix4(lightView)
+  const pad = 8
+  Object.assign(sun.shadow.camera, {
+    left: focusLight.min.x-pad, right: focusLight.max.x+pad,
+    top: focusLight.max.y+pad, bottom: focusLight.min.y-pad,
+    near: Math.max(1, -fullLight.max.z-pad), far: -fullLight.min.z+pad,
+  })
+  sun.shadow.normalBias = sun.shadow.mapSize.x >= 4096 ? 0.018 : 0.032
+  sun.shadow.bias = -0.00009
   sun.shadow.camera.updateProjectionMatrix()
   sun.target.updateMatrixWorld()
   sun.updateMatrixWorld()

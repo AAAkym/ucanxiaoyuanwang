@@ -172,14 +172,23 @@ export class Sections {
       source?.onBeforeCompile(shader,renderer)
       shader.uniforms.activeStorey=this.active
       shader.uniforms.ice={value:ice}
-      shader.vertexShader='attribute float storey; varying float floorNumber;\n'+shader.vertexShader.replace(
-        '#include <begin_vertex>', '#include <begin_vertex>\n floorNumber = storey;')
+      shader.vertexShader='attribute float storey; varying float floorNumber;\n'+shader.vertexShader
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n floorNumber = storey;')
       shader.fragmentShader='varying float floorNumber; uniform float activeStorey; uniform vec3 ice;\n'+
         shader.fragmentShader.replace('#include <opaque_fragment>',`
           if (floorNumber>=0. && abs(floorNumber-activeStorey)<.25) {
             outgoingLight = outgoingLight * .76 + ice * vec3(.24, .65, 1.06) * (.52 + .72 * diffuseColor.rgb);
           }
-          #include <opaque_fragment>`)
+          #include <opaque_fragment>`).replace('#include <fog_fragment>',`
+          #ifdef USE_FOG
+            float ucanFogD = max(0.0, length(vViewPosition) - 620.0);
+            #ifdef FOG_EXP2
+              float fogFactor = 1.0 - exp( - fogDensity * fogDensity * ucanFogD * ucanFogD );
+            #else
+              float fogFactor = smoothstep( fogNear, fogFar, ucanFogD );
+            #endif
+            gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );
+          #endif`)
     }
     const mesh=new T.Mesh(geometry,material)
     mesh.castShadow=mesh.receiveShadow=true

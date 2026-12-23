@@ -10,11 +10,11 @@
     "anchor": "map",
     "position": [
       1.4,
-      220,
-      36
+      140,
+      56.5
     ],
-    "intensity": 0.38,
-    "color": "#fffdf7"
+    "intensity": 0.42,
+    "color": "#fff8ec"
   },
   "sources": {
     "zz": {

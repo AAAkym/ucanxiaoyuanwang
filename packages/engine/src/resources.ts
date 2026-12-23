@@ -259,29 +259,37 @@ export class Resources {
       dome.userData.pickable = false
       const lawnTex = this.texture('jiangnan_lawn_albedo.webp', true)
       lawnTex.repeat.set(160, 160)
-      const surround = new T.Mesh(new T.PlaneGeometry(5200,5200).rotateX(-Math.PI/2),
-        new T.MeshStandardMaterial({color:'#7E936D', map:lawnTex, roughness:.95, metalness:0}))
+      const surroundMat = new T.MeshStandardMaterial({color:'#5B7A43', map:lawnTex, roughness:.95, metalness:0})
+      surroundMat.customProgramCacheKey = () => 'sandbox/surround-lawn'
+      surroundMat.onBeforeCompile = shader => {
+        shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+          vec4 texel = texture2D(map, vMapUv);
+          vec3 normTex = clamp(texel.rgb / vec3(0.072, 0.173, 0.034), 0.55, 1.50);
+          diffuseColor.rgb *= mix(vec3(1.0), normTex, 0.42);
+        `)
+      }
+      const surround = new T.Mesh(new T.PlaneGeometry(5200,5200,24,24).rotateX(-Math.PI/2), surroundMat)
       // Stay well below the -1.20m sunken lake basin so water surfaces are never occluded.
       surround.position.y = -1.45
       surround.receiveShadow = true
       surround.userData.pickable = false
-      this.scene.fog = new T.FogExp2('#cfe4f5', 0.00145)
+      this.scene.fog = new T.FogExp2('#d4e7f7', 0.00062)
       dome.material.fog = false
       dome.material.onBeforeCompile = shader => {
         shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
           #include <map_fragment>
-          diffuseColor.rgb = mix(vec3(.812,.894,.961), diffuseColor.rgb, smoothstep(.505,.61,vMapUv.y));
+          diffuseColor.rgb = mix(vec3(.831,.906,.969), diffuseColor.rgb, smoothstep(.505,.61,vMapUv.y));
         `)
       }
       this.scene.add(dome, surround, ...this.sandboxEnclosure(tier === 'mobile-low' ? 147 : tier === 'mobile-medium' ? 168 : 420))
     } else {
-      // Subtle light-blue aerial perspective haze in Geo mode matching MapLibre horizon fog.
-      this.scene.fog = new T.FogExp2('#d4e6f5', 0.00038)
+      // Delicate sky-blue aerial haze starting beyond overview midground so foreground stays vivid.
+      this.scene.fog = new T.FogExp2('#d8eaf8', 0.00022)
       const probe=await this.probe().catch(()=>null)
       if (this.disposed) return
       if (probe) {
         this.scene.environment=probe
-        this.scene.environmentIntensity=.44
+        this.scene.environmentIntensity=.56
         return
       }
     }
@@ -292,9 +300,8 @@ export class Resources {
     try {
       this.environment = pmrem.fromEquirectangular(hdr)
       this.scene.environment = this.environment.texture
-      // Keep ambient IBL restrained so oblique sun shadows stay rich and sculptural,
-      // while glass/water compensate via high material envMapIntensity.
-      this.scene.environmentIntensity = 0.44
+      // Balanced daylight IBL so sky fills shadowed faces cleanly while sun shadows stay crisp.
+      this.scene.environmentIntensity = 0.56
     } finally {
       pmrem.dispose()
       hdr.dispose()
@@ -334,7 +341,7 @@ export class Resources {
       map: leafTex, alphaTest: .42, side: T.DoubleSide, roughness: .88, metalness: 0,
     })
     const placements: {x:number; y:number; z:number; sx:number; sy:number; sz:number; c:T.Color}[] = []
-    const palette = ['#7F9A69', '#8EA674', '#6E885B', '#98A878', '#748E62']
+    const palette = ['#9BB77F', '#A9C28B', '#8AA670', '#B3C691', '#91AC78']
     for (let i = 0; i < treeCount; i++) {
       const side = i % 4
       const margin = 38 + rand() * 260
