@@ -8,6 +8,7 @@
   --red: #cd0019;
   --line: #d8e2eb;
   --surface: #f7fbff;
+  --screen-height: 100dvh;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --left: max(10px, env(safe-area-inset-left, 0px));
@@ -51,7 +52,7 @@ button:disabled { opacity: .6; cursor: wait; }
   inset: 0;
   width: 100%;
   height: 100vh;
-  height: 100dvh;
+  height: var(--screen-height);
 }
 
 #scene canvas { touch-action: none; }
@@ -198,13 +199,13 @@ button:disabled { opacity: .6; cursor: wait; }
   flex-direction: column;
   justify-self: center;
   width: min(100%, 540px);
-  max-height: min(335px, 47dvh);
+  max-height: min(335px, var(--screen-height) * .47);
   min-height: 0;
   overflow: hidden;
   overscroll-behavior: contain;
   border-radius: 18px;
 }
-.drawer[data-state="expanded"] { height: min(435px, 53dvh); max-height: none; }
+.drawer[data-state="expanded"] { height: min(435px, var(--screen-height) * .53); max-height: none; }
 .handle {
   display: grid;
   flex: 0 0 23px;
@@ -368,7 +369,7 @@ button:disabled { opacity: .6; cursor: wait; }
   display: flex;
   flex-direction: column;
   width: min(100%, 540px);
-  max-height: min(680px, calc(100dvh - var(--safe-top) - var(--safe-bottom) - 75px));
+  max-height: min(680px, var(--screen-height) - var(--safe-top) - var(--safe-bottom) - 75px);
   overflow: hidden;
   border-radius: 18px;
 }
@@ -425,7 +426,7 @@ button:disabled { opacity: .6; cursor: wait; }
   z-index: 4;
   top: calc(var(--safe-top) + 60px);
   inset-inline: var(--left) var(--right);
-  max-height: min(360px, 50dvh);
+  max-height: min(360px, var(--screen-height) * .5);
   padding: 7px 10px;
   border-radius: 11px;
 }
@@ -451,7 +452,7 @@ button:disabled { opacity: .6; cursor: wait; }
   .lower { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   .tools { grid-area: 1 / 2; }
   .drawer { grid-area: 1 / 1; }
-  .drawer[data-state="expanded"] { height: 56dvh; }
+  .drawer[data-state="expanded"] { height: calc(var(--screen-height) * .56); }
 }
 
 @media (max-width: 340px) {
@@ -459,4 +460,81 @@ button:disabled { opacity: .6; cursor: wait; }
   .places button { padding-inline: 6px; }
   .tool-row { flex-wrap: wrap; }
   .tool-row .icon-button { flex-basis: calc(50% - 5px); }
+}
+
+/* Desktop H5 preview. Give the map its actual screen size so pointer picking,
+   camera framing and canvas resolution use the same coordinates. */
+@media (min-width: 520px) and (pointer: fine), (min-width: 1024px) {
+  :root {
+    background: #fff;
+    --screen-height: min(844px, 100dvh - 60px);
+    --screen-width: clamp(344px, var(--screen-height) * 390 / 844, 390px);
+    --screen-radius: 40px;
+    --safe-top: 34px;
+    --safe-bottom: 23px;
+  }
+
+  body, #sheet {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: var(--screen-width);
+    height: var(--screen-height);
+    border-radius: var(--screen-radius);
+  }
+  body {
+    background: #d8ecfa;
+    box-shadow:
+      0 0 0 8px #101113,
+      0 0 0 9px #4e5156,
+      0 0 0 11px #292a2e,
+      0 0 0 12px #85878b,
+      0 12px 30px 8px rgb(18 23 32 / 15%);
+  }
+  #scene, #header, .lower, #search-results, #toast { position: absolute; }
+
+  /* In stacked mode keep the tool rail below the header and attribution. */
+  @media (min-height: 741px) {
+    .lower {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(var(--screen-height) - var(--safe-top) - var(--safe-bottom) - 104px);
+    }
+    .tools { align-self: flex-end; flex-shrink: 0; }
+  }
+
+  /* A modal is in the browser's top layer, outside the body's rounded clip. */
+  #sheet::backdrop { background: transparent; }
+  #sheet { background: rgb(12 31 48 / 39%); }
+
+  :root::before, :root::after, body::before, body::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-radius: 999px;
+  }
+  /* Volume and power keys, just outside the metal rim. */
+  :root::before, :root::after {
+    top: calc(50% - var(--screen-height) * .24);
+    width: 4px;
+    height: 54px;
+    background: #494b50;
+  }
+  :root::before {
+    left: calc(50% - var(--screen-width) / 2 - 15px);
+    box-shadow: 0 66px #494b50;
+  }
+  :root::after {
+    right: calc(50% - var(--screen-width) / 2 - 15px);
+    margin-top: 46px;
+    height: 84px;
+  }
+  body::before, body::after { z-index: 6; left: 50%; transform: translateX(-50%); }
+  body::before {
+    top: 7px;
+    width: 86px;
+    height: 22px;
+    background: radial-gradient(circle at 86% 50%, #324052, #15171e 3px, #08090b 4px);
+  }
+  body::after { bottom: 9px; width: 110px; height: 4px; background: #111; }
 }
