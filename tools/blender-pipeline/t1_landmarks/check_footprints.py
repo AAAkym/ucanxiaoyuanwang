@@ -34,7 +34,33 @@ def check(row):
         and f.normal.z < -0.999
         and abs(coords[list(f.vertices), 2]).max() < 0.0005
     ]
-    shape = union_all(faces)
+    if obj.get("sectionPlateM"):
+        # Longzihu's plinth courses share the slab material. The courses
+        # and steps have their own vertices. Recover the continuous slab
+        # by shared edges, independent of the expected survey coordinates.
+        from collections import defaultdict
+        from itertools import pairwise
+
+        neighbors = defaultdict(set)
+        for i, face in enumerate(faces):
+            for a, b in pairwise(face.exterior.coords):
+                neighbors[tuple(sorted((a, b)))].add(i)
+        groups = []
+        unseen = set(range(len(faces)))
+        while unseen:
+            todo = [unseen.pop()]
+            group = []
+            while todo:
+                face = faces[todo.pop()]
+                group.append(face)
+                for a, b in pairwise(face.exterior.coords):
+                    found = neighbors[tuple(sorted((a, b)))] & unseen
+                    todo.extend(found)
+                    unseen -= found
+            groups.append(union_all(group))
+        shape = max(groups, key=lambda g: g.area)
+    else:
+        shape = union_all(faces)
     assert (
         shape.is_valid
         and shape.geom_type == "Polygon"
@@ -58,9 +84,16 @@ def check(row):
 
 
 if __name__ == "__main__":
+    henau = "--henau" in sys.argv
+    if henau:
+        from henau_audit import audit as henau_audit
+    campus = "henau-longzihu" if henau else "huel-zhengdong"
     buildings = json.loads(
-        (ROOT / "data/spatial/campuses/huel-zhengdong.json").read_text()
+        (ROOT / f"data/spatial/campuses/{campus}.json").read_text()
     )["buildings"]
     rows = {b["building_id"]: b for b in buildings}
-    reports = [check(rows[r["id"]]) for r in audit().values()]
-    (QA / "footprints.json").write_text(json.dumps(reports, indent=2) + "\n")
+    entries = henau_audit() if henau else audit()
+    reports = [check(rows[r["id"]]) for r in entries.values()]
+    out = QA / "henau" if henau else QA
+    out.mkdir(exist_ok=True, parents=True)
+    (out / "footprints.json").write_text(json.dumps(reports, indent=2) + "\n")

@@ -7,15 +7,22 @@ import {chromium} from 'playwright-core'
 import {createServer} from '../../packages/api/dist/server.js'
 
 const root=resolve(import.meta.dirname,'../..')
-const out=join(root,'tools/blender-pipeline/.qa/t1')
+const henau=process.argv.includes('--henau')
+const school=henau?'henau':'huel'
+const campusKey=henau?'henau-longzihu':'huel-zhengdong'
+const qa=join(root,'tools/blender-pipeline/.qa/t1')
+const out=henau?join(qa,'henau'):process.argv.includes('--regression')?join(qa,'henau','huel'):qa
 mkdirSync(out,{recursive:true})
 const json=file=>JSON.parse(readFileSync(file))
-const manifest=json(join(root,'public/assets/models/landmarks/manifest.json'))['site-huel-zhengdong']
-const campus=json(join(root,'data/spatial/campuses/huel-zhengdong.json'))
-const ids={wentao:'574058098',wenjin:'574058100',jianshu:'east-s',office:'574058097',canteen2:'574058125',canteen3:'574058136'}
+const manifest=json(join(root,'public/assets/models/landmarks/manifest.json'))['site-'+campusKey]
+const campus=json(join(root,'data/spatial/campuses/'+campusKey+'.json'))
+const ids=henau?{
+  fanta_a:'545129412',fanta_b:'545129413',fanta_c:'545129414',fanta_d:'1079770663',fanta_e:'1079770664',
+  lab1:'574091419',lab2_s:'1079679067',lab2_m:'1079679065',lab2_n:'1079679066',admin:'574091418',gym:'574091417',
+}:{wentao:'574058098',wenjin:'574058100',jianshu:'east-s',office:'574058097',canteen2:'574058125',canteen3:'574058136'}
 const rows=Object.entries(ids).map(([name,suffix])=>{
-  const dir=join(out,'huel_'+name)
-  const id='huel-bldg-'+suffix
+  const dir=join(qa,school+'_'+name)
+  const id=school+'-bldg-'+suffix
   assert(manifest.includes(id))
   const row=campus.buildings.find(b=>b.building_id===id)
   const buf=readFileSync(join(root,'public/assets/models/landmarks',id+'.glb'))
@@ -23,6 +30,11 @@ const rows=Object.entries(ids).map(([name,suffix])=>{
   assert.equal(doc.nodes.length,1)
   assert.equal(doc.nodes[0].name,'BLDG__'+id)
   assert.equal(doc.nodes[0].extras.campusAO,true)
+  assert.equal(doc.nodes[0].extras.siteId,'site-'+campusKey)
+  if(henau) {
+    assert.equal(doc.nodes[0].extras.frontNormalENU.length,2)
+    assert(doc.nodes[0].extras.sectionPlateM>0)
+  }
   assert(buf.length<=1500000)
   const indices=new Set()
   for(const material of doc.materials) {
@@ -45,6 +57,10 @@ const rows=Object.entries(ids).map(([name,suffix])=>{
   return {id,name,bytes:buf.length,aoBytes:ao.length,triangles,
     corners:[row.footprint_enu,...row.holes_enu??[]].flatMap(r=>r.slice(0,-1))}
 })
+const base=readFileSync(join(root,'public/assets/models',campusKey+'.glb'))
+const roots=JSON.parse(base.subarray(20,20+base.readUInt32LE(12))).nodes
+  .filter(n=>n.name.startsWith('BLDG__')).map(n=>n.extras.buildingId)
+assert.deepEqual([...roots,...rows.map(r=>r.id)].sort(),campus.buildings.map(b=>b.building_id).sort())
 const tmp=mkdtempSync(join(tmpdir(),'ucan-photos-'))
 const app=createServer(root,join(tmp,'state.json'))
 const url=await app.listen({host:'127.0.0.1',port:0})
@@ -52,11 +68,12 @@ const executablePath=[process.env.CHROMIUM_EXEC,chromium.executablePath(),
   join(homedir(),'.cache/ms-playwright/chromium-1259/chrome-linux64/chrome')].find(p=>p&&existsSync(p))
 const result={errors:[],external:[],warnings:[]}
 const smoke=process.argv.includes('--smoke')
-const save=()=>writeFileSync(join(out,smoke?'smoke.json':'webgl.json'),JSON.stringify(result,null,2)+'\n')
+const h5Only=process.argv.includes('--h5-only')
+const save=()=>writeFileSync(join(out,h5Only?'webgl-h5.json':smoke?'smoke.json':'webgl.json'),JSON.stringify(result,null,2)+'\n')
 let browser
 try {
   browser=await chromium.launch({executablePath,args:['--enable-webgl','--ignore-gpu-blocklist','--use-gl=angle','--use-angle=gl-egl']})
-  for(const mobile of [false,true]) {
+  for(const mobile of h5Only?[true]:[false,true]) {
     const viewport=mobile?{width:390,height:844}:{width:1440,height:900}
     const page=await browser.newPage({viewport,deviceScaleFactor:mobile?3:1,isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'})
     page.on('console',m=>{
@@ -91,12 +108,12 @@ try {
       },null,{timeout:25000})
     }
     const start=performance.now()
-    await page.evaluate(()=>window.app.enterSite('site-huel-zhengdong','campus-huel-zhengdong'))
+    await page.evaluate(key=>window.app.enterSite('site-'+key,'campus-'+key),campusKey)
     await settle()
     const data=result[mobile?'h5':'desktop']={viewport,gpu,physicalPhone:false,entryMs:Math.round(performance.now()-start)}
     data.overview=await page.evaluate(()=>window.engine.getDiagnostics())
     console.log(data.overview)
-    if(mobile)await page.screenshot({path:join(out,'mobile.png'),scale:'css'})
+    await page.screenshot({path:join(out,mobile?'mobile.png':'overview.png'),scale:'css'})
     assert.equal(data.overview.buildingCount,campus.buildings.length)
     assert.equal(data.overview.treeCount,mobile?480:1200)
     data.decoded=await page.evaluate(({rows,manifest})=>{
@@ -137,10 +154,19 @@ try {
     await page.waitForTimeout(smoke?500:3000)
     data.idleDelta=(await diag()).renderCount-before.renderCount
     console.log('idleDelta',data.idleDelta)
+    if(!mobile) {
+      await page.evaluate(henau=>window.engine.map.jumpTo(henau
+        ? {center:[113.81682,34.7984],pitch:62,bearing:0,zoom:17.35}
+        : {center:[113.8134,34.78006],pitch:59,bearing:0,zoom:16.94}),henau)
+      await settle()
+      await page.screenshot({path:join(out,'axis.png')})
+      await page.evaluate(()=>window.engine.resetView())
+      await settle()
+    }
     // The two lobbies open to the northern road, at opposite outer corners.
     // Verify the decoded glazing, the front/back controls and UI clearances.
     data.entrances={}
-    for(const [name,x0,y0,expected] of [
+    for(const [name,x0,y0,expected] of henau?[]:[
       ['wentao',-109.87,-130.66,141.81],
       ['wenjin',122.54,-132.53,-141.83],
     ]){
@@ -182,8 +208,23 @@ try {
     save()
     data.slices={}
     for(const {id,name} of rows) {
+      await page.evaluate(id=>window.app.selectBuilding(id,'front',false),id)
+      if(henau && (!mobile||name==='fanta_c')){
+        mkdirSync(join(qa,'henau_'+name),{recursive:true})
+        await settle()
+        if(!mobile) {
+          await page.evaluate(name=>{
+            const e=window.engine,m=e.map
+            const angle=['lab2_n','lab2_s','lab2_m'].includes(name)?49:66
+            const turn={fanta_a:10,fanta_b:-23,fanta_c:-12,fanta_d:18,fanta_e:-12,lab1:27,
+              lab2_m:24,lab2_n:-18,lab2_s:21,admin:16,gym:-9}[name]
+            m.jumpTo({bearing:m.getBearing()+turn,pitch:angle,padding:{right:192,left:0,top:0,bottom:37}})
+          },name)
+          await settle()
+        }
+        await page.screenshot({path:join(qa,'henau_'+name,mobile?'webgl-h5.png':'webgl.png'),scale:'css'})
+      }
       await page.evaluate(async id=>{
-        await window.app.selectBuilding(id,'front',false)
         await window.app.setFloorSlice(id,{exploded:true,activeFloorId:id+'-F2'})
       },id)
       await settle()
@@ -194,12 +235,14 @@ try {
           const storey=piece.mesh.geometry.attributes.storey
           for(let i=0;i<storey.count;i+=3)counts[storey.getX(i)]++
         }
-        return {active:b.sections.active.value,lift:b.lift,counts,drawCalls:e.getDiagnostics().drawCalls,
+        return {deck:b.sections.pieces.some(p=>!p.mesh.material.aoMap && p.mesh.geometry.attributes.position.count>0),
+          active:b.sections.active.value,lift:b.lift,counts,drawCalls:e.getDiagnostics().drawCalls,
           triangles:e.getDiagnostics().triangles,clippedAO:b.sections.pieces.some(p=>p.mesh.material.aoMap?.channel===1 && p.mesh.geometry.hasAttribute('finish')),
           originalHidden:b.parts.every(p=>p.batch?!p.batch.getVisibleAt(p.instance):!p.mesh.visible)}
       },id)
       assert(check.clippedAO && check.originalHidden && check.active===1 && check.lift>0 && check.counts.every(n=>n>0),JSON.stringify(check))
-      if(name==='wentao'&&!mobile)await page.screenshot({path:join(out,'floor.png'),scale:'css'})
+      if(henau)assert(check.deck,'missing slab '+id)
+      if(name===(henau?'admin':'wentao')&&!mobile)await page.screenshot({path:join(out,'floor.png'),scale:'css'})
       await page.evaluate(id=>window.app.setFloorSlice(id,{exploded:false}),id)
       await settle()
       assert(await page.evaluate(id=>{
@@ -211,7 +254,7 @@ try {
       const e=window.engine
       const sample=()=>ids.map(id=>{
         const b=e.site.buildings.all.get(id)
-        const p=b.parts.find(p=>p.mesh.material.name==='MAT_WALL_GRAY_STONE')
+        const p=b.parts.find(p=>p.mesh.material.name==='MAT_WALL_REDBRICK')??b.parts.find(p=>p.mesh.material.name.startsWith('MAT_WALL_'))
         const c=p.base.clone()
         p.batch.getColorAt(p.instance,c)
         return c.toArray()
@@ -226,6 +269,7 @@ try {
     },rows.map(b=>b.id))
     assert.deepEqual(data.semantic.orig,data.semantic.restored)
     for(const mode of ['wifi','wired']) for(const [r,g,b] of data.semantic[mode])assert(b>g&&g>r)
+    save()
     const orbit=()=>page.evaluate(async duration=>{
       const e=window.engine, t0=performance.now(), initial=e.getDiagnostics().renderCount
       let maxCalls=0,maxTriangles=0
@@ -240,11 +284,16 @@ try {
     },smoke?2500:36500)
     await page.evaluate(()=>window.engine.resetView())
     await settle()
+    await page.evaluate(()=>window.app.setLayer('wifi'))
+    await settle()
+    await page.screenshot({path:join(out,mobile?'wifi-h5.png':'wifi.png'),scale:'css'})
+    await page.evaluate(()=>window.app.setLayer('original'))
+    await settle()
     await page.evaluate(()=>{window.engine.site.orbit=true;window.engine.map.triggerRepaint()})
     data.campusOrbit=await orbit()
     console.log('campusOrbit',data.campusOrbit)
     save()
-    await page.evaluate(()=>window.engine.focusBuilding('huel-bldg-574058098',{angle:'auto',orbit:true}))
+    await page.evaluate(id=>window.engine.focusBuilding(id,{angle:'auto',orbit:true}),henau?'henau-bldg-545129414':'huel-bldg-574058098')
     await page.waitForTimeout(1400)
     data.orbit=await orbit()
     console.log('orbit',data.orbit)
@@ -252,7 +301,7 @@ try {
     save()
     await page.close()
   }
-  for(const d of [result.desktop,result.h5]){
+  for(const d of h5Only?[result.h5]:[result.desktop,result.h5]){
     assert.equal(d.idleDelta,0)
     const loops=[d.orbit,d.campusOrbit]
     for(const l of loops)assert(l.fps>=(d===result.desktop?55:24))

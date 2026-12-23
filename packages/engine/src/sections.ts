@@ -77,7 +77,7 @@ export class Sections {
   readonly group = new T.Group()
   private active = new T.Uniform(-1)
   private pieces: {mesh:Surface; rest:Float32Array; source?:T.MeshStandardMaterial; swatches:Buffer['swatches']}[] = []
-  constructor(readonly id:string, readonly plan:FloorPlan, parts:Part[], sculpted:boolean) {
+  constructor(readonly id:string, readonly plan:FloorPlan, parts:Part[], sculpted:boolean, plate?:number) {
     const {cuts} = plan
     const fixed = anchored[id]
     const shared = new Buffer()
@@ -118,7 +118,10 @@ export class Sections {
           cuts.forEach((y,f)=>decks.push([a,cross>0?b:c,cross>0?c:b,y,f]))
         } else if ((sculpted || plan.gate) && cross>1e-5 && high-low<.001) {
           cuts.forEach((y,f)=>{
-            if (structuralDeck(id,low,y)) decks.push([a,b,c,y,f])
+            // Authored roof slabs preserve the courtyard voids. Never copy
+            // the projecting porticoes, tower caps or dormers into the cut.
+            if (plate == null ? structuralDeck(id,low,y) : Math.abs(low-plate)<.002)
+              decks.push([a,b,c,y,f])
           })
         }
         let f=0

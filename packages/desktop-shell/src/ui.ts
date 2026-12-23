@@ -43,7 +43,7 @@ const categories: Record<string,string> = {
 }
 const heights: Record<string,string> = {
   model_estimate:'模型估高', clock_estimate:'含钟塔，主体约 21 m', roof_estimate:'含屋顶，主体约 22 m',
-  assumed:'假设高度', estimated_from_levels:'按层数估算', osm_measured:'OSM 标注', demo_parametric_spec:'演示参数',
+  assumed:'估算楼高，细节待核', estimated_from_levels:'按层数估算', osm_measured:'OSM 标注', demo_parametric_spec:'演示参数',
 }
 const statuses: Record<string,string> = {
   submitted:'待验收建议', in_review:'审核中', needs_evidence:'待补证', closed:'已关闭', verified_by_acceptance:'已验收',

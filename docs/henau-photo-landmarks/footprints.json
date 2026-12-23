@@ -1,0 +1,112 @@
+[
+  {
+    "id": "henau-bldg-545129412",
+    "baseBoundaryError_mm": 0.06823692523403817,
+    "deltaGroundArea_m2": 0.012615560038472123,
+    "minZ_m": 0.0,
+    "maxZ_m": 30.799972534179688,
+    "triangles": 16844,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-545129413",
+    "baseBoundaryError_mm": 0.06688433120719191,
+    "deltaGroundArea_m2": 0.006883721710662379,
+    "minZ_m": 0.0,
+    "maxZ_m": 28.55003547668457,
+    "triangles": 11652,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-545129414",
+    "baseBoundaryError_mm": 0.059893693826982175,
+    "deltaGroundArea_m2": 0.008877290991703167,
+    "minZ_m": 0.0,
+    "maxZ_m": 57.09027099609375,
+    "triangles": 13268,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-1079770663",
+    "baseBoundaryError_mm": 0.07441271515066591,
+    "deltaGroundArea_m2": 0.009855294087891925,
+    "minZ_m": 0.0,
+    "maxZ_m": 28.55001449584961,
+    "triangles": 11820,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-1079770664",
+    "baseBoundaryError_mm": 0.09418276435457361,
+    "deltaGroundArea_m2": 0.013950523302160197,
+    "minZ_m": 0.0,
+    "maxZ_m": 30.800018310546875,
+    "triangles": 16876,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-574091419",
+    "baseBoundaryError_mm": 0.0902366883156589,
+    "deltaGroundArea_m2": 0.019694628961015807,
+    "minZ_m": 0.0,
+    "maxZ_m": 61.278770446777344,
+    "triangles": 24816,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-1079679067",
+    "baseBoundaryError_mm": 0.10152074804841446,
+    "deltaGroundArea_m2": 0.02051527959119888,
+    "minZ_m": 0.0,
+    "maxZ_m": 30.891971588134766,
+    "triangles": 22250,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-1079679065",
+    "baseBoundaryError_mm": 0.10125848934094386,
+    "deltaGroundArea_m2": 0.022635582739054222,
+    "minZ_m": 0.0,
+    "maxZ_m": 30.891935348510742,
+    "triangles": 15304,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-1079679066",
+    "baseBoundaryError_mm": 0.10271634742751935,
+    "deltaGroundArea_m2": 0.025952194940554302,
+    "minZ_m": 0.0,
+    "maxZ_m": 30.891979217529297,
+    "triangles": 22402,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-574091418",
+    "baseBoundaryError_mm": 0.08157533750600936,
+    "deltaGroundArea_m2": 0.02366138269854147,
+    "minZ_m": 0.0,
+    "maxZ_m": 53.24833297729492,
+    "triangles": 20622,
+    "uvLayers": 2,
+    "holes": 0
+  },
+  {
+    "id": "henau-bldg-574091417",
+    "baseBoundaryError_mm": 0.05217660773988472,
+    "deltaGroundArea_m2": 0.004789530370194851,
+    "minZ_m": 0.0,
+    "maxZ_m": 27.59000015258789,
+    "triangles": 16088,
+    "uvLayers": 2,
+    "holes": 0
+  }
+]

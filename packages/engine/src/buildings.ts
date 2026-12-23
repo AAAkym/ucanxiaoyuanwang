@@ -565,7 +565,7 @@ export class Buildings {
     const b = this.all.get(id)
     if (!b || (!b.plan && !b.meta?.g07_slice_authorized)) return
     if (b.plan && state.exploded && !b.sections) {
-      b.sections = new Sections(id,b.plan,b.parts,b.sculpted)
+      b.sections = new Sections(id,b.plan,b.parts,b.sculpted,b.root.userData.sectionPlateM)
       this.scene.add(b.sections.group)
       const plan = b.plan
       b.floors = plan.floors.map(({id:floorId,label:text},index)=>{

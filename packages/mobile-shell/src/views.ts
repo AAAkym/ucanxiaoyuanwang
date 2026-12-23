@@ -9,7 +9,7 @@ export const coverage: Record<CoverageState, [string, string]> = {
 }
 export const zones = { 'east-demo': '东苑', 'beichen-demo': '北辰', 'xihu-demo': '西湖' }
 const category: Record<string, string> = { auditorium:'大学生科创中心 · 报告厅', training:'大学生科创中心 · 实训楼', lecture_hall:'学术讲堂', gate:'校门', lab:'实验楼', academic:'教学楼', gym:'体育馆', support:'配套服务', landmark:'地标', dorm: '宿舍', teaching: '教学楼', library: '图书馆', canteen: '食堂', sports: '体育设施', admin: '行政楼', other: '其他' }
-const heightSource: Record<string, string> = { model_estimate:'模型估高', clock_estimate:'含钟塔，主体约 21 m', roof_estimate:'含屋顶，主体约 22 m', assumed: '估算', demo_parametric_spec: '演示参数', levels: '按楼层推算', measured: '实测', osm_height: 'OSM 标注', osm_levels: '按 OSM 楼层推算' }
+const heightSource: Record<string, string> = { model_estimate:'模型估高', clock_estimate:'含钟塔，主体约 21 m', roof_estimate:'含屋顶，主体约 22 m', assumed: '估算，细节待核', demo_parametric_spec: '演示参数', levels: '按楼层推算', measured: '实测', osm_height: 'OSM 标注', osm_levels: '按 OSM 楼层推算' }
 
 export const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!))
 export const badge = (state: CoverageState) => `<span class="badge ${state}"><b aria-hidden="true">${coverage[state][0]}</b> ${coverage[state][1]}</span>`

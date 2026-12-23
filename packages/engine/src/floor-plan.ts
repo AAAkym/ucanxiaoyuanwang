@@ -15,6 +15,18 @@ const seams: Record<string, number[]> = {
   'henau-bldg-574392449': [5.35,8.55,11.85,15.95],
   'henau-bldg-1079770665': [6.97],
   'henau-bldg-1183688791': [8.4828],
+  // Photographic estimates in model space. Survey and ledger stay unchanged.
+  'henau-bldg-545129412': [5.2,10,15,21.4],
+  'henau-bldg-545129413': [5.2,10,15,21],
+  'henau-bldg-545129414': [5.2,10,15,21],
+  'henau-bldg-1079770663': [5.2,10,15,21],
+  'henau-bldg-1079770664': [5.2,10,15,21.4],
+  'henau-bldg-574091419': [4.54,9.08,13.62,18.16],
+  'henau-bldg-1079679065': [4.88,9.95,14.6,20],
+  'henau-bldg-1079679066': [4.88,9.95,14.6,20],
+  'henau-bldg-1079679067': [4.88,9.95,14.6,20],
+  'henau-bldg-574091418': [4.91,8.23,11.55,14.87,18.66],
+  'henau-bldg-574091417': [7.51,17.6],
 }
 
 interface Source {

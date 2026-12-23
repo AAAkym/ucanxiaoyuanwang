@@ -145,9 +145,12 @@ export function focusMap(map: LibreMap, frame: GeoFrame, b: BuildingHandle, angl
   // The GLB stores the ENU jamb midpoint and its outward normal. MapLibre
   // bearings point in the opposite direction, from the viewer into the door.
   const entry = b.root.userData.entranceENU as number[] | undefined
-  const inward = entry ? T.MathUtils.radToDeg(Math.atan2(-entry[2],-entry[3])) : 0
-  const bearing = entry && angle!=='top'
-    ? inward + (angle==='auto' ? -11*Math.sign(entry[2]) : headings[angle])
+  // A surveyed elevation can be identified even when the door is obscured.
+  // In that case orient the whole volume without inventing a door target.
+  const normal = entry?.slice(2) ?? b.root.userData.frontNormalENU as number[] | undefined
+  const inward = normal ? T.MathUtils.radToDeg(Math.atan2(-normal[0],-normal[1])) : 0
+  const bearing = normal && angle!=='top'
+    ? inward + (angle==='auto' && entry ? -11*Math.sign(entry[2]) : headings[angle])
     : headings[angle]
   if (exploded && b.plan) {
     const size=b.bounds.getSize(new T.Vector3())
