@@ -1,8 +1,7 @@
 """The two Mingde Square classrooms share elevations, never footprint coordinates.
 
-The oblique entry spans the inside bend at source vertex 22. The corner tower
-and adjacent gallery were fitted jointly to dorm2.jpg and dorm3.jpg. Other
-faces follow the seen south/north elevations in library_front and library_aerial.
+The doorway and its two adjoining walls are anchored at the surveyed inside
+bend for each building. The north and south wings have different frontages.
 """
 
 import itertools
@@ -197,7 +196,10 @@ def tower(g, w, flip, name, course):
         return (w - b, w - a) if not flip else (a, b)
 
     lantern(g, *interval(0, 5.05), 6)
-    end = 15.15 if flip else 14.5
+    # The north returns are only 13.20 m (east) and 13.72 m (west).
+    # dorm3 shows the glazed return to the right of Wenjin's inscription.
+    assert 13 < w < 14
+    end = w - (0.68 if flip else 0.48)
     a, b = interval(5.05, end)
     # Continue the shaft in front of the lower roof cap.
     g.box(GRAY, (a + b) / 2, -0.106, 0.32, b - a, 0.212, 25.68, "flru")
@@ -206,7 +208,7 @@ def tower(g, w, flip, name, course):
     g.box(ROOF, (a + b) / 2, 2.5, 29.82, b - a + 0.29, 5.52, 0.078, "flrbt")
     g.text(
         name,
-        (a + b) / 2 + (0.31 if flip else -0.39),
+        a + 4.97 if flip else b - 5.115,
         -0.213,
         22.65 if flip else 22.42,
         1.42,
@@ -215,7 +217,7 @@ def tower(g, w, flip, name, course):
         mat=TRIM,
     )
     if flip:
-        g.text(course, a + 6.10, -0.213, 4.01, 4.46, 0.61, vertical=False, mat=STEEL)
+        g.text(course, a + 4.86, -0.213, 4.01, 4.46, 0.61, vertical=False, mat=STEEL)
     else:
         # Framed timber door and inset notice panel beside the main vestibule.
         x = b - 1.64
@@ -227,20 +229,13 @@ def tower(g, w, flip, name, course):
         g.box(PLINTH, x, -0.422, 4.25, 2.04, 0.36, 0.31)
         g.box(STEEL, x - 4.1, -0.307, 1.82, 2.67, 0.19, 1.34)
         g.plane(TRIM, x - 5.35, x - 2.85, -0.408, 1.903, 3.077)
-    l, r = interval(end, 18.26)
-    lantern(g, l, r, 5)
+    l, r = interval(end, w)
+    lantern(g, l, r, 1)
     # Slender glazed stair return with the flat metal crown seen in dorm3.
     g.box(CURTAIN, (l + r) / 2, 1.85, 26, r - l, 4.16, 3.38, "flrbt")
-    for x in np.linspace(l + 0.04, r - 0.04, 6):
+    for x in np.linspace(l + 0.04, r - 0.04, 2):
         g.box(STEEL, x, -0.223, 0.32, 0.072, 0.088, 29.07, "flrt")
     g.box(STEEL, (l + r) / 2, 1.83, 29.38, r - l + 0.09, 4.28, 0.15)
-    a, b = interval(18.26, w - 7.2)
-    gallery(g, a, b, 2, flip=not flip)
-    a, b = interval(w - 7.2, w)
-    g.plane(GRAY, a, b, 0, 0.32, 26)
-    for x in np.linspace(a + 1.5, b - 1.5, 5):
-        for i in range(3):
-            g.box(PLINTH, x, -0.043, 17.85 + i * 0.95, 0.37, 0.09, 0.5, "flrtu")
 
 
 def tie(g, x, end, low, high):
@@ -261,17 +256,73 @@ def tie(g, x, end, low, high):
         )
 
 
-def entry(g, flip, course):
-    p = g.p[22]
+def entry_ramp(g, start, direction):
+    """Run from the landing along the window wall, away from the tower."""
+    x, y = start
+    dx, dy = direction * 8
+
+    def surface(mat, *pts, reverse=False):
+        g.face(mat, *(pts if (dx > 0) != reverse else pts[::-1]))
+
+    for v, z in [(y, 0.75), (y + 1.65, 0.75)]:
+        surface(
+            LIME,
+            (x, v, 0),
+            (x + dx, v + dy, 0),
+            (x + dx, v + dy, 0.18),
+            (x, v, z),
+            reverse=v > y,
+        )
+        for t in np.linspace(0, 1, 7):
+            g.box(
+                EQUIP, x + t * dx, v + t * dy, z - t * 0.57, 0.06, 0.06, 1.02, "flrbt"
+            )
+        for h in (0.24, 0.49, 0.74, 1.0):
+            for side in (-0.032, 0.032):
+                surface(
+                    EQUIP,
+                    (x, v + side, h + z - 0.026),
+                    (x + dx, v + dy + side, h + 0.154),
+                    (x + dx, v + dy + side, h + 0.206),
+                    (x, v + side, h + z + 0.026),
+                    reverse=side > 0,
+                )
+            surface(
+                EQUIP,
+                (x, v - 0.032, h + z + 0.026),
+                (x + dx, v + dy - 0.032, h + 0.206),
+                (x + dx, v + dy + 0.032, h + 0.206),
+                (x, v + 0.032, h + z + 0.026),
+            )
+    surface(
+        LIME,
+        (x, y, 0.75),
+        (x + dx, y + dy, 0.18),
+        (x + dx, y + dy + 1.65, 0.18),
+        (x, y + 1.65, 0.75),
+    )
+    v = y + dy
+    g.side(LIME, x + dx, v if dx > 0 else v + 1.65, v + 1.65 if dx > 0 else v, 0, 0.18)
+
+
+def entry(g, flip, course, corner):
+    p = g.p[corner]
 
     def point(idx, offset):
         d = g.p[idx] - p
         return p + d * (offset / np.linalg.norm(d))
 
-    a, b = point(21, 5.05), point(23, 6.5)
+    a, b = point(corner - 1, 5.05), point(corner + 1, 6.5)
     if flip:
         a, b = b, a
     w = g.along(a, b)
+    # The renderer uses the actual jamb midpoint and outward unit vector.
+    mid = (a + b) / 2 + g.center
+    normal = np.array([b[1] - a[1], a[0] - b[0]]) / w
+    expected = (122.54, -132.53) if flip else (-109.87, -130.66)
+    assert np.linalg.norm(mid - expected) < 0.05
+    assert normal[1] > 0.7 and (normal[0] > 0.5 if flip else normal[0] < -0.5)
+    g.entrance = [*mid.tolist(), *normal.tolist()]
     # Level glazed screen with two open awning pairs and dark side returns.
     lantern(g, 0, w, 9, top=8.43, bottom=0.75, dense=False)
     for x in (0.295 * w, 0.729 * w):
@@ -307,48 +358,46 @@ def entry(g, flip, course):
     for x in np.linspace(0.24, w - 0.24, 4):
         g.box(STEEL, x, -0.234, 8.83, 0.23, 0.14, 0.22)
         tie(g, x, front + 0.063, 5, 8.89)
-    # Wide stone landing, full-depth nosings, five risers and a side handrail.
+    # Both north courts are paved at +0.18. Keep all five step edges visible.
     g.box(LIME, (l + r) / 2, -1.84, 0, r - l, 3.68, 0.75, "flrt")
+    grade = 0.18
     for i in range(1, 6):
         y = front + 0.01 - (5 - i + 0.5) * 0.39
-        g.box(LIME, (l + r) / 2, y, 0, r - l, 0.39, 0.15 * i, "flrt")
-        g.box(TRIM, (l + r) / 2, y - 0.18, 0.15 * i - 0.037, r - l, 0.071, 0.043, "ft")
-    x = l + 0.14 if flip else r - 0.14
-    for i in range(6):
-        g.box(EQUIP, x, front - 1.95 + i * 0.39, i * 0.15, 0.072, 0.072, 1.016, "flrbt")
-    for t in (1, 2):
-        g.box(EQUIP, x, front + t * 0.72, 0.75, 0.072, 0.072, 1.016, "flrbt")
-    for z in (0.37, 0.57, 0.76, 0.988):
-        g.box(EQUIP, x, front + 0.72, z + 0.72, 0.068, 1.44, 0.06, "flrbt")
-        for dx in (-0.036, 0.036):
-            g.face(
-                EQUIP,
-                (x + dx, front - 1.95, z - 0.028),
-                (x + dx, front, z + 0.722),
-                (x + dx, front, z + 0.778),
-                (x + dx, front - 1.95, z + 0.028),
-            )
-        g.face(
-            EQUIP,
-            (x - 0.046, front - 1.95, z),
-            (x + 0.046, front - 1.95, z),
-            (x + 0.046, front, z + 0.75),
-            (x - 0.046, front, z + 0.75),
-        )
+        z = grade + (0.75 - grade) * i / 5
+        g.box(LIME, (l + r) / 2, y, 0, r - l, 0.39, z, "flrt")
+        g.box(TRIM, (l + r) / 2, y - 0.18, z - 0.037, r - l, 0.071, 0.043, "ft")
+    tangent = (b - a) / w
+    wing = (a if flip else b) - p
+    wing /= np.linalg.norm(wing)
+    entry_ramp(g, (l if flip else r, -3.68), np.array([wing @ tangent, -wing @ normal]))
     # Flat triangular vestibule roof is bounded by the two source wall planes.
     g.frame()
     g.face(ROOF, (*a, 9.873), (*b, 9.873), (*p, 9.873))
 
 
-def classroom(g, *, east, name, course, eye, aim, lens):
+def classroom(g, *, east, corner, name, course, eye, aim, lens):
     assert len(g.p) == 24 and g.h == 26 and g.n == 6
     for i in range(len(g.p)):
         w = g.edge(i)
         g.plane(PLINTH, 0, w, 0, 0, 0.32)
-        if i == 21:
+        if i == corner - 1:
             tower(g, w, east, name, course)
-        elif i == 22:
+        elif i == corner:
             framed(g, w, east)
+        elif i == 21:
+            # Glazed links at the Mingde ends, facing the central walk.
+            a, b = (8.4, w - 5.1) if east else (5.1, w - 8.4)
+            gallery(g, a, b, 4, flip=east)
+            if east:
+                lantern(g, 0, a, 7)
+                g.plane(GRAY, b, w, 0, 0.32, 26)
+            else:
+                g.plane(GRAY, 0, a, 0, 0.32, 26)
+                lantern(g, b, w, 7)
+        elif i == 22:
+            a, b = (2.2, w) if east else (0, w - 2.2)
+            gallery(g, a, b, round((b - a) / 10), flip=east)
+            lantern(g, 0 if east else b, a if east else w, 2, dense=False)
         elif i == 20:
             # Offset bays and the dark glazed strip are visible from Mingde.
             a, b = (7.8, w) if east else (0, w - 7.8)
@@ -361,8 +410,22 @@ def classroom(g, *, east, name, course, eye, aim, lens):
             # North lawn photograph, looking south from behind the library.
             a, b = (6.4, w - 13.8) if east else (13.8, w - 6.4)
             gallery(g, a, b, 5, flip=not east)
-            crosses(g, 0, a, 1 if east else 2)
-            crosses(g, b, w, 2 if east else 1)
+            # The stair glazing turns the outer corner and meets the
+            # curtain wall above the parapet, visible in both entry views.
+            if east:
+                lantern(g, 0, 3.94, 5)
+                g.plane(GRAY, 3.94, a, 0, 0.32, 26)
+                crosses(g, b, w, 2)
+                start = 0
+            else:
+                crosses(g, 0, a, 2)
+                g.plane(GRAY, b, w - 3.94, 0, 0.32, 26)
+                lantern(g, w - 3.94, w, 5)
+                start = w - 3.94
+            # Carry the curtain wall in front of the lower coping.
+            g.box(CURTAIN, start + 1.97, -0.10, 26, 3.94, 0.21, 3.38, "flrtu")
+            for x in np.linspace(start + 0.04, start + 3.9, 6):
+                g.box(STEEL, x, -0.216, 26, 0.071, 0.079, 3.39, "flrt")
         elif i in (3, 23):
             tall_end(g, 0, w)
         elif i in (1, 5, 7, 9, 19):
@@ -374,10 +437,10 @@ def classroom(g, *, east, name, course, eye, aim, lens):
                 g.box(GRAY, w / 2, -0.127, z, w, 0.26, 0.54, "ftu")
         else:
             g.windows(0, w, 0.32, g.h, max(1, round(w / 5.3)), g.n)
-    entry(g, east, course)
-    roof_details(g, east)
-    # Local camera origin at the bend. Its x axis always points east.
-    width = g.edge(22)
+    entry(g, east, course, corner)
+    roof_details(g, east, corner)
+    # Follow the window wall. At Wentao's NW bend local +x points west.
+    width = g.edge(corner)
     shift = width if east else 0
 
     def signed(p):
@@ -385,9 +448,10 @@ def classroom(g, *, east, name, course, eye, aim, lens):
         return (shift - x if east else x, y, z)
 
     g.camera(signed(eye), signed(aim), lens)
+    g.facing = (*g.entrance[2:], 0)
 
 
-def roof_details(g, east):
+def roof_details(g, east, corner):
     """Set out rows of inset roof panels and a long glazed light over the link.
 
     Dark fields and light joints follow Esri Z18 and library_aerial. Nothing
@@ -421,7 +485,9 @@ def roof_details(g, east):
     assert clear.contains(bounds)
     clear = clear.difference(bounds)
     # Preserve clearance for the raised sign shaft and its glazed stair.
-    clear = clear.difference(box(u - 5.5, v - 18.8, u + 5.5, v - 4.64))
+    tx, ty = g.p[corner]
+    left, right = sorted((tx - sign * 0.6, tx + sign * 5.55))
+    clear = clear.difference(box(left, ty + 4.64, right, ty + 14))
     array(-62, 0, -53.5, -39, 9, 4)
     array(-15, -6, -38, -12, 2, 5)
     array(-80, -1, -14, 3.8, 12, 4)

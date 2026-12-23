@@ -1,4 +1,4 @@
-"""p01, Wenjin, east of Mingde Square. Match the portrait in dorm3.jpg."""
+"""p01, Wenjin, NE forecourt. Looking in, the stair tower is on the right."""
 
 import sys
 from pathlib import Path
@@ -12,6 +12,7 @@ def design(g):
     classroom(
         g,
         east=True,
+        corner=2,
         name="文锦楼",
         course="第二教学楼",
         eye=(16.695, -33.774, 1.37),

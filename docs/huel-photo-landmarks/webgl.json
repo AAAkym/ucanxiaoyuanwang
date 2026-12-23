@@ -9,7 +9,7 @@
     },
     "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
     "physicalPhone": false,
-    "entryMs": 1751,
+    "entryMs": 2111,
     "overview": {
       "mode": "site",
       "activeSiteId": "site-huel-zhengdong",
@@ -17,21 +17,21 @@
       "fps": 0,
       "idle": true,
       "drawCalls": 50,
-      "triangles": 647381,
+      "triangles": 648569,
       "geometries": 57,
       "textures": 106,
       "buildingCount": 68,
       "treeCount": 1200,
       "deviceTier": "desktop-high",
-      "renderCount": 31
+      "renderCount": 37
     },
     "decoded": [
       {
         "id": "huel-bldg-574058098",
         "name": "wentao",
-        "bytes": 628844,
-        "aoBytes": 160594,
-        "triangles": 19185,
+        "bytes": 654384,
+        "aoBytes": 175382,
+        "triangles": 19691,
         "roots": 1,
         "ground": 0,
         "maxErrorMM": 0.07418321619151783,
@@ -65,9 +65,9 @@
       {
         "id": "huel-bldg-574058100",
         "name": "wenjin",
-        "bytes": 588068,
-        "aoBytes": 157272,
-        "triangles": 17612,
+        "bytes": 617876,
+        "aoBytes": 172574,
+        "triangles": 18268,
         "roots": 1,
         "ground": 0,
         "maxErrorMM": 0.08140133095429516,
@@ -177,21 +177,65 @@
       }
     ],
     "idleDelta": 0,
+    "entrances": {
+      "wentao": {
+        "east": -109.86914632045975,
+        "north": -130.66299057263183,
+        "nx": -0.6182713417104948,
+        "ny": 0.785964724411665,
+        "jambs": [
+          [
+            -106.63441467285156,
+            -128.1184368133545
+          ],
+          [
+            -113.1038932800293,
+            -133.20763397216797
+          ]
+        ],
+        "bearing": 141.8099917133543,
+        "alignment": 1,
+        "crownY": 0.1372133223357474,
+        "sillY": 0.7556026979193967,
+        "backBearing": -38.19000828664571
+      },
+      "wenjin": {
+        "east": 122.53563884535886,
+        "north": -132.52597184562825,
+        "nx": 0.6180237008865574,
+        "ny": 0.7861594654664426,
+        "jambs": [
+          [
+            125.77157974243164,
+            -135.06982040405273
+          ],
+          [
+            119.29973220825195,
+            -129.9820671081543
+          ]
+        ],
+        "bearing": -141.82804216257546,
+        "alignment": 0.9999999999999998,
+        "crownY": 0.1372133223454865,
+        "sillY": 0.7556026978968822,
+        "backBearing": 38.17195783742454
+      }
+    },
     "slices": {
       "huel-bldg-574058098": {
         "active": 1,
         "lift": 4.2,
         "counts": [
-          6013,
-          5262,
-          7133,
-          5082,
-          5774,
-          5555,
-          2190
+          6322,
+          5565,
+          7539,
+          5488,
+          6029,
+          5854,
+          2214
         ],
-        "drawCalls": 49,
-        "triangles": 531380,
+        "drawCalls": 38,
+        "triangles": 398027,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -199,16 +243,16 @@
         "active": 1,
         "lift": 4.2,
         "counts": [
-          6453,
-          5238,
-          5191,
-          5050,
-          5660,
-          5580,
-          2210
+          6779,
+          5547,
+          5593,
+          5452,
+          5913,
+          5920,
+          2254
         ],
-        "drawCalls": 52,
-        "triangles": 600361,
+        "drawCalls": 44,
+        "triangles": 426679,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -224,7 +268,7 @@
           834
         ],
         "drawCalls": 39,
-        "triangles": 447930,
+        "triangles": 447956,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -241,7 +285,7 @@
           660
         ],
         "drawCalls": 51,
-        "triangles": 549058,
+        "triangles": 550246,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -255,7 +299,7 @@
           6135
         ],
         "drawCalls": 38,
-        "triangles": 395982,
+        "triangles": 396008,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -270,7 +314,7 @@
           2912
         ],
         "drawCalls": 32,
-        "triangles": 379153,
+        "triangles": 379179,
         "clippedAO": true,
         "originalHidden": true
       }
@@ -406,18 +450,18 @@
       ]
     },
     "campusOrbit": {
-      "elapsed": 36516.199999999255,
+      "elapsed": 36515.900000002235,
       "frames": 2191,
-      "fps": 60.000766782963304,
+      "fps": 60.001259725211916,
       "maxCalls": 51,
-      "maxTriangles": 649287
+      "maxTriangles": 650475
     },
     "orbit": {
-      "elapsed": 36507.39999999851,
+      "elapsed": 36507.800000000745,
       "frames": 2191,
-      "fps": 60.01522978903152,
+      "fps": 60.01457222839928,
       "maxCalls": 49,
-      "maxTriangles": 456119
+      "maxTriangles": 457307
     }
   },
   "h5": {
@@ -427,7 +471,7 @@
     },
     "gpu": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)",
     "physicalPhone": false,
-    "entryMs": 1752,
+    "entryMs": 2403,
     "overview": {
       "mode": "site",
       "activeSiteId": "site-huel-zhengdong",
@@ -435,21 +479,21 @@
       "fps": 0,
       "idle": true,
       "drawCalls": 43,
-      "triangles": 284882,
+      "triangles": 284648,
       "geometries": 48,
       "textures": 105,
       "buildingCount": 68,
       "treeCount": 480,
       "deviceTier": "mobile-medium",
-      "renderCount": 29
+      "renderCount": 54
     },
     "decoded": [
       {
         "id": "huel-bldg-574058098",
         "name": "wentao",
-        "bytes": 628844,
-        "aoBytes": 160594,
-        "triangles": 19185,
+        "bytes": 654384,
+        "aoBytes": 175382,
+        "triangles": 19691,
         "roots": 1,
         "ground": 0,
         "maxErrorMM": 0.07418321619151783,
@@ -483,9 +527,9 @@
       {
         "id": "huel-bldg-574058100",
         "name": "wenjin",
-        "bytes": 588068,
-        "aoBytes": 157272,
-        "triangles": 17612,
+        "bytes": 617876,
+        "aoBytes": 172574,
+        "triangles": 18268,
         "roots": 1,
         "ground": 0,
         "maxErrorMM": 0.08140133095429516,
@@ -595,21 +639,65 @@
       }
     ],
     "idleDelta": 0,
+    "entrances": {
+      "wentao": {
+        "east": -109.86914632045975,
+        "north": -130.66299057263183,
+        "nx": -0.6182713417104948,
+        "ny": 0.785964724411665,
+        "jambs": [
+          [
+            -106.63441467285156,
+            -128.1184368133545
+          ],
+          [
+            -113.1038932800293,
+            -133.20763397216797
+          ]
+        ],
+        "bearing": 141.8099917133543,
+        "alignment": 0.9999999999999999,
+        "crownY": 0.1556175420309895,
+        "sillY": 0.5993834079883283,
+        "backBearing": -38.19000828664571
+      },
+      "wenjin": {
+        "east": 122.53563884535886,
+        "north": -132.52597184562825,
+        "nx": 0.6180237008865574,
+        "ny": 0.7861594654664426,
+        "jambs": [
+          [
+            125.77157974243164,
+            -135.06982040405273
+          ],
+          [
+            119.29973220825195,
+            -129.9820671081543
+          ]
+        ],
+        "bearing": -141.82804216257546,
+        "alignment": 0.9999999999999997,
+        "crownY": 0.15561754205251616,
+        "sillY": 0.5993834079427953,
+        "backBearing": 38.17195783742454
+      }
+    },
     "slices": {
       "huel-bldg-574058098": {
         "active": 1,
         "lift": 4.2,
         "counts": [
-          6013,
-          5262,
-          7133,
-          5082,
-          5774,
-          5555,
-          2190
+          6322,
+          5565,
+          7539,
+          5488,
+          6029,
+          5854,
+          2214
         ],
-        "drawCalls": 36,
-        "triangles": 281501,
+        "drawCalls": 29,
+        "triangles": 253062,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -617,16 +705,16 @@
         "active": 1,
         "lift": 4.2,
         "counts": [
-          6453,
-          5238,
-          5191,
-          5050,
-          5660,
-          5580,
-          2210
+          6779,
+          5547,
+          5593,
+          5452,
+          5913,
+          5920,
+          2254
         ],
-        "drawCalls": 44,
-        "triangles": 287772,
+        "drawCalls": 39,
+        "triangles": 261541,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -642,7 +730,7 @@
           834
         ],
         "drawCalls": 24,
-        "triangles": 218976,
+        "triangles": 219002,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -659,7 +747,7 @@
           660
         ],
         "drawCalls": 35,
-        "triangles": 267712,
+        "triangles": 267578,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -673,7 +761,7 @@
           6135
         ],
         "drawCalls": 38,
-        "triangles": 242428,
+        "triangles": 242354,
         "clippedAO": true,
         "originalHidden": true
       },
@@ -688,7 +776,7 @@
           2912
         ],
         "drawCalls": 26,
-        "triangles": 225895,
+        "triangles": 225921,
         "clippedAO": true,
         "originalHidden": true
       }
@@ -824,18 +912,18 @@
       ]
     },
     "campusOrbit": {
-      "elapsed": 36515.300000000745,
+      "elapsed": 36515.599999997765,
       "frames": 2191,
-      "fps": 60.00224563402068,
+      "fps": 60.00175267557247,
       "maxCalls": 45,
-      "maxTriangles": 298344
+      "maxTriangles": 298110
     },
     "orbit": {
-      "elapsed": 36508.300000000745,
+      "elapsed": 36507.900000002235,
       "frames": 2191,
-      "fps": 60.01375029787624,
+      "fps": 60.014407840491124,
       "maxCalls": 43,
-      "maxTriangles": 277172
+      "maxTriangles": 277704
     }
   }
 }

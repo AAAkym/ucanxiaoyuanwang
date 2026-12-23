@@ -1,4 +1,4 @@
-"""p02, Wentao, west of Mingde Square. Match the portrait in dorm2.jpg."""
+"""p02, Wentao. The museum and main door share the NW forecourt by the courts."""
 
 import sys
 from pathlib import Path
@@ -12,6 +12,7 @@ def design(g):
     classroom(
         g,
         east=False,
+        corner=2,
         name="文韬楼",
         course="第一教学楼",
         eye=(16.525, -30.203, 1.57),

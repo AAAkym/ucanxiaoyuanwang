@@ -137,6 +137,48 @@ try {
     await page.waitForTimeout(smoke?500:3000)
     data.idleDelta=(await diag()).renderCount-before.renderCount
     console.log('idleDelta',data.idleDelta)
+    // The two lobbies open to the northern road, at opposite outer corners.
+    // Verify the decoded glazing, the front/back controls and UI clearances.
+    data.entrances={}
+    for(const [name,x0,y0,expected] of [
+      ['wentao',-109.87,-130.66,141.81],
+      ['wenjin',122.54,-132.53,-141.83],
+    ]){
+      const id=rows.find(b=>b.name===name).id
+      await page.evaluate(id=>window.app.selectBuilding(id),id)
+      await settle()
+      await page.evaluate(id=>window.engine.focusBuilding(id,{angle:'front'}),id)
+      await settle()
+      const entry=data.entrances[name]=await page.evaluate(id=>{
+        const e=window.engine,b=e.site.buildings.all.get(id)
+        const [east,north,nx,ny]=b.root.userData.entranceENU
+        const jambs=[]
+        for(const {mesh} of b.parts) {
+          if(mesh.material.name!=='MAT_GLASS_CURTAIN')continue
+          const p=mesh.geometry.attributes.position,v=mesh.position.clone()
+          for(let i=0;i<p.count;i++){
+            v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld)
+            if(Math.abs(v.y-.75)<.001)jambs.push([v.x,-v.z])
+          }
+        }
+        const {x,z}=e.site.camera.position
+        const alignment=((x-east)*nx+(-z-north)*ny)/Math.hypot(x-east,-z-north)
+        const imageY=h=>(1-e.site.camera.position.clone().set(east,h,-north).project(e.site.camera).y)*.5
+        return {east,north,nx,ny,jambs,bearing:e.map.getBearing(),alignment,
+          crownY:imageY(b.bounds.max.y),sillY:imageY(.75)}
+      },id)
+      const {east,north,nx,ny,jambs,bearing,alignment}=entry
+      assert(Math.hypot(east-x0,north-y0)<.05&&Math.sign(nx)===Math.sign(x0)&&ny>.7)
+      assert(Math.abs(bearing-expected)<.1&&alignment>.99,JSON.stringify(entry))
+      assert(entry.crownY>(mobile ? .12 : .09)&&entry.sillY<(mobile ? .72 : .83))
+      assert(jambs.length>=2 && jambs.every(([x,y])=>Math.abs((x-east)*nx+(y-north)*ny)<.001))
+      for(const side of [-1,1])assert(jambs.some(([x,y])=>side*((x-east)*ny-(y-north)*nx)>4))
+      await page.screenshot({path:join(out,name+(mobile?'-h5.png':'-front.png')),scale:'css'})
+      await page.evaluate(id=>window.engine.focusBuilding(id,{angle:'back'}),id)
+      await settle()
+      entry.backBearing=await page.evaluate(()=>window.engine.map.getBearing())
+      assert(Math.abs(Math.abs(entry.backBearing-bearing)-180)<.01)
+    }
     save()
     data.slices={}
     for(const {id,name} of rows) {

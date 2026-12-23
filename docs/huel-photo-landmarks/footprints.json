@@ -5,7 +5,7 @@
     "deltaGroundArea_m2": 0.011570570679312381,
     "minZ_m": 0.0,
     "maxZ_m": 29.898033142089844,
-    "triangles": 19185,
+    "triangles": 19691,
     "uvLayers": 2,
     "holes": 0
   },
@@ -15,7 +15,7 @@
     "deltaGroundArea_m2": 0.010396078835352818,
     "minZ_m": 0.0,
     "maxZ_m": 29.898033142089844,
-    "triangles": 17612,
+    "triangles": 18268,
     "uvLayers": 2,
     "holes": 0
   },

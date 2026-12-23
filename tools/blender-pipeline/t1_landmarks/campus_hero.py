@@ -5,18 +5,19 @@ packing, OptiX, OIDN and render functions without modifying the reference.
 """
 
 import json
-from pathlib import Path
 import struct
 import subprocess
 import sys
+from pathlib import Path
 
 import bpy
+import huel_zhixing as zx
 import numpy as np
 from mathutils import Vector
-import huel_zhixing as zx
-from common import ROOT, node
+from photo_audit import QA, SRC, audit
 from shapely import Polygon, maximum_inscribed_circle, orient_polygons
-from photo_audit import audit, SRC, QA
+
+from common import ROOT, node
 
 PALETTE = {
     "MAT_WALL_GRAY_STONE": ("929191", 0.84, 0),
@@ -210,15 +211,17 @@ class Hero(zx.Shell):
         obj = node(
             "BLDG__" + self.id,
             (*self.center, 0),
-            dict(
-                buildingId=self.id,
-                siteId=zx.SITE,
-                isHeroLandmark=True,
-                category=self.row["category"],
-                campusAO=True,
-            ),
+            {
+                "buildingId": self.id,
+                "siteId": zx.SITE,
+                "isHeroLandmark": True,
+                "category": self.row["category"],
+                "campusAO": True,
+            },
             mesh,
         )
+        if hasattr(self, "entrance"):
+            obj["entranceENU"] = self.entrance
         print(self.id, len(mesh.loop_triangles), "triangles", flush=True)
         zx.uv_maps(mesh)
         for file, index in self.signs.items():
@@ -376,22 +379,24 @@ def export(g, obj):
     out = header + buf[20 + size :]
     buf = buf[:8] + struct.pack("<II", 20 + len(out), len(header)) + b"JSON" + out
     path.write_bytes(buf)
-    report = dict(
-        id=g.id,
-        triangles=tris,
-        bytes=len(buf),
-        aoBytes=len(data),
-        samples=40,
-        device="OPTIX",
-        denoiser="OIDN RT",
-        quality=quality,
-        source=g.photo.name,
-        eye=list(g.cam[0]),
-        aim=list(g.cam[1]),
-        lens=g.cam[2],
-        shift=g.cam[3:],
-        elevation="photo-based estimate; hidden details unverified",
-    )
+    report = {
+        "id": g.id,
+        "triangles": tris,
+        "bytes": len(buf),
+        "aoBytes": len(data),
+        "samples": 40,
+        "device": "OPTIX",
+        "denoiser": "OIDN RT",
+        "quality": quality,
+        "source": g.photo.name,
+        "eye": list(g.cam[0]),
+        "aim": list(g.cam[1]),
+        "lens": g.cam[2],
+        "shift": g.cam[3:],
+        "elevation": "photo-based estimate; hidden details unverified",
+    }
+    if hasattr(g, "entrance"):
+        report["entranceENU"] = g.entrance
     print(report, flush=True)
     assert tris <= 25000 and len(buf) <= 1500000
     (g.qa / "report.json").write_text(json.dumps(report, indent=2) + "\n")

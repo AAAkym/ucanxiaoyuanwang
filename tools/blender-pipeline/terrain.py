@@ -25,9 +25,14 @@ MINGDE_SQUARE = box(-46, -239, 56, -208)
 MINGDE_GARDEN = Point(MINGDE_X, -162).buffer(21.5, quad_segs=24)
 MINGDE_PAVING = MINGDE_SQUARE | box(-12, -208, 23.4, -172) | MINGDE_GARDEN
 
-# Z18 shows a crosswalk through the round garden, with both end paths
-# turning north into the teaching blocks. Keep the four inner tree rows.
+# Both main doors open to the road on the north at the two outer notches.
+# The paved strip on the opposite, Mingde side is a separate walk.
+TEACHING_COURTS = union_all([
+    box(-130, -134, -106, -97), box(-150, -109, -128, -97),
+    box(119, -136, 144, -95), box(142, -106, 157, -95),
+])
 HUEL_FORECOURTS = union_all([
+    TEACHING_COURTS,
     box(-59, -169, 61, -155),
     box(-59, -158, -46, -137),
     box(48, -158, 61, -139),
@@ -164,6 +169,8 @@ class Site:
             # after survey_area so rebuilding leaves the tree survey intact.
             courts = HUEL_FORECOURTS & available
             self.plazas |= MINGDE_PAVING | courts
+            # Bring the two ramps down flush with the forecourt paving.
+            self.terraces -= TEACHING_COURTS
             self.allowed -= union_all(
                 [
                     courts.buffer(1.1),

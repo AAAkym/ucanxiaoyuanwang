@@ -101,6 +101,13 @@ export function approachCampus(map:LibreMap, target:FlyToOptions, duration:numbe
 export function focusMap(map: LibreMap, frame: GeoFrame, b: BuildingHandle, angle: CameraAngle, duration: number, exploded=false) {
   const radius = b.bounds.getBoundingSphere(new T.Sphere()).radius
   const {clientWidth:w,clientHeight:h} = map.getContainer()
+  // The GLB stores the ENU jamb midpoint and its outward normal. MapLibre
+  // bearings point in the opposite direction, from the viewer into the door.
+  const entry = b.root.userData.entranceENU as number[] | undefined
+  const inward = entry ? T.MathUtils.radToDeg(Math.atan2(-entry[2],-entry[3])) : 0
+  const bearing = entry && angle!=='top'
+    ? inward + (angle==='auto' ? -11*Math.sign(entry[2]) : headings[angle])
+    : headings[angle]
   if (exploded && b.plan) {
     const size=b.bounds.getSize(new T.Vector3())
     const height=Math.max(b.bounds.max.y,(b.plan.roofTop ?? b.bounds.max.y)+b.plan.gap*b.plan.cuts.length)
@@ -122,11 +129,24 @@ export function focusMap(map: LibreMap, frame: GeoFrame, b: BuildingHandle, angl
     map.setMaxZoom(23)
     map.setCenterClampedToGround(false)
     map.easeTo({center:frame.geographic(b.center),zoom:Math.log2(scale/(512*frame.scale*distance)), pitch,
-      bearing:angle==='auto' ? b.plan.gate ? 0 : b.buildingId==='huel-bldg-central-ne' ? 151 : -20 : headings[angle],
+      bearing:angle==='auto' && b.plan.gate ? 0 : angle==='auto' && b.buildingId==='huel-bldg-central-ne' ? 151 : bearing,
       padding:{top:Math.max(0,2*dy),bottom:Math.max(0,-2*dy),left:0,right:portrait ? 62 : 198},duration})
     return
   }
   const front = angle === 'front'
+  if (front && entry) {
+    // Mercator easeTo anchors the centre at ground level. Frame the full
+    // tower above its threshold and leave the steps clear of both toolbars.
+    const portrait = w<740
+    const distance = Math.max(portrait ? 103 : 76, 40*h/w)
+    const scale = map.transform.cameraToCenterDistance / (512*frame.scale)
+    map.setMaxZoom(23)
+    map.setCenterClampedToGround(false)
+    map.easeTo({center:frame.geographic(new T.Vector3(entry[0],0,-entry[1])),
+      zoom:Math.log2(scale/distance),pitch:76,bearing,duration,
+      padding:{top:h*(portrait ? .22 : .54),left:0,right:w>=960 ? 190 : 0,bottom:0}})
+    return
+  }
   const huelGate = front && b.buildingId === 'huel-bldg-south-w'
   const henauGate = front && b.buildingId === 'henau-bldg-1079770665'
   // Leave room for the open desktop card and keep the name stone on screen.
@@ -138,7 +158,7 @@ export function focusMap(map: LibreMap, frame: GeoFrame, b: BuildingHandle, angl
   map.setCenterClampedToGround(false)
   map.easeTo({center:frame.geographic(b.center),elevation:b.center.y,zoom:Math.log2(scale/distance),
     padding:{top:0,bottom:0,left:0,right:0},
-    pitch:angle === 'top' ? 0 : angle === 'auto' ? 59 : huelGate ? 74 : 76,bearing:headings[angle],offset,duration})
+    pitch:angle === 'top' ? 0 : angle === 'auto' ? 59 : huelGate ? 74 : 76,bearing,offset,duration})
 }
 
 export class Sandbox {
