@@ -47,7 +47,7 @@ export function cityView(data: SpatialBlueprint, container: HTMLElement) {
 
 export function createMap(container: HTMLElement, style: StyleSpecification, data: SpatialBlueprint,
     ratio: number, reduced: boolean, select: (pin: EngineEvents['campusClick']) => void, error: (e: Error) => void,
-    onHover?: (active: boolean) => void) {
+    onHover?: (active: boolean) => void, compact=false) {
   if (!protocol) {
     protocol = new Protocol()
     maplibre.addProtocol('pmtiles', protocol.tile)
@@ -65,7 +65,8 @@ export function createMap(container: HTMLElement, style: StyleSpecification, dat
     bearingSnap: 0,
     maxBounds: ZHENGZHOU_BOUNDS,
     maxPitch: 82, maxZoom: 23, minZoom: 9.2, pixelRatio: ratio,
-    renderWorldCopies: false, canvasContextAttributes: { antialias: true }
+    renderWorldCopies: false, canvasContextAttributes: { antialias: !compact },
+    ...(compact?{maxTileCacheSize:48,fadeDuration:0}:{}),
   })
   map.scrollZoom.setWheelZoomRate(1 / 380)
   // Enable shader-affecting extensions before MapLibre compiles the city.

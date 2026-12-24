@@ -1,3 +1,4 @@
+import type { HuelBuilding } from '../../huel'
 import type { CoverageState, SemanticLayerMode } from '@ucan/engine'
 
 export type Medium = Exclude<SemanticLayerMode, 'original'>
@@ -31,6 +32,8 @@ export interface Campus extends CampusSummary {
   month: string
   canSubmitSuggestion: boolean
   coverage: Record<Medium, CoverageSummary>
+  simulatedLedger?: boolean
+  simulatedView?: boolean
   equipment: { key: string; label: string; planned: number | null; installed: number | null; diff: number | null }[]
   landline_count: number | null
   wired_count: number | null
@@ -44,7 +47,7 @@ export interface Suggestion {
   evidenceNote: string
 }
 
-export interface Building {
+export interface Building extends HuelBuilding {
   buildingId: string
   name: string
   category: string

@@ -1,0 +1,4570 @@
+{
+ "generated": "2026-12-23T16:39:33+00:00",
+ "baseUrl": "https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/A03/202606/t20260618_1441074.html",
+ "schools": [
+  {
+   "code": "4141010078",
+   "name": "华北水利水电大学",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "江淮校区在信阳",
+   "places": [
+    {
+     "name": "龙子湖校区",
+     "address": "金水东路136号",
+     "id": "4141010078-63a60f65284a"
+    },
+    {
+     "name": "花园校区",
+     "address": "北环路36号",
+     "id": "4141010078-8b4733a290af"
+    }
+   ],
+   "source": {
+    "title": "华北水利水电大学2026年招生章程",
+    "url": "https://10078.gaokao.haedu.cn/policy/brochure/2026/0521/152009.html",
+    "checked": "2026-12-23T15:45:35+00:00",
+    "digest": "b2f5111b2461d1a6005b0f11fa6bf62515295914daef4fe65e7873b2dab1bff5",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-21"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校本科生和硕士博士研究生、外国留学生3.7万余人",
+     "占地面积3835亩"
+    ],
+    "url": "https://10078.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:37+00:00",
+    "digest": "42887e8f1f1c9ed2de3d31f3072158946623772b61811088e9943485d7a83996",
+    "period": "2026年3月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "10078"
+     ],
+     "tag": "网络启用公告",
+     "body": "通知涉及龙子湖、花园两校区宿舍分区启用 Wi-Fi 7，时间为 2025 年 8 月。运营商和当月逐楼结果待核。",
+     "title": "华北水利水电大学 · 宿舍区新校园网启用通知",
+     "date": "2025-08-22",
+     "url": "https://www2.ncwu.edu.cn/xxb/info/1023/1982.htm",
+     "checked": "2026-12-23"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141010459",
+   "name": "郑州大学",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "主校区",
+     "address": "科学大道100号",
+     "id": "4141010459-8d0792e35ac7"
+    },
+    {
+     "name": "南校区",
+     "address": "大学北路75号",
+     "id": "4141010459-660b29da642d"
+    },
+    {
+     "name": "北校区",
+     "address": "文化路97号",
+     "id": "4141010459-07311ab4e12b"
+    },
+    {
+     "name": "东校区",
+     "address": "大学北路40号",
+     "id": "4141010459-10f8443d3011"
+    }
+   ],
+   "source": {
+    "title": "郑州大学2026年本科招生章程",
+    "url": "https://10459.gaokao.haedu.cn/policy/brochure/2026/0521/152001.html",
+    "checked": "2026-12-23T15:45:35+00:00",
+    "digest": "04499259e17edfcbf13d92948056a5dbef761e8e08dedd58c114a0db0d72d5b3",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-21"
+   },
+   "profile": {
+    "facts": [
+     "全日制普通本科生4.3万余人",
+     "研究生3万余人",
+     "学校总占地面积8500余亩"
+    ],
+    "url": "https://10459.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:38+00:00",
+    "digest": "286df9ad81d3af42f661ba571e94e8ac0effe4435970749c4558a48b2e4910ff",
+    "period": "2026年3月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "10459"
+     ],
+     "tag": "宽带合同",
+     "body": "郑州联通为通用互联网宽带标包二供应商。合同号豫财招标采购-2025-1530-2，2026 年 3 月 2 日签订。仅记录该标包，不能按项目总带宽分摊至校区。",
+     "title": "郑州大学 · 通用互联网 50G 宽带标包二合同公告",
+     "url": "https://www7.zzu.edu.cn/ztb/info/1135/20300.htm",
+     "date": "2026-03-05",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10459"
+     ],
+     "tag": "带宽成交",
+     "body": "郑大-竞磋-2026-0027 的成交供应商为郑州联通，服务对象是国家超级计算郑州中心。实际交付和验收日期待查。",
+     "title": "郑州大学 · 超算互联网出口带宽服务成交公告",
+     "url": "https://www7.zzu.edu.cn/ztb/info/1129/20715.htm",
+     "date": "2026-08-11",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141010462",
+   "name": "郑州轻工业大学",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "科学校区",
+     "address": "科学大道136号",
+     "id": "4141010462-dc850ba21415"
+    },
+    {
+     "name": "东风校区",
+     "address": "东风路5号",
+     "id": "4141010462-c42815d2a6e4"
+    }
+   ],
+   "source": {
+    "title": "郑州轻工业大学2026年本科招生章程",
+    "url": "https://10462.gaokao.haedu.cn/policy/brochure/2026/0520/151993.html",
+    "checked": "2026-12-23T15:45:35+00:00",
+    "digest": "4e9a6f451568c6427ee8d4128073186ee63d05a706bfe9802b46d4c35b5e5e08",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-20"
+   },
+   "profile": {
+    "facts": [
+     "全日制本科生、研究生36000余人",
+     "占地面积2200余亩",
+     "纸质图书250余万册"
+    ],
+    "url": "https://10462.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:38+00:00",
+    "digest": "f2424a0a1d1f3e70b3b93e5337ccf18f7704e7f4210f714f2aeb88b4791f6391",
+    "period": "2025年12月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141010463",
+   "name": "河南工业大学",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "莲花街校区",
+     "address": "莲花街100号",
+     "id": "4141010463-c94bb181e94e"
+    },
+    {
+     "name": "嵩山路校区",
+     "address": "嵩山南路140号",
+     "id": "4141010463-2269b71d0c20"
+    },
+    {
+     "name": "中原路校区",
+     "address": "中原西路195号",
+     "id": "4141010463-c15bdede871c"
+    }
+   ],
+   "source": {
+    "title": "河南工业大学2026年普通本科招生章程",
+    "url": "https://10463.gaokao.haedu.cn/policy/brochure/2026/0522/152017.html",
+    "checked": "2026-12-23T15:45:35+00:00",
+    "digest": "dbf5b7974196f772aa5661a7297a5dac6b285a8b783bec779a24c71400f2c8d0",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-22"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校本科层次学生33500余人",
+     "研究生4000余人",
+     "占地2365亩"
+    ],
+    "url": "https://10463.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:38+00:00",
+    "digest": "54371c26af2484990d052d8af13e2b6a4bb548aa36ac276928b5cb1d120f3901",
+    "period": "2025年7月12日"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "10463"
+     ],
+     "tag": "校园网交流",
+     "body": "校方记载 8 月 4 日与郑州联通交流校园网建设。公开交流不能证明项目签约或投产。",
+     "title": "河南工业大学信息化办公室 · 校园网建设交流",
+     "url": "https://xxb.haut.edu.cn/info/1031/16479.htm",
+     "date": "2024-08-06",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141010465",
+   "name": "中原工学院",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "中原校区",
+     "address": "中原中路41号",
+     "id": "4141010465-3bd054746bf4"
+    },
+    {
+     "name": "龙湖校区",
+     "address": "新郑龙湖淮河路1号",
+     "id": "4141010465-8dac7aef8f5d"
+    },
+    {
+     "name": "航空港校区",
+     "address": "传承南路6号",
+     "id": "4141010465-f0d3d8ef2684"
+    }
+   ],
+   "source": {
+    "title": "中原工学院2026年普通本科招生章程",
+    "url": "https://10465.gaokao.haedu.cn/policy/brochure/2026/0515/151906.html",
+    "checked": "2026-12-23T15:45:35+00:00",
+    "digest": "405c944499eae0faa7fcdd3ee54cb5179b270aa173366e30d026152c5e455d39",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-15"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生22529人"
+    ],
+    "url": "https://10465.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:42+00:00",
+    "digest": "49079dc7e4a0625704f7a739d9186210d66735b09acbf7f59c6b8026c45f5015",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141010466",
+   "name": "河南农业大学",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "龙子湖校区",
+     "address": "郑东新区龙子湖高校园区15号",
+     "id": "4141010466-b26b0c427268"
+    },
+    {
+     "name": "文化路校区",
+     "address": "金水区农业路63号",
+     "id": "4141010466-a059fef52754"
+    }
+   ],
+   "source": {
+    "title": "河南农业大学2026年本科招生章程",
+    "url": "https://10466.gaokao.haedu.cn/policy/brochure/2026/0520/151981.html",
+    "checked": "2026-12-23T15:45:49+00:00",
+    "digest": "66b3fce3baa6219137097ec8e59b20c6d1ace845e4769262b6685ac7ddbf07db",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-20"
+   },
+   "profile": {
+    "facts": [
+     "在校生38278人"
+    ],
+    "url": "https://10466.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:45+00:00",
+    "digest": "7feb3b042b78cfd7d2bd03689f9667a98657fc28f92eda5875c7707a1cb56caa",
+    "period": null
+   },
+   "models": [
+    {
+     "site": "site-henau-longzihu",
+     "campus": "campus-henau-longzihu",
+     "name": "龙子湖校区",
+     "status": "layout_calibrated_stage0",
+     "pending": [
+      {
+       "id": "henau-bldg-west-svc-n",
+       "name": "生活区配套楼（北·名称待核）"
+      },
+      {
+       "id": "henau-bldg-west-svc-s",
+       "name": "生活区配套楼（南·名称待核）"
+      },
+      {
+       "id": "henau-bldg-nw-g",
+       "name": "西北角配套建筑（名称待核）"
+      }
+     ],
+     "objects": [
+      {
+       "id": "henau-bldg-545129412",
+       "name": "繁塔楼A区"
+      },
+      {
+       "id": "henau-bldg-545129413",
+       "name": "繁塔楼B区"
+      },
+      {
+       "id": "henau-bldg-545129414",
+       "name": "繁塔楼C区"
+      },
+      {
+       "id": "henau-bldg-574091416",
+       "name": "第一餐厅"
+      },
+      {
+       "id": "henau-bldg-574091417",
+       "name": "运动馆"
+      },
+      {
+       "id": "henau-bldg-574091418",
+       "name": "行政综合楼"
+      },
+      {
+       "id": "henau-bldg-574091419",
+       "name": "第一实验楼"
+      },
+      {
+       "id": "henau-bldg-574091420",
+       "name": "图书馆"
+      },
+      {
+       "id": "henau-bldg-574091421",
+       "name": "生活区住宅 574091421"
+      },
+      {
+       "id": "henau-bldg-574091422",
+       "name": "生活区住宅 574091422"
+      },
+      {
+       "id": "henau-bldg-574091423",
+       "name": "生活区住宅 574091423"
+      },
+      {
+       "id": "henau-bldg-574091424",
+       "name": "生活区住宅 574091424"
+      },
+      {
+       "id": "henau-bldg-574091425",
+       "name": "生活区住宅 574091425"
+      },
+      {
+       "id": "henau-bldg-574091426",
+       "name": "生活区住宅 574091426"
+      },
+      {
+       "id": "henau-bldg-574091427",
+       "name": "生活区住宅 574091427"
+      },
+      {
+       "id": "henau-bldg-574091429",
+       "name": "生活区住宅 574091429"
+      },
+      {
+       "id": "henau-bldg-574091430",
+       "name": "生活区住宅 574091430"
+      },
+      {
+       "id": "henau-bldg-574091431",
+       "name": "生活区住宅 574091431"
+      },
+      {
+       "id": "henau-bldg-574091432",
+       "name": "生活区住宅 574091432"
+      },
+      {
+       "id": "henau-bldg-574091433",
+       "name": "生活区住宅 574091433"
+      },
+      {
+       "id": "henau-bldg-574091434",
+       "name": "生活区住宅 574091434"
+      },
+      {
+       "id": "henau-bldg-574091435",
+       "name": "生活区住宅 574091435"
+      },
+      {
+       "id": "henau-bldg-574091436",
+       "name": "生活区住宅 574091436"
+      },
+      {
+       "id": "henau-bldg-574091438",
+       "name": "生活区住宅 574091438"
+      },
+      {
+       "id": "henau-bldg-574091440",
+       "name": "生活区住宅 574091440"
+      },
+      {
+       "id": "henau-bldg-574091442",
+       "name": "生活区住宅 574091442"
+      },
+      {
+       "id": "henau-bldg-574091444",
+       "name": "生活区住宅 574091444"
+      },
+      {
+       "id": "henau-bldg-574091445",
+       "name": "生活区住宅 574091445"
+      },
+      {
+       "id": "henau-bldg-574091447",
+       "name": "生活区住宅 574091447"
+      },
+      {
+       "id": "henau-bldg-574091449",
+       "name": "生活区住宅 574091449"
+      },
+      {
+       "id": "henau-bldg-574091451",
+       "name": "生活区住宅 574091451"
+      },
+      {
+       "id": "henau-bldg-574091453",
+       "name": "生活区住宅 574091453"
+      },
+      {
+       "id": "henau-bldg-574091455",
+       "name": "生活区住宅 574091455"
+      },
+      {
+       "id": "henau-bldg-574091456",
+       "name": "生活区住宅 574091456"
+      },
+      {
+       "id": "henau-bldg-574091458",
+       "name": "生活区住宅 574091458"
+      },
+      {
+       "id": "henau-bldg-574392449",
+       "name": "英林讲堂"
+      },
+      {
+       "id": "henau-bldg-1079679064",
+       "name": "创新大厦"
+      },
+      {
+       "id": "henau-bldg-1079679065",
+       "name": "第二实验楼(中)"
+      },
+      {
+       "id": "henau-bldg-1079679066",
+       "name": "第二实验楼(北)"
+      },
+      {
+       "id": "henau-bldg-1079679067",
+       "name": "第二实验楼(南)"
+      },
+      {
+       "id": "henau-bldg-1079770647",
+       "name": "第二餐厅"
+      },
+      {
+       "id": "henau-bldg-1079770648",
+       "name": "菊潭园门厅"
+      },
+      {
+       "id": "henau-bldg-1079770649",
+       "name": "紫竹园门厅"
+      },
+      {
+       "id": "henau-bldg-1079770650",
+       "name": "青梅北门厅"
+      },
+      {
+       "id": "henau-bldg-1079770651",
+       "name": "兰亭园门厅"
+      },
+      {
+       "id": "henau-bldg-1079770652",
+       "name": "玉兰园门厅"
+      },
+      {
+       "id": "henau-bldg-1079770653",
+       "name": "海棠园门厅"
+      },
+      {
+       "id": "henau-bldg-1079770657",
+       "name": "桂花园门厅"
+      },
+      {
+       "id": "henau-bldg-1079770658",
+       "name": "桃李园门厅"
+      },
+      {
+       "id": "henau-bldg-1079770659",
+       "name": "牡丹园门厅"
+      },
+      {
+       "id": "henau-bldg-1079770660",
+       "name": "东区后勤楼"
+      },
+      {
+       "id": "henau-bldg-1079770663",
+       "name": "繁塔楼D区"
+      },
+      {
+       "id": "henau-bldg-1079770664",
+       "name": "繁塔楼E区"
+      },
+      {
+       "id": "henau-bldg-1079770665",
+       "name": "南门"
+      },
+      {
+       "id": "henau-bldg-1183688791",
+       "name": "北门"
+      },
+      {
+       "id": "henau-dorm-taoli-n",
+       "name": "桃李园_北翼"
+      },
+      {
+       "id": "henau-dorm-taoli-guihua-m",
+       "name": "桃李桂花_中翼"
+      },
+      {
+       "id": "henau-dorm-guihua-s",
+       "name": "桂花园_南翼"
+      },
+      {
+       "id": "henau-dorm-taoli-w",
+       "name": "桃李园_西脊"
+      },
+      {
+       "id": "henau-dorm-guihua-w",
+       "name": "桂花园_西脊"
+      },
+      {
+       "id": "henau-dorm-qingmei-n",
+       "name": "青梅北_北翼"
+      },
+      {
+       "id": "henau-dorm-qingmei-s",
+       "name": "青梅北_南翼"
+      },
+      {
+       "id": "henau-dorm-qingmei-w",
+       "name": "青梅北_西脊"
+      },
+      {
+       "id": "henau-dorm-zizhu-n",
+       "name": "紫竹园_北翼"
+      },
+      {
+       "id": "henau-dorm-zizhu-s",
+       "name": "紫竹园_南翼"
+      },
+      {
+       "id": "henau-dorm-zizhu-w",
+       "name": "紫竹园_西脊"
+      },
+      {
+       "id": "henau-dorm-jutan-n",
+       "name": "菊潭园_北翼"
+      },
+      {
+       "id": "henau-dorm-jutan-s",
+       "name": "菊潭园_南翼"
+      },
+      {
+       "id": "henau-dorm-jutan-w",
+       "name": "菊潭园_西脊"
+      },
+      {
+       "id": "henau-dorm-mudan-n",
+       "name": "牡丹园_北翼"
+      },
+      {
+       "id": "henau-dorm-mudan-s",
+       "name": "牡丹园_南翼"
+      },
+      {
+       "id": "henau-dorm-mudan-e",
+       "name": "牡丹园_东脊"
+      },
+      {
+       "id": "henau-dorm-haitang-n",
+       "name": "海棠园_北翼"
+      },
+      {
+       "id": "henau-dorm-haitang-yulan-m",
+       "name": "海棠玉兰_中翼"
+      },
+      {
+       "id": "henau-dorm-yulan-s",
+       "name": "玉兰园_南翼"
+      },
+      {
+       "id": "henau-dorm-haitang-e",
+       "name": "海棠园_东脊"
+      },
+      {
+       "id": "henau-dorm-yulan-e",
+       "name": "玉兰园_东脊"
+      },
+      {
+       "id": "henau-dorm-lanting-n",
+       "name": "兰亭园_北翼"
+      },
+      {
+       "id": "henau-dorm-lanting-s",
+       "name": "兰亭园_南翼"
+      },
+      {
+       "id": "henau-dorm-lanting-e",
+       "name": "兰亭园_东脊"
+      },
+      {
+       "id": "henau-bldg-nw-a",
+       "name": "西北教研楼A"
+      },
+      {
+       "id": "henau-bldg-nw-b",
+       "name": "西北教研楼B"
+      },
+      {
+       "id": "henau-bldg-nw-c",
+       "name": "西北教研楼C"
+      },
+      {
+       "id": "henau-bldg-nw-d",
+       "name": "西北教研楼D"
+      },
+      {
+       "id": "henau-bldg-nw-e",
+       "name": "西北实验综合楼"
+      },
+      {
+       "id": "henau-bldg-nw-f1",
+       "name": "西北附属楼1"
+      },
+      {
+       "id": "henau-bldg-nw-f2",
+       "name": "西北附属楼2"
+      },
+      {
+       "id": "henau-bldg-nw-f3",
+       "name": "西北附属楼3"
+      },
+      {
+       "id": "henau-bldg-west-svc-n",
+       "name": "生活区配套楼（北·名称待核）"
+      },
+      {
+       "id": "henau-bldg-west-svc-s",
+       "name": "生活区配套楼（南·名称待核）"
+      },
+      {
+       "id": "henau-bldg-nw-g",
+       "name": "西北角配套建筑（名称待核）"
+      },
+      {
+       "id": "henau-bldg-east-service",
+       "name": "东区浴室与综合服务"
+      }
+     ]
+    },
+    {
+     "site": "site-henau-wenhua",
+     "campus": "campus-henau-wenhua",
+     "name": "文化路校区",
+     "status": "located_missing_layout",
+     "pending": [],
+     "objects": []
+    }
+   ],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "10466"
+     ],
+     "tag": "宿舍名录",
+     "body": "龙子湖改造项目列出菊潭园、青梅园、兰亭园、紫竹园、玉兰园、海棠园、桂花园、桃李园、牡丹园。不可按模型楼翼数量重复计楼。",
+     "title": "河南农业大学 · 龙子湖校区节能改造项目中标公告",
+     "date": "2025-10-13",
+     "url": "https://gzc.henau.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbnewsid=4531&wbtreeid=1120",
+     "checked": "2026-12-23"
+    },
+    {
+     "schools": [
+      "10466"
+     ],
+     "tag": "后勤项目",
+     "body": "预公告项目包括文化路 7 栋、龙子湖 9 栋宿舍。仅限该项目范围，不能代替网络应服务清单。",
+     "title": "河南农业大学 · 学生公寓洗浴项目预公告",
+     "date": "2025-09-29",
+     "url": "https://www.henau.edu.cn/info/1141/45630.htm",
+     "checked": "2026-12-23"
+    },
+    {
+     "schools": [
+      "10466"
+     ],
+     "tag": "楼名线索",
+     "body": "生活区便民服务公告提到龙子湖东路9号院生活区商业楼，尚未对应具体的南北轮廓。",
+     "title": "河南农业大学 · 生活区便民服务",
+     "date": "2025-02-17",
+     "url": "https://www.henau.edu.cn/info/1141/43901.htm",
+     "checked": "2026-12-23"
+    },
+    {
+     "schools": [
+      "10466"
+     ],
+     "tag": "校区地址",
+     "body": "校方国际教育学院列出文化路校区农业路 63 号，龙子湖校区龙子湖高校园区 15 号。后者也见于招生章程的注册地址。",
+     "title": "河南农业大学国际教育学院 · 联系地址",
+     "url": "https://gj.henau.edu.cn/",
+     "date": "未注明发布日期",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10466"
+     ],
+     "tag": "门牌线索",
+     "body": "校内另一学院网页将龙子湖校区列为平安大道 218 号。两种门牌暂归为同名校区的地址线索，未重复计校区。",
+     "title": "河南农业大学马尔凯理工学院 · 龙子湖校区",
+     "url": "https://mek.henau.edu.cn/index.php?c=show&id=86",
+     "date": "未注明发布日期",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10466"
+     ],
+     "tag": "联通服务点",
+     "body": "2024 级新生指南列出联通在龙子湖二餐厅、桃李园学生公寓和文化路校区的服务点。校方当时提供多个运营商选项，服务点的现状待核。",
+     "title": "河南农业大学 · 2024 级新生网络服务指南",
+     "url": "https://itc.henau.edu.cn/a/fuwuzhinan/xueshengfuwu/20240912/208.html",
+     "date": "2024-09-12",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10466"
+     ],
+     "tag": "接入采购公示",
+     "body": "信息化办公室公示拟在龙子湖校区采购移动 3G 带宽接入一个月。该资料仅为采购公示，无成交或验收结论。",
+     "title": "河南农业大学 · 中国移动接入服务单一来源公示",
+     "url": "https://www.henau.edu.cn/info/1141/47939.htm",
+     "date": "2026-06-05",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141010469",
+   "name": "河南牧业经济学院",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "龙子湖校区",
+     "address": "龙子湖北路6号",
+     "id": "4141010469-12b19b6697ad"
+    },
+    {
+     "name": "英才校区",
+     "address": "惠济区英才街146号",
+     "id": "4141010469-d4fb8905f7af"
+    },
+    {
+     "name": "北林校区",
+     "address": "金水区北林路16号",
+     "id": "4141010469-fab087297e68"
+    }
+   ],
+   "source": {
+    "title": "河南牧业经济学院2026年招生章程",
+    "url": "https://10469.gaokao.haedu.cn/policy/brochure/2026/0519/151979.html",
+    "checked": "2026-12-23T15:45:51+00:00",
+    "digest": "108e1ceb8d492de5208fbfaec64a24b610f13df3eb3b224920a41b58634fce4c",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-19"
+   },
+   "profile": {
+    "facts": [
+     "总建筑面积99.41万平方米",
+     "学校总占地面积2000余亩",
+     "馆藏纸质图书306.9万册"
+    ],
+    "url": "https://10469.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:46+00:00",
+    "digest": "24edc0f30175b81b9a83e9eca64e6c1d134f538a84cee31b4ab5a7439bd757b7",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141010471",
+   "name": "河南中医药大学",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "注册地址",
+     "address": "金水东路156号",
+     "id": "4141010471-f34c97912558"
+    }
+   ],
+   "source": {
+    "title": "河南中医药大学2026年招生章程",
+    "url": "https://10471.gaokao.haedu.cn/policy/brochure/2026/0522/152013.html",
+    "checked": "2026-12-23T15:45:51+00:00",
+    "digest": "a6dc5883052c1376f6bdc160d693d68664033a1178eb1e1aec04bdb6fd8b08fa",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-22"
+   },
+   "profile": {
+    "facts": [
+     "普通全日制在校生两万六千余人",
+     "馆藏图书近218万册"
+    ],
+    "url": "https://10471.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:46+00:00",
+    "digest": "b7debdbd69934e5d212909945dad30dcea57ffed5fc956db3353aaf88fd6ef00",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141010484",
+   "name": "河南财经政法大学",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "郑东校区",
+     "address": "金水东路180号",
+     "id": "4141010484-b21f731a510b"
+    },
+    {
+     "name": "文北校区",
+     "address": "文化路80号",
+     "id": "4141010484-f9c12af645a0"
+    },
+    {
+     "name": "文南校区",
+     "address": "文化路90号",
+     "id": "4141010484-359bbd864cb2"
+    }
+   ],
+   "source": {
+    "title": "河南财经政法大学2026年招生章程",
+    "url": "https://10484.gaokao.haedu.cn/policy/brochure/2026/0511/151758.html",
+    "checked": "2026-12-23T15:45:51+00:00",
+    "digest": "30e52446ed8e83915853def7cf336320e76159ed2aeeeda844c165b31ee730a8",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校本专科生28000余人",
+     "研究生3500余人",
+     "占地面积2000多亩"
+    ],
+    "url": "https://10484.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:47+00:00",
+    "digest": "d14cd4ffd62d3054edd304ff4c08127140643f18a9db44322d733c4558b2ee27",
+    "period": null
+   },
+   "models": [
+    {
+     "site": "site-huel-zhengdong",
+     "campus": "campus-huel-zhengdong",
+     "name": "郑东校区",
+     "status": "layout_calibrated_stage0",
+     "pending": [
+      {
+       "id": "huel-bldg-ne-annex-n",
+       "name": "东北区配套楼（北·名称待核）"
+      },
+      {
+       "id": "huel-bldg-ne-annex-m",
+       "name": "东北区配套楼（中·名称待核）"
+      },
+      {
+       "id": "huel-bldg-ne-annex-s",
+       "name": "东北区配套楼（南·名称待核）"
+      }
+     ],
+     "objects": [
+      {
+       "id": "huel-bldg-574058097",
+       "name": "行政楼"
+      },
+      {
+       "id": "huel-bldg-574058098",
+       "name": "第一教学楼"
+      },
+      {
+       "id": "huel-bldg-574058100",
+       "name": "第二教学楼"
+      },
+      {
+       "id": "huel-bldg-574058101",
+       "name": "知行楼（综合实验楼）"
+      },
+      {
+       "id": "huel-bldg-574058102",
+       "name": "教学科研楼"
+      },
+      {
+       "id": "huel-bldg-574058103",
+       "name": "图书馆"
+      },
+      {
+       "id": "huel-bldg-574058104",
+       "name": "第一食堂"
+      },
+      {
+       "id": "huel-bldg-574058105",
+       "name": "博治书院 静1"
+      },
+      {
+       "id": "huel-bldg-574058106",
+       "name": "通达书院 静4"
+      },
+      {
+       "id": "huel-bldg-574058107",
+       "name": "博治书院 静2"
+      },
+      {
+       "id": "huel-bldg-574058108",
+       "name": "静苑3号楼"
+      },
+      {
+       "id": "huel-bldg-574058109",
+       "name": "通达书院 静6"
+      },
+      {
+       "id": "huel-bldg-574058111",
+       "name": "通达书院 静5"
+      },
+      {
+       "id": "huel-bldg-574058113",
+       "name": "明理书院 雅7"
+      },
+      {
+       "id": "huel-bldg-574058114",
+       "name": "明理书院 雅8"
+      },
+      {
+       "id": "huel-bldg-574058115",
+       "name": "致远书院 雅5"
+      },
+      {
+       "id": "huel-bldg-574058116",
+       "name": "致远书院 雅6"
+      },
+      {
+       "id": "huel-bldg-574058117",
+       "name": "弘毅书院 雅3"
+      },
+      {
+       "id": "huel-bldg-574058118",
+       "name": "弘毅书院 雅2"
+      },
+      {
+       "id": "huel-bldg-574058119",
+       "name": "致远书院 雅4"
+      },
+      {
+       "id": "huel-bldg-574058120",
+       "name": "弘毅书院 雅1"
+      },
+      {
+       "id": "huel-bldg-574058122",
+       "name": "笃行书院 馨苑1"
+      },
+      {
+       "id": "huel-bldg-574058123",
+       "name": "笃行书院 馨苑2"
+      },
+      {
+       "id": "huel-bldg-574058124",
+       "name": "笃行书院 馨苑3"
+      },
+      {
+       "id": "huel-bldg-574058125",
+       "name": "第二食堂"
+      },
+      {
+       "id": "huel-bldg-574058126",
+       "name": "浴池"
+      },
+      {
+       "id": "huel-bldg-574058128",
+       "name": "艺术学院楼"
+      },
+      {
+       "id": "huel-bldg-574058130",
+       "name": "配套建筑 130"
+      },
+      {
+       "id": "huel-bldg-574058132",
+       "name": "校医院"
+      },
+      {
+       "id": "huel-bldg-574058133",
+       "name": "怡苑1号楼"
+      },
+      {
+       "id": "huel-bldg-574058134",
+       "name": "怡苑2号楼"
+      },
+      {
+       "id": "huel-bldg-574058135",
+       "name": "怡苑3号楼"
+      },
+      {
+       "id": "huel-bldg-574058136",
+       "name": "第三食堂"
+      },
+      {
+       "id": "huel-bldg-574058137",
+       "name": "敏苑3号楼"
+      },
+      {
+       "id": "huel-bldg-574058138",
+       "name": "敏苑2号楼"
+      },
+      {
+       "id": "huel-bldg-574058139",
+       "name": "敏苑1号楼"
+      },
+      {
+       "id": "huel-bldg-574058140",
+       "name": "敏苑4号楼"
+      },
+      {
+       "id": "huel-bldg-574058141",
+       "name": "敏苑8号楼"
+      },
+      {
+       "id": "huel-bldg-574058142",
+       "name": "敏苑15号楼"
+      },
+      {
+       "id": "huel-bldg-574058143",
+       "name": "敏苑16号楼"
+      },
+      {
+       "id": "huel-bldg-574058144",
+       "name": "敏苑5号楼"
+      },
+      {
+       "id": "huel-bldg-574058145",
+       "name": "敏苑6号楼"
+      },
+      {
+       "id": "huel-bldg-574058146",
+       "name": "敏苑7号楼"
+      },
+      {
+       "id": "huel-bldg-574058147",
+       "name": "敏苑12号楼"
+      },
+      {
+       "id": "huel-bldg-574058148",
+       "name": "敏苑11号楼"
+      },
+      {
+       "id": "huel-bldg-574058149",
+       "name": "敏苑13号楼"
+      },
+      {
+       "id": "huel-bldg-574058150",
+       "name": "敏苑26号楼"
+      },
+      {
+       "id": "huel-bldg-574058151",
+       "name": "敏苑17号楼"
+      },
+      {
+       "id": "huel-bldg-574058152",
+       "name": "敏苑18号楼"
+      },
+      {
+       "id": "huel-bldg-574058153",
+       "name": "幼儿园"
+      },
+      {
+       "id": "huel-bldg-574058154",
+       "name": "办公楼"
+      },
+      {
+       "id": "huel-bldg-574058155",
+       "name": "怡苑4号楼"
+      },
+      {
+       "id": "huel-bldg-574058156",
+       "name": "体育训练馆（北部综合楼）"
+      },
+      {
+       "id": "huel-bldg-574058157",
+       "name": "敏苑21号楼"
+      },
+      {
+       "id": "huel-bldg-shop-west",
+       "name": "西北商业长廊"
+      },
+      {
+       "id": "huel-bldg-ne-2",
+       "name": "敏苑22号楼"
+      },
+      {
+       "id": "huel-bldg-ne-3",
+       "name": "敏苑23号楼"
+      },
+      {
+       "id": "huel-bldg-north-west",
+       "name": "敏苑9号楼"
+      },
+      {
+       "id": "huel-bldg-north-east",
+       "name": "敏苑10号楼"
+      },
+      {
+       "id": "huel-bldg-ne-annex-n",
+       "name": "东北区配套楼（北·名称待核）"
+      },
+      {
+       "id": "huel-bldg-ne-annex-m",
+       "name": "东北区配套楼（中·名称待核）"
+      },
+      {
+       "id": "huel-bldg-ne-annex-s",
+       "name": "东北区配套楼（南·名称待核）"
+      },
+      {
+       "id": "huel-bldg-east-n",
+       "name": "东侧教学组团北翼"
+      },
+      {
+       "id": "huel-bldg-east-s",
+       "name": "东侧教学组团南翼"
+      },
+      {
+       "id": "huel-bldg-central-w",
+       "name": "鼎新楼B座"
+      },
+      {
+       "id": "huel-bldg-central-ne",
+       "name": "鼎新楼A座（钟塔）"
+      },
+      {
+       "id": "huel-bldg-central-se",
+       "name": "中部在建组团东南栋"
+      },
+      {
+       "id": "huel-bldg-south-w",
+       "name": "南门（正门）"
+      }
+     ]
+    },
+    {
+     "site": "site-huel-wenbei",
+     "campus": "campus-huel-wenbei",
+     "name": "文北校区",
+     "status": "located_missing_layout",
+     "pending": [],
+     "objects": []
+    }
+   ],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "10484"
+     ],
+     "tag": "出口链路采购",
+     "body": "郑东、文北两校区共用同一采购项目（豫财招标采购-2026-1080）。河南驰腾电子科技有限公司中标，采购范围包括联通等五家网络的综合接入及运维。",
+     "title": "省公共资源交易中心 · 智慧校园出口链路中标公告",
+     "url": "https://hnsggzyjy.henan.gov.cn/jyxx/002002/002002003/20261019/b54ffd3b-5b57-4b8f-b17e-89c810bdb113.html",
+     "date": "2026-10-19",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10484"
+     ],
+     "tag": "出口链路合同",
+     "body": "合同编号豫财招标采购-2026-1080-A，10 月 25 日签订。双校区合同合计 193.6 万元，与中标公告为同一项目，不能分摊为郑东单校区收入。",
+     "title": "省政府采购网 · 出口链路合同公告",
+     "url": "https://zhecheng.zfcg.henan.gov.cn/henan/content?channelCode=H601401&infoId=2041519",
+     "date": "2026-11-09",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10484"
+     ],
+     "tag": "联通接入要求",
+     "body": "郑东和文北列为接入点。联通宽带要求至少 500 M，含两校互联光纤和医保专线服务。项目总带宽要求至少 6.6 G，医保专线另计。合同最低要求不能用作实测速率或逐栋验收结果。",
+     "title": "合同 PDF · 第 7 页附件一",
+     "url": "https://zhecheng.zfcg.henan.gov.cn/cmsweb35rc67w/henan/rootfiles/2026/11/09/9c4dda1fbaee44d4b99371e60a5c56b9.pdf#page=7",
+     "date": "2026-11-09",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10484"
+     ],
+     "tag": "教科网线路项目",
+     "body": "赛尔网络有限公司提供的教科网线路项目有独立验收公示。该单据核对线路带宽及配置，不提供联通有线、无线或 5G 的逐栋验收清单。",
+     "title": "省政府采购网 · 教科网线路项目验收报告",
+     "url": "https://zhoukou.zfcg.henan.gov.cn/henan/content?bz=1&channelCode=H601402&infoId=2046649",
+     "date": "2026-11-18",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10484"
+     ],
+     "tag": "学生公寓",
+     "body": "学生公寓管理清单列出 21 栋。静苑 1–6 号、雅苑 1–8 号、馨苑 1–3 号均为 6 层，怡苑 1–4 号均为 11 层。敏苑不在这份学生公寓清单内。",
+     "title": "省政府采购网 · 郑东校区物业服务项目招标附件",
+     "url": "https://pdsbfx.zfcg.henan.gov.cn/henan/content?channelCode=H600102&infoId=1924473",
+     "date": "2026-02-13",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10484"
+     ],
+     "tag": "面积口径冲突",
+     "body": "公寓管理表注明 213,273 ㎡，维修表列 213,716 ㎡，保洁表宿舍各项合计 215,330.6 ㎡。保留各项范围，未将其中任一数字用作校区宿舍总面积。",
+     "title": "物业招标原件 · 保洁、公寓管理与维修表",
+     "url": "https://pdsbfx.zfcg.henan.gov.cn/cmsweb81e27e/henan/rootfiles/2026/02/13/a5a597746b7c431faa908cce582c8c3a.docx",
+     "date": "2026-02-13",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10484"
+     ],
+     "tag": "校园网历史资料",
+     "body": "学校披露两个校区的有线和无线网络采用万兆主干，千兆到桌面，当时全校出口总带宽为 49.5 G。同期披露建成 209 间智慧教室。数据与 2026 年单项合同的范围不同。",
+     "title": "河南财经政法大学 · 2023–2024 学年本科教学质量报告 §2.4.4",
+     "url": "https://www.huel.edu.cn/__local/0/20/25/0FC6AD56444E84B5173829AD51D_8ABD3B11_8FC4A.pdf#page=14",
+     "date": "2024-11",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10484"
+     ],
+     "tag": "楼名线索",
+     "body": "文韬楼、文锦楼、建树楼、鼎新楼等名称见公开导览。三维对象依据本地实拍索引对应，导览仅辅助核对楼名和相邻地标。",
+     "title": "郑州本地宝 · 郑东校区赏花指南（辅助来源）",
+     "url": "https://zz.bendibao.com/xiuxian/2026318/149902.shtm",
+     "date": "2026-03-18",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "10484"
+     ],
+     "tag": "图书馆",
+     "body": "报道中龙子湖主馆地上 12 层、地下 1 层，模型显示地上层数。建筑面积另按 2026 年郑东校区物业附件标注。",
+     "title": "大河网 · 河南高校图书馆（历史报道）",
+     "url": "https://edu.dahe.cn/2020/01-14/579078.html",
+     "date": "2020-01-14",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141010485",
+   "name": "郑州航空工业管理学院",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "龙子湖校区",
+     "address": "文苑西路15号",
+     "id": "4141010485-d2633ebd2622"
+    },
+    {
+     "name": "大学路校区",
+     "address": "大学中路2号",
+     "id": "4141010485-6c1127d28636"
+    },
+    {
+     "name": "航空港校区",
+     "address": "徐州路6号",
+     "id": "4141010485-05075ff8d651"
+    }
+   ],
+   "source": {
+    "title": "郑州航空工业管理学院2026年普通本科招生章程",
+    "url": "https://10485.gaokao.haedu.cn/policy/brochure/2026/0605/152341.html",
+    "checked": "2026-12-23T15:45:55+00:00",
+    "digest": "4d029121d1537fb2fea9ed7ccde4f2bdd7c1ea0f3bfc758f01e3c88307bf0a0a",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-05"
+   },
+   "profile": {
+    "facts": [
+     "全日制本科生、研究生、留学生25000余人",
+     "学校占地约2800余亩",
+     "馆藏纸质图书246万册"
+    ],
+    "url": "https://10485.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:50+00:00",
+    "digest": "91106421fda3ad7f981e73e395181386fbed53dc41178d3421b0d15b07c5a174",
+    "period": "2025年11月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141011068",
+   "name": "郑州工程技术学院",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "英才校区",
+     "address": "惠济区英才街18号",
+     "id": "4141011068-a0329e6b86fb"
+    },
+    {
+     "name": "金河校区",
+     "address": "惠济区金河路66号",
+     "id": "4141011068-84ebea17f36a"
+    },
+    {
+     "name": "航海校区",
+     "address": "京广南路1号",
+     "id": "4141011068-39bd25cc0633"
+    },
+    {
+     "name": "龙子湖校区",
+     "address": "郑东新区王新街9号",
+     "id": "4141011068-9a87bdcf8f06"
+    }
+   ],
+   "source": {
+    "title": "郑州工程技术学院2026年招生章程",
+    "url": "https://11068.gaokao.haedu.cn/policy/brochure/2026/0512/151819.html",
+    "checked": "2026-12-23T15:46:05+00:00",
+    "digest": "33328b87756e728b03b00f7d16fa561291e5b77a1b99e66d66f88d74d960278b",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-12"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生17658人",
+     "馆藏纸质图书165.06万册"
+    ],
+    "url": "https://11068.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:53+00:00",
+    "digest": "387576eac4da310b39d4b49e5a8cf8a131dcd8d068f5ddff704a7cf426bc4690",
+    "period": "2026年5月20日"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "11068"
+     ],
+     "tag": "校级概况",
+     "body": "校方统计至 2026-05-20，全日制在校生 17,658 人。英才、金河、航海、龙子湖有在校生，航空港新校区当时在建。不能拆分为各校区人数。",
+     "title": "郑州工程技术学院 · 学校简介",
+     "date": "统计至 2026-05-20",
+     "url": "https://www.zzut.edu.cn/xxgk1/xxjj1.htm",
+     "checked": "2026-12-23"
+    },
+    {
+     "schools": [
+      "11068"
+     ],
+     "tag": "馆舍口径",
+     "body": "学院机构页面出现“金河校区图书馆楼”。仅核对楼名和统计范围，保留原台账的图书馆数。",
+     "title": "郑州工程技术学院 · 机械与电气工程学院机构设置",
+     "date": "页面未标日期",
+     "url": "https://jdxy.zzut.edu.cn/xygk/jgsz.htm",
+     "checked": "2026-12-23"
+    },
+    {
+     "schools": [
+      "11068"
+     ],
+     "tag": "活动记录",
+     "body": "校方报道 2026-11-25 在金河校区图书馆举办研讨会，可作为场所名称佐证。",
+     "title": "郑州工程技术学院 · 专业建设研讨会",
+     "date": "2026-12-11",
+     "url": "https://jdxy.zzut.edu.cn/info/1111/2516.htm",
+     "checked": "2026-12-23"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141011517",
+   "name": "河南工程学院",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "龙湖校区",
+     "address": "新郑龙湖祥和路1号",
+     "id": "4141011517-fc9ae94a7237"
+    },
+    {
+     "name": "桐柏路校区",
+     "address": "桐柏路62号",
+     "id": "4141011517-900bdb47a36c"
+    },
+    {
+     "name": "南阳路校区",
+     "address": "群办路6号",
+     "id": "4141011517-f3086923d774"
+    }
+   ],
+   "source": {
+    "title": "河南工程学院2026年招生章程",
+    "url": "https://11517.gaokao.haedu.cn/policy/brochure/2026/0604/152328.html",
+    "checked": "2026-12-23T15:46:05+00:00",
+    "digest": "7ecebe13b26dcd0febe7559b63e4322f51d2d3404600d7e6eb8235dcf33b9c0b",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-04"
+   },
+   "profile": {
+    "facts": [
+     "建筑面积111万平方米",
+     "占地面积2600余亩"
+    ],
+    "url": "https://11517.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:54+00:00",
+    "digest": "bfe23222d6e0f10e803155045c61bb5af495815350067da0a54f9c6c54fdb1c5",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141011652",
+   "name": "河南财政金融学院",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "龙子湖校区",
+     "address": "龙子湖北路22号",
+     "id": "4141011652-9595e59e57e9"
+    },
+    {
+     "name": "象湖校区",
+     "address": "郑开大道76号",
+     "id": "4141011652-bcd7e55aba1b"
+    }
+   ],
+   "source": {
+    "title": "2026 年普通专升本招生章程",
+    "url": "https://11652.gaokao.haedu.cn/policy/brochure/2026/0119/78833.html",
+    "checked": "2026-12-23",
+    "type": "公开页面复核"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生2.64万余人",
+     "馆藏纸质图书273.05万余册"
+    ],
+    "url": "https://11652.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:57+00:00",
+    "digest": "08d98c66ccbdb59f389db8276542d7de6e8616bb4673bdac0cfcf3360809ed8d",
+    "period": "2026年3月1日"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141011788",
+   "name": "河南警察学院",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "龙子湖东路1号",
+     "id": "4141011788-7ed05e0ac576"
+    }
+   ],
+   "source": {
+    "title": "河南警察学院2026年招生章程",
+    "url": "https://11788.gaokao.haedu.cn/policy/brochure/2026/0527/152123.html",
+    "checked": "2026-12-23T15:46:10+00:00",
+    "digest": "f0e7b705ee1a3733053d36581ff7a5379e9a2c7129c853f0a888872c0573788b",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-27"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生5733人",
+     "占地总面积1390余亩",
+     "馆藏纸质图书110万余册"
+    ],
+    "url": "https://11788.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:58+00:00",
+    "digest": "dfb6cc8501a4852590b4a242fb2bfaab0d4bb77cc7c24a4ead86a93566eccc81",
+    "period": "2026年3月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141011834",
+   "name": "黄河科技学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "南校区",
+     "address": "紫荆山南路666号",
+     "id": "4141011834-dcf4fba6dde2"
+    },
+    {
+     "name": "北校区",
+     "address": "二七区航海中路94号",
+     "id": "4141011834-324b6fd460f3"
+    }
+   ],
+   "source": {
+    "title": "黄河科技学院2026年招生章程",
+    "url": "https://11834.gaokao.haedu.cn/policy/brochure/2026/0514/151896.html",
+    "checked": "2026-12-23T15:46:17+00:00",
+    "digest": "21b745a75b455ebb022006066b8536d65d05703f39750009729af4f5ff366c77",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-14"
+   },
+   "profile": {
+    "facts": [
+     "占地近3000亩",
+     "校舍建筑面积110多万平方米",
+     "馆藏图书387万册"
+    ],
+    "url": "https://11834.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:52:58+00:00",
+    "digest": "ba835b9f9beacc38ee9535d02a9ae5c4180d292841fa2d49675a0470b96bf010",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141012735",
+   "name": "郑州警察学院",
+   "level": "本科",
+   "owner": "公安部",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "农业路校区",
+     "address": "农业路31号",
+     "id": "4141012735-551e14968306"
+    },
+    {
+     "name": "龙湖校区",
+     "address": "新郑市龙湖镇",
+     "id": "4141012735-496a43daea1c"
+    }
+   ],
+   "source": {
+    "title": "郑州警察学院2026年本科招生章程",
+    "url": "https://12735.gaokao.haedu.cn/policy/brochure/2026/0623/155614.html",
+    "checked": "2026-12-23T15:46:21+00:00",
+    "digest": "fd57d8838f40d29ef56d678f5701b4e3a7ab36af442cd0382a3e52764e02b692",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-23"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生5384人",
+     "纸质藏书78.69万册"
+    ],
+    "url": "https://12735.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:02+00:00",
+    "digest": "c356a72a20f12510904cc1c78454c331206821f13bd5684009bfa72d4ec30966",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141012746",
+   "name": "郑州科技学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "二七校区",
+     "address": "二七区学院路一号",
+     "id": "4141012746-465c28d2575e"
+    },
+    {
+     "name": "万山湖校区",
+     "address": "郑州市万山湖科教园区",
+     "id": "4141012746-c991f91d2339"
+    }
+   ],
+   "source": {
+    "title": "2026 年对口招生章程",
+    "url": "https://zs.zit.edu.cn/info/1040/2030.htm",
+    "checked": "2026-12-23",
+    "type": "公开页面复核"
+   },
+   "profile": {
+    "facts": [
+     "在校生28738人",
+     "总占地面积4800余亩"
+    ],
+    "url": "https://12746.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:03+00:00",
+    "digest": "0b62fae988e702413c59d657ad770e0af854db4b4ddd54238c1aa859c99e21c7",
+    "period": "2026年5月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141012747",
+   "name": "郑州工业应用技术学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "东校区",
+     "address": "新郑市学院路16号",
+     "id": "4141012747-eaba03dbf7cb"
+    },
+    {
+     "name": "西校区",
+     "address": "新郑市新村镇107国道路东",
+     "id": "4141012747-a9ba5bc79ab7"
+    }
+   ],
+   "source": {
+    "title": "郑州工业应用技术学院2026年普通招生章程",
+    "url": "https://12747.gaokao.haedu.cn/policy/brochure/2026/0512/151806.html",
+    "checked": "2026-12-23T15:46:22+00:00",
+    "digest": "86276aa2985a08ecb98fb05ce902481df81daef517b3d1324865d8fd4a3eb3d9",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-12"
+   },
+   "profile": {
+    "facts": [
+     "全日制本专科在校生30000余人",
+     "馆藏纸质图书326.7万余册"
+    ],
+    "url": "https://12747.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:07+00:00",
+    "digest": "33df6e475bb75b9e1e6da2452005a84cdac84d4c4d818ccfc4178345b29fb5f5",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141012949",
+   "name": "郑州师范学院",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学校地址",
+     "address": "惠济区英才街16号",
+     "id": "4141012949-e5671439dec3"
+    }
+   ],
+   "source": {
+    "title": "郑州师范学院2026年招生章程",
+    "url": "https://12949.gaokao.haedu.cn/policy/brochure/2026/0525/152100.html",
+    "checked": "2026-12-23T15:46:23+00:00",
+    "digest": "a5f386a84e775c6a4b8117874e54632316e07ae59eabef310fdc458a9c094167",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-25"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生18000余人",
+     "占地面积1001亩",
+     "纸质图书194.8万余册"
+    ],
+    "url": "https://12949.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:09+00:00",
+    "digest": "493e34e9ff0b29821c7c29d603df5651e6e341193fd21832dbebfc1c7c5e9edc",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013497",
+   "name": "郑州财经学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "惠济校区",
+     "address": "天河路36号",
+     "id": "4141013497-9871247f72d8"
+    },
+    {
+     "name": "航空港校区",
+     "address": "鄱阳湖路558号",
+     "id": "4141013497-f4ccb13cedf2"
+    }
+   ],
+   "source": {
+    "title": "郑州财经学院2026年招生章程",
+    "url": "https://13497.gaokao.haedu.cn/policy/brochure/2026/0519/151971.html",
+    "checked": "2026-12-23T15:46:32+00:00",
+    "digest": "40b59c1bb9e3683f5b1f1b71302930e01265ae4d6780c979b3f775f112b82efb",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-19"
+   },
+   "profile": {
+    "facts": [
+     "学校总占地面积1854亩",
+     "馆藏纸质图书240万册"
+    ],
+    "url": "https://13497.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:06+00:00",
+    "digest": "d479fd52934020de7e1974f9de758a155bd357974153a395ec0baf1dd1e11f96",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "13497"
+     ],
+     "tag": "网络服务线索",
+     "body": "院校简介提及全校范围校园网络，未标明运营商、线路区分或逐栋结论。",
+     "title": "河南省阳光高考 · 院校简介",
+     "url": "https://13497.gaokao.haedu.cn/",
+     "date": "页面未标日期",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141013502",
+   "name": "中原科技学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "郑州校区",
+     "address": "郑开大道50号",
+     "id": "4141013502-c04e806ded3b"
+    }
+   ],
+   "source": {
+    "title": "中原科技学院2026年招生章程",
+    "url": "https://13502.gaokao.haedu.cn/policy/brochure/2026/0604/152330.html",
+    "checked": "2026-12-23T15:46:34+00:00",
+    "digest": "460954393b8fd8d922fbf0aba31332934a3fc7c19557105b5a598b674aa3f450",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-04"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生3万6千余人",
+     "占地面积3504亩"
+    ],
+    "url": "https://13502.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:14+00:00",
+    "digest": "500bfc4c3b754443ae550ebf2716693d75fc2cfb89d43b25bbf620a6075bd5db",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013507",
+   "name": "郑州工商学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "郑州校区",
+     "address": "郑东新区前程大道169号",
+     "id": "4141013507-6c6b93957ac8"
+    }
+   ],
+   "source": {
+    "title": "郑州工商学院2026年招生章程",
+    "url": "https://13507.gaokao.haedu.cn/policy/brochure/2026/0518/151947.html",
+    "checked": "2026-12-23T15:48:24+00:00",
+    "digest": "2ff85a291a3dd7e9eaf4881379e6da5392f51f173271f27ccf3b840d8a591f4e",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-18"
+   },
+   "profile": {
+    "facts": [
+     "在招本科专业39个",
+     "馆藏纸质图书288万册"
+    ],
+    "url": "https://13507.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:11+00:00",
+    "digest": "183de20a1642ca6bce40ed1eec605e7ffd6f0c6dca42107c51490f1fa5e65722",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013508",
+   "name": "郑州经贸学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "南龙湖双湖大道2号",
+     "id": "4141013508-435309116ec4"
+    },
+    {
+     "name": "新校区（待投用核验）",
+     "address": "上街区五云路1号",
+     "id": "4141013508-de44e29db015"
+    }
+   ],
+   "source": {
+    "title": "郑州经贸学院2026年招生章程",
+    "url": "https://13508.gaokao.haedu.cn/policy/brochure/2026/0604/152334.html",
+    "checked": "2026-12-23T15:46:38+00:00",
+    "digest": "494bdd3eef5c8dfa537006470b4a69fdb3e3a3035c376bf1a3ef58fc96cd2afe",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-04"
+   },
+   "profile": {
+    "facts": [
+     "本科专业49个",
+     "专科专业18个"
+    ],
+    "url": "https://13508.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:15+00:00",
+    "digest": "5cf8313f044042c50d9c154277278548fb5a52b5088c6be843fea6d15b73eb50",
+    "period": "2026年5月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014040",
+   "name": "郑州商学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "章程地址",
+     "address": "巩义市紫荆路136号",
+     "id": "4141014040-4518f3f3c3fc"
+    }
+   ],
+   "source": {
+    "title": "郑州商学院2026年招生章程",
+    "url": "https://14040.gaokao.haedu.cn/policy/brochure/2026/0511/151772.html",
+    "checked": "2026-12-23T15:46:39+00:00",
+    "digest": "cb6e16d6edac983aa6047404317080c6e4a6dd2cbc7a0254a7ef1a68434f126c",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "facts": [
+     "建筑面积60余万平方米",
+     "占地面积2300亩"
+    ],
+    "url": "https://14040.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:15+00:00",
+    "digest": "635c43d15c19090be2eab6f5f8bb496a8b871d8903e3787f197e8d2b2890fbfe",
+    "period": "2025年3月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014333",
+   "name": "郑州升达经贸管理学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "主校区",
+     "address": "龙湖街道文昌路1号",
+     "id": "4141014333-6884f67c8974"
+    },
+    {
+     "name": "登封校区",
+     "address": "少林大道东段211号",
+     "id": "4141014333-901baa2f275e"
+    }
+   ],
+   "source": {
+    "title": "郑州升达经贸管理学院2026年招生章程",
+    "url": "https://14333.gaokao.haedu.cn/policy/brochure/2026/0518/151941.html",
+    "checked": "2026-12-23T15:46:46+00:00",
+    "digest": "a72ea04d71c70d6bee5d3d52932ff3d381d8cf0fc612eec46eabc8f29750706a",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-18"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校本科生30770人",
+     "占地面积2203亩",
+     "馆藏纸质图书319万余册"
+    ],
+    "url": "https://14333.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:20+00:00",
+    "digest": "42322c0c19fdcb44d736b9ba80b47a12223203edaa1ad9b739060af3f7c38e3b",
+    "period": "2025年3月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014654",
+   "name": "郑州西亚斯学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学校地址",
+     "address": "新郑市人民路东段168号",
+     "id": "4141014654-99fe7f89a52f"
+    }
+   ],
+   "source": {
+    "title": "郑州西亚斯学院2026年招生章程",
+    "url": "https://14654.gaokao.haedu.cn/policy/brochure/2026/0514/151894.html",
+    "checked": "2026-12-23T15:46:49+00:00",
+    "digest": "35df91ff0836b1fd92415957b1a6f8d021a215a20d4e91921c8c218d9c47ccc5",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-14"
+   },
+   "profile": {
+    "facts": [
+     "在校生33000余人"
+    ],
+    "url": "https://14654.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:21+00:00",
+    "digest": "b68e96177215db66cf245c7a463ad676550f9e2ecd9b59dc830c148f3bba6047",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014831",
+   "name": "郑州美术学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "中牟新区商都大道（西）999号",
+     "id": "4141014831-bce4f568a38e"
+    }
+   ],
+   "source": {
+    "title": "郑州美术学院2026年本科招生章程",
+    "url": "https://14831.gaokao.haedu.cn/policy/brochure/2026/0520/151997.html",
+    "checked": "2026-12-23T15:46:53+00:00",
+    "digest": "8db386fe8e553c7149383f0c80f450ec0cb7a07ae64042ba28c48796a6d5ed18",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-20"
+   },
+   "profile": {
+    "facts": [
+     "5个专业实训场所",
+     "40个专业工作室"
+    ],
+    "url": "https://14831.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:22+00:00",
+    "digest": "58124be42e18e36dfbfad9e0570d37a18aba4391ba24d37c9f40e43c294bc6ba",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014879",
+   "name": "河南体育学院",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "郑州校区",
+     "address": "惠济区银河街2号",
+     "id": "4141014879-a022dd3abc77"
+    },
+    {
+     "name": "登封校区",
+     "address": "登封市大禹路146号",
+     "id": "4141014879-a5ca85ff6bf2"
+    }
+   ],
+   "source": {
+    "title": "河南体育学院2026年普通本科招生章程",
+    "url": "https://14879.gaokao.haedu.cn/policy/brochure/2026/0521/152003.html",
+    "checked": "2026-12-23T15:46:55+00:00",
+    "digest": "0468eb9c5bcaf3bbe54e1344fb8a5f43f18b4ea556b8140358857cd21232ff5c",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-21"
+   },
+   "profile": {
+    "facts": [
+     "9个本科专业"
+    ],
+    "url": "https://14879.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:24+00:00",
+    "digest": "7facc34c4c12c898dba3cc26c1be6ad7e7758d5e95ebcbc22e2831dfcd3e2693",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141012948",
+   "name": "郑州健康学院",
+   "level": "本科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "二七区公明路6号",
+     "id": "4141012948-b82f1cf21147"
+    }
+   ],
+   "source": {
+    "title": "郑州健康学院2026年招生章程",
+    "url": "https://12948.gaokao.haedu.cn/policy/brochure/2026/0518/151951.html",
+    "checked": "2026-12-23T15:46:57+00:00",
+    "digest": "2ed16701f29e98076edaba97c41661a02e483110770758acbfbb8cf4fcd1eff8",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-18"
+   },
+   "profile": {
+    "facts": [
+     "在校生13000余人",
+     "馆藏纸质图书120余万册"
+    ],
+    "url": "https://12948.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:25+00:00",
+    "digest": "052b25a58a02a199f0995c41ac7d5666be1d32dab84a1cf846cd1b6ef48757b9",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141010843",
+   "name": "郑州铁路职业技术大学",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "前程校区",
+     "address": "通惠路298号",
+     "id": "4141010843-eddfb8d1c936"
+    },
+    {
+     "name": "幸福校区",
+     "address": "幸福路2号",
+     "id": "4141010843-c1df0969adfc"
+    }
+   ],
+   "source": {
+    "title": "郑州铁路职业技术大学2026年普招招生章程",
+    "url": "https://10843.gaokao.haedu.cn/policy/brochure/2026/0617/152513.html",
+    "checked": "2026-12-23T15:47:01+00:00",
+    "digest": "c3db2a356e3f0357bca2428f46353bee8e57fa5aa729561b5a39a2a7c5857668",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-17"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生23000余人"
+    ],
+    "url": "https://10843.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:28+00:00",
+    "digest": "9f0fd89d1490b9cbd26cc2ccb51af1ecc90e43aba30bfb542a9c6731596797ca",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141010824",
+   "name": "河南职业技术学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "平安大道210号",
+     "id": "4141010824-d41cfa7220bb"
+    }
+   ],
+   "source": {
+    "title": "河南职业技术学院2026年普通高招招生章程",
+    "url": "https://10824.gaokao.haedu.cn/policy/brochure/2026/0518/151953.html",
+    "checked": "2026-12-23T15:47:04+00:00",
+    "digest": "6619250f5d12489958d2f65bbd701ad8629b4c13a82cb2e7c94ad0dbd0ac603c",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-18"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生2.1万余人",
+     "学校占地面积1240亩"
+    ],
+    "url": "https://10824.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:30+00:00",
+    "digest": "fe9b414fdb1370922177ba71cc30672f2c357588698e65732eb7732f14b29db9",
+    "period": "2026年1月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "10824"
+     ],
+     "tag": "宽带成交",
+     "body": "HZZC-2026-077 一标段为郑州联通 2G 办公教学宽带，成交 25 万元，服务期一年。二标段为河南广电 1G 互备。未取得开通验收单。",
+     "title": "河南职业技术学院 · 校园网宽带提升项目",
+     "url": "https://zbcg.hnzj.edu.cn/info/1015/3371.htm",
+     "date": "2026-10-16",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141011828",
+   "name": "郑州电力高等专科学校",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "凤栖街296号",
+     "id": "4141011828-15960a80e3a5"
+    }
+   ],
+   "source": {
+    "title": "郑州电力高等专科学校2026年招生章程",
+    "url": "https://11828.gaokao.haedu.cn/policy/brochure/2026/0521/152005.html",
+    "checked": "2026-12-23T15:47:07+00:00",
+    "digest": "cb80ce32b88bc56f552a8dde57ce898f3e84bfede8e5c95d85611f63c2d4acd8",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-21"
+   },
+   "profile": {
+    "facts": [
+     "建筑面积29.99万平方米",
+     "占地面积800亩"
+    ],
+    "url": "https://11828.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:30+00:00",
+    "digest": "d96d9093d551d335be7ec03d9d6a1c14fc69428c781c8203a2bd7de617752888",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141012582",
+   "name": "河南水利与环境职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "花园路校区",
+     "address": "金水区花园路136号",
+     "id": "4141012582-5f54bef3c9a1"
+    },
+    {
+     "name": "航空港校区",
+     "address": "双鹤湖片区梅河路266号",
+     "id": "4141012582-8c84b0099e1d"
+    }
+   ],
+   "source": {
+    "title": "河南水利与环境职业学院2026年招生章程",
+    "url": "https://12582.gaokao.haedu.cn/policy/brochure/2026/0511/151794.html",
+    "checked": "2026-12-23T15:47:09+00:00",
+    "digest": "bac16a512d963b1ece89baacc97cb414d011ce7fc612793623cb319fe87ea0e6",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "facts": [
+     "在校生2.3万人",
+     "学校占地面积712亩"
+    ],
+    "url": "https://12582.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:37+00:00",
+    "digest": "92f7ed2a0a05c7c2629bb51a2f1ca1cd75d81f3a4702058354919592bb3eee2c",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "12582"
+     ],
+     "tag": "历史专线成交",
+     "body": "豫水职采 2023-008 A 包涉及航空港、花园路两校区，郑州联通成交，列明服务期两年。当前合同与服务范围需另查。",
+     "title": "河南水利与环境职业学院 · 互联网专线采购成交公告",
+     "date": "2023-06-05",
+     "url": "https://www.hwec.edu.cn/zczx/info/1057/3675.htm",
+     "checked": "2026-12-23"
+    },
+    {
+     "schools": [
+      "12582"
+     ],
+     "tag": "校区别名",
+     "body": "花园路校区位于金水区。需用内部地址确认“金水校区”的业务归属。",
+     "title": "水环学院 2026 年普招招生章程 · 办学地址",
+     "date": "2026-05-09",
+     "url": "https://zs.hwec.edu.cn/info/1163/2294.htm",
+     "checked": "2026-12-23"
+    },
+    {
+     "schools": [
+      "12582"
+     ],
+     "tag": "口径冲突",
+     "body": "校方普招章程列占地 708 亩，省阳光高考院校简介列 712 亩。两种描述都保留，不用作校区面积。",
+     "title": "水环学院 · 2026 年普招招生章程",
+     "url": "https://zs.hwec.edu.cn/info/1163/2294.htm",
+     "date": "2026-05-09",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141012781",
+   "name": "河南司法警官职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学院地址",
+     "address": "金水东路166号",
+     "id": "4141012781-bb6e5d111512"
+    }
+   ],
+   "source": {
+    "title": "河南司法警官职业学院2026年统一高考招生章程",
+    "url": "https://12781.gaokao.haedu.cn/policy/brochure/2026/0511/151790.html",
+    "checked": "2026-12-23T15:47:17+00:00",
+    "digest": "f21c8ab385dca02cf9178a114ea91cdaffc1e7fd63f18627d9445918a3072315",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "facts": [
+     "在校生5000余人"
+    ],
+    "url": "https://12781.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:33+00:00",
+    "digest": "ae283a420cfc1f9672926255ae62d98f7baaa4a440d4838a42e12ec828b93d65",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013499",
+   "name": "河南检察职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "校址",
+     "address": "新郑龙湖镇大学园区双湖大道一号",
+     "id": "4141013499-35c1bf6cc2be"
+    }
+   ],
+   "source": {
+    "title": "河南检察职业学院2026年普通高考招生章程",
+    "url": "https://13499.gaokao.haedu.cn/policy/brochure/2026/0526/152110.html",
+    "checked": "2026-12-23T15:47:17+00:00",
+    "digest": "46a9e6ba52be740dedd31a16995baa11a8e33372f4ed0ed55d8214452b933bab",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-26"
+   },
+   "profile": {
+    "facts": [
+     "在校学生7000余人"
+    ],
+    "url": "https://13499.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:37+00:00",
+    "digest": "ad81d3c20a6cbeec410d30d6bda4f1652e58b277c7615b9e0e804a56a76d8185",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013565",
+   "name": "郑州信息科技职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "龙子湖校区",
+     "address": "龙子湖北路36号",
+     "id": "4141013565-04b345aefa56"
+    },
+    {
+     "name": "黄河路校区",
+     "address": "黄河路124号",
+     "id": "4141013565-ea08e829baea"
+    }
+   ],
+   "source": {
+    "title": "郑州信息科技职业学院2026年招生章程",
+    "url": "https://13565.gaokao.haedu.cn/policy/brochure/2026/0610/152398.html",
+    "checked": "2026-12-23T15:47:17+00:00",
+    "digest": "b0ae06dc26f65ff7d84fe5e8d66a2aac43e8998bc1e5739c711e183dce3851f0",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-10"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生1.2万人",
+     "占地总面积500亩"
+    ],
+    "url": "https://13565.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:39+00:00",
+    "digest": "79dd80b25e60604bd1be89dd4440ae5d27e4f91744e08f8c66b362027f1edb0d",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "13565",
+      "51287"
+     ],
+     "tag": "共址线索",
+     "body": "物业采购同时列名郑州信息科技职业学院与河南开放大学，涉及龙子湖北路36号、黄河路124号，核对共址后再决定模型复用。",
+     "title": "河南省公共资源交易中心 · 郑州信息科技职业学院物业项目中标公告",
+     "date": "2026-10-16",
+     "url": "https://hnsggzyjy.henan.gov.cn/jyxx/002002/002002003/20261016/5380a24c-e751-4bda-b2e4-c317419b1d33.html",
+     "checked": "2026-12-23"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141013783",
+   "name": "郑州电子信息职业技术学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学校地址",
+     "address": "中牟新区大学路1号",
+     "id": "4141013783-23167d4247db"
+    }
+   ],
+   "source": {
+    "title": "郑州电子信息职业技术学院2026年普通高校招生章程",
+    "url": "https://13783.gaokao.haedu.cn/policy/brochure/2026/0518/151957.html",
+    "checked": "2026-12-23T15:47:21+00:00",
+    "digest": "eb9de95c4443e7e0e5947e3c852085f1475e8af5818e6ef237ce633bdc70eb95",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-18"
+   },
+   "profile": {
+    "facts": [
+     "近万名在校生",
+     "学生宿舍为标准四人间"
+    ],
+    "url": "https://13783.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:38+00:00",
+    "digest": "c6c648adfe01b51ce6522518772273134c0fbf003f20dbc44ba14139c93c11ef",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "13783"
+     ],
+     "tag": "网络服务线索",
+     "body": "院校简介提到千兆校园网和校园无线网络覆盖，宿舍介绍提到宽带。未注明建设方及正式验收情况。",
+     "title": "河南省阳光高考 · 院校简介",
+     "url": "https://13783.gaokao.haedu.cn/",
+     "date": "页面未标日期",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141013785",
+   "name": "嵩山少林武术职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学校地址",
+     "address": "登封嵩山路南段",
+     "id": "4141013785-4eec9e520c71"
+    },
+    {
+     "name": "老校区（在用待核）",
+     "address": "登封大禹路西段",
+     "id": "4141013785-858fc4fdc14b"
+    }
+   ],
+   "source": {
+    "title": "嵩山少林武术职业学院2026年招生章程",
+    "url": "https://13785.gaokao.haedu.cn/policy/brochure/2026/0519/151973.html",
+    "checked": "2026-12-23T15:47:27+00:00",
+    "digest": "b0ad9ecc3626de230b31945d624c45479d8aeefbdfb80b858b7ac98334c5b966",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-19"
+   },
+   "profile": {
+    "title": "嵩山少林武术职业学院 · 官网介绍",
+    "url": "https://www.shaolinkungfu.edu.cn/Deparment/index/id/10.html",
+    "facts": [
+     "在校生13570人",
+     "占地总面积1847.31亩",
+     "藏书含电子图书73.88万册"
+    ],
+    "checked": "2026-12-24"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013786",
+   "name": "郑州工业安全职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学校地址",
+     "address": "郑州市南龙湖大学城（郑州市新郑芦家桥）",
+     "id": "4141013786-19dd839a6cf6"
+    }
+   ],
+   "source": {
+    "title": "郑州工业安全职业学院2026年普通高招招生章程",
+    "url": "https://13786.gaokao.haedu.cn/policy/brochure/2026/0518/151943.html",
+    "checked": "2026-12-23T15:48:38+00:00",
+    "digest": "3936b84eca00da66087fd1f774fe9b0fa5f4e4e6aec5381e899a1607751d4b9b",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-18"
+   },
+   "profile": {
+    "facts": [
+     "在校生8000余人",
+     "占地面积703亩"
+    ],
+    "url": "https://13786.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:42+00:00",
+    "digest": "013335331f7b6582ce3e6dceb25606c39a5a78b00e0918553b039d095f768d39",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013788",
+   "name": "河南经贸职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学校地址",
+     "address": "龙子湖北路58号",
+     "id": "4141013788-72101a6ea865"
+    }
+   ],
+   "source": {
+    "title": "河南经贸职业学院2026年普通高招招生章程",
+    "url": "https://13788.gaokao.haedu.cn/policy/brochure/2026/0528/152125.html",
+    "checked": "2026-12-23T15:47:31+00:00",
+    "digest": "2d704ac85ae3bc95f9ae7703bca4143c9cc581d50e918ba963d4d756a21d28bb",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-28"
+   },
+   "profile": {
+    "facts": [
+     "在校生25000余人",
+     "校园总占地面积847.8亩"
+    ],
+    "url": "https://13788.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:43+00:00",
+    "digest": "4af1d2a8faba36f70b9b8efd4802f1d532d36a27b43f744bee8c9e9d8a043b8e",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013789",
+   "name": "河南交通职业技术学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "郑东校区",
+     "address": "通惠路259号",
+     "id": "4141013789-56e684ead68d"
+    },
+    {
+     "name": "航海校区",
+     "address": "二七区航海中路165号",
+     "id": "4141013789-22106693a454"
+    }
+   ],
+   "source": {
+    "title": "河南交通职业技术学院2026年普通高职（专科）招生章程",
+    "url": "https://13789.gaokao.haedu.cn/policy/brochure/2026/0519/151975.html",
+    "checked": "2026-12-23T15:47:38+00:00",
+    "digest": "edff6dbaf6cf07731b5aa4e3e9a794028bbeff2618e6090eebbd1fd5ff7188ce",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-19"
+   },
+   "profile": {
+    "facts": [
+     "在校生18800余人",
+     "总占地面积1506亩"
+    ],
+    "url": "https://13789.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:44+00:00",
+    "digest": "eade5bd4ded36d51b117c71991392db8a35c8a49943406358a729cc5551d662a",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013790",
+   "name": "河南农业职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "校本部",
+     "address": "中牟新区青年西路38号",
+     "id": "4141013790-11913d23bfa2"
+    }
+   ],
+   "source": {
+    "title": "河南农业职业学院2026年招生章程",
+    "url": "https://13790.gaokao.haedu.cn/policy/brochure/2026/0511/151786.html",
+    "checked": "2026-12-23T15:47:39+00:00",
+    "digest": "bb588887a48376be481b5d40f58e65fe5ee5d930a5a8931acbc9ca6eec82711b",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "title": "河南农业职业学院 · 2026 河南高招访谈",
+    "url": "https://ft.haedu.cn/2026/pages/%E6%B2%B3%E5%8D%97%E5%86%9C%E4%B8%9A%E8%81%8C%E4%B8%9A%E5%AD%A6%E9%99%A2.html?el=2",
+    "facts": [
+     "全日制在校生13793人",
+     "学校占地1755亩",
+     "建筑面积42.62万平方米"
+    ],
+    "checked": "2026-12-24"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013791",
+   "name": "郑州旅游职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "象湖校区",
+     "address": "金龙路188号",
+     "id": "4141013791-fcd67614fd37"
+    }
+   ],
+   "source": {
+    "title": "郑州旅游职业学院2026年普通高招招生章程",
+    "url": "https://13791.gaokao.haedu.cn/policy/brochure/2026/0511/151784.html",
+    "checked": "2026-12-23T15:47:43+00:00",
+    "digest": "a2a60025b744231c7a9f8d1939cc423c52afdb04328f7a579ca73130686538fc",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "facts": [
+     "在校生18663人",
+     "学校占地面积1251亩",
+     "馆藏纸质图书135万余册"
+    ],
+    "url": "https://13791.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:45+00:00",
+    "digest": "7f20c27dbd3e6e626b10a6e3141898bffebebe2941c825256837af218f9009f0",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013792",
+   "name": "郑州职业技术学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "历史地址",
+     "address": "郑上路081号",
+     "id": "4141013792-9631a3fc0224"
+    }
+   ],
+   "source": {
+    "title": "河南高招访谈 · 2024 年地址待复查",
+    "url": "https://ft.haedu.cn/2024/pages/zhengzhouzhiye.html",
+    "checked": "2026-12-23",
+    "type": "公开页面复核"
+   },
+   "profile": {
+    "facts": [
+     "在校生17760人"
+    ],
+    "url": "https://13792.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:44+00:00",
+    "digest": "5b55f697dc7cb9b9902b53042686448313978b30feb18cf5375a8d10aa727039",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141013885",
+   "name": "河南信息统计职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "金水校区",
+     "address": "金水区鑫苑路5号",
+     "id": "4141013885-158ccd12c722"
+    },
+    {
+     "name": "白沙校区",
+     "address": "郑东新区金龙路276号",
+     "id": "4141013885-01b13b490c88"
+    }
+   ],
+   "source": {
+    "title": "河南信息统计职业学院2026年招生章程",
+    "url": "https://13885.gaokao.haedu.cn/policy/brochure/2026/0615/152436.html",
+    "checked": "2026-12-23T15:47:46+00:00",
+    "digest": "c631e7277d69fbdfd2a69e8fabb35aa676d9050b1884996d469405e32c56d9a2",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-15"
+   },
+   "profile": {
+    "facts": [
+     "在校生10000余人",
+     "学校占地面积372亩",
+     "馆藏纸质图书30余万册"
+    ],
+    "url": "https://13885.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:46+00:00",
+    "digest": "dd47ded830def20a6af69446038a7015ccc77930384a74eadfb2089dd3775589",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "13885"
+     ],
+     "tag": "校区别名",
+     "body": "章程列出金水与白沙两个校区，鑫苑路是金水校区地址线索。业务别名须确认。",
+     "title": "河南信息统计职业学院 2026 年招生章程 · 第五条",
+     "date": "2026-06-15",
+     "url": "https://13885.gaokao.haedu.cn/policy/brochure/2026/0615/152436.html",
+     "checked": "2026-12-23"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141013936",
+   "name": "河南工业贸易职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "龙湖校区",
+     "address": "龙湖大学城祥云路",
+     "id": "4141013936-53f98dc0b9b0"
+    },
+    {
+     "name": "优胜校区",
+     "address": "优胜北路4号",
+     "id": "4141013936-dd38cf7ca382"
+    }
+   ],
+   "source": {
+    "title": "校方 · 联系我们",
+    "url": "https://www.hngm.edu.cn/xyh/gywm/lxwm.htm",
+    "checked": "2026-12-23",
+    "type": "公开页面复核"
+   },
+   "profile": {
+    "title": "河南工业贸易职业学院 · 学校简介",
+    "url": "https://www.hngm.edu.cn/gywm/xxjj.htm",
+    "facts": [
+     "南北两校区占地35万平方米",
+     "总建筑面积21万平方米",
+     "校内实验实训中心（室）68个"
+    ],
+    "checked": "2026-12-24"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014062",
+   "name": "郑州电力职业技术学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "中牟新区商都大街东段1933号",
+     "id": "4141014062-73756131c50e"
+    }
+   ],
+   "source": {
+    "title": "郑州电力职业技术学院2026年招生章程",
+    "url": "https://14062.gaokao.haedu.cn/policy/brochure/2026/0525/152104.html",
+    "checked": "2026-12-23T15:47:53+00:00",
+    "digest": "6da5ea970983fb9ed56bced5ebf7f98101ca2828140027e37f7197c3f3c5bc8d",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-25"
+   },
+   "profile": {
+    "facts": [
+     "在校生17000余人",
+     "学校占地面积1500余亩"
+    ],
+    "url": "https://14062.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:48+00:00",
+    "digest": "39b27625f6985bc6a7ec2645f8a860d2ae81c5c0316f20e74f478cce414689d2",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014181",
+   "name": "河南建筑职业技术学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地址",
+     "address": "二七区工业路51号",
+     "id": "4141014181-0f7f55bdb69e"
+    }
+   ],
+   "source": {
+    "title": "河南建筑职业技术学院2026年普通招生章程",
+    "url": "https://14181.gaokao.haedu.cn/policy/brochure/2026/0518/151961.html",
+    "checked": "2026-12-23T15:47:56+00:00",
+    "digest": "67d455c968f6d01ed2ac52d34ba8404a08d00cf366d2996474710aac580e2c2a",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-18"
+   },
+   "profile": {
+    "title": "河南建筑职业技术学院 · 学院简介",
+    "url": "https://www.hnjs.edu.cn/xygk/xyjj.htm",
+    "facts": [
+     "8个教学单位",
+     "57个专业"
+    ],
+    "checked": "2026-12-24"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014235",
+   "name": "郑州城市职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "新密市溱水路618号",
+     "id": "4141014235-dd692c2b34d9"
+    }
+   ],
+   "source": {
+    "title": "郑州城市职业学院2026年招生章程",
+    "url": "https://14235.gaokao.haedu.cn/policy/brochure/2026/0615/152438.html",
+    "checked": "2026-12-23T15:47:58+00:00",
+    "digest": "c3cfc58b6ec0558dd44309f604385b421d37824cd0a3549a7b7af29b871c807d",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-15"
+   },
+   "profile": {
+    "facts": [
+     "18000+在校生人数",
+     "100+实训教室"
+    ],
+    "url": "https://14235.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:48+00:00",
+    "digest": "2b1ac7088d83b43ca222ee464f683a949e7a26e972b92e64b38858e93df2ac26",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014302",
+   "name": "郑州理工职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "主校区",
+     "address": "龙湖大学城南107国道西侧",
+     "id": "4141014302-da79d91a75df"
+    },
+    {
+     "name": "开源校区",
+     "address": "新郑市观音寺镇开源大道1号",
+     "id": "4141014302-84d7db9230c7"
+    }
+   ],
+   "source": {
+    "title": "学校招生信息网",
+    "url": "https://zsc.zzlgxy.edu.cn/i/H202605094002000036416.shtml",
+    "checked": "2026-12-23",
+    "type": "公开页面复核"
+   },
+   "profile": {
+    "facts": [
+     "建筑面积74.6万平方米",
+     "学校占地总面积1697亩"
+    ],
+    "url": "https://14302.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:50+00:00",
+    "digest": "4479e8072912deb5f541e84b7e183b814859206538c75cca02ab3399d85e0505",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014303",
+   "name": "郑州信息工程职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "南校区",
+     "address": "中原西路桃贾路19号",
+     "id": "4141014303-9beeb60da7b2"
+    }
+   ],
+   "source": {
+    "title": "郑州信息工程职业学院2026年普招招生章程",
+    "url": "https://14303.gaokao.haedu.cn/policy/brochure/2026/0513/151862.html",
+    "checked": "2026-12-23T15:48:07+00:00",
+    "digest": "3b5d29474d53a3741e6b02bd90a232541ba7b0407409ed68159ecbf9c9a3d966",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-13"
+   },
+   "profile": {
+    "facts": [
+     "在校生人数1.5万余人",
+     "学校占地1116.5余亩"
+    ],
+    "url": "https://14303.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:52+00:00",
+    "digest": "1e1ce0a2879c16da80c73f4db783d346742b56b00a4bf1d7d812dd4a1e22ccb6",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "14303"
+     ],
+     "tag": "口径冲突",
+     "body": "2026 年章程载明占地 1119.6 亩，院校简介为 1116.5 余亩。统计范围或时间待核。",
+     "title": "郑州信息工程职业学院 · 招生章程",
+     "url": "https://14303.gaokao.haedu.cn/policy/brochure/2026/0513/151862.html",
+     "date": "2026-05-13",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141014307",
+   "name": "河南应用技术职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "郑州校区",
+     "address": "中原区郑上路548号",
+     "id": "4141014307-bb942216b399"
+    }
+   ],
+   "source": {
+    "title": "河南应用技术职业学院2026年普通高等学校招生章程",
+    "url": "https://14307.gaokao.haedu.cn/policy/brochure/2026/0518/151963.html",
+    "checked": "2026-12-23T15:48:07+00:00",
+    "digest": "698adcad307ec4b32c5bc826790e5486d24dff420e846ed10538de7d98f360bc",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-18"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生达21000余人"
+    ],
+    "url": "https://14307.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:52+00:00",
+    "digest": "11254c2d665ba228cea3325657ae4750fc34a29c67b8023589d9038bc880217d",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014308",
+   "name": "河南艺术职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "校本部",
+     "address": "郑开大道132号",
+     "id": "4141014308-b90c59b8a8d4"
+    },
+    {
+     "name": "文化路校区",
+     "address": "金水区文化路79号",
+     "id": "4141014308-ea013b2b66d1"
+    }
+   ],
+   "source": {
+    "title": "河南艺术职业学院2026年普通高校招生章程",
+    "url": "https://14308.gaokao.haedu.cn/policy/brochure/2026/0615/152444.html",
+    "checked": "2026-12-23T15:48:10+00:00",
+    "digest": "be45dce6e8f0e46f56b535fb06ae09009b54320254262ef2179862e20ba838bb",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-15"
+   },
+   "profile": {
+    "facts": [
+     "在校全日制学生一万多名",
+     "占地面积54.98万平方米",
+     "图书馆藏书46.03万册"
+    ],
+    "url": "https://14308.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:54+00:00",
+    "digest": "e99b8b4207f755de09d99773279f0469d74e5ee7ce631cea8cb40c29ed116797",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014348",
+   "name": "河南机电职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学校地点",
+     "address": "新郑市龙湖镇泰山路1号",
+     "id": "4141014348-b168cf0ab4e1"
+    }
+   ],
+   "source": {
+    "title": "河南机电职业学院2026年招生章程",
+    "url": "https://14348.gaokao.haedu.cn/policy/brochure/2026/0615/152446.html",
+    "checked": "2026-12-23T15:48:13+00:00",
+    "digest": "f4b936d413d79839bf132dd27eb521cbad812c21ca1a735a57324bc328ad0801",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-15"
+   },
+   "profile": {
+    "facts": [
+     "在校生规模达30000余人"
+    ],
+    "url": "https://14348.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:56+00:00",
+    "digest": "03855b3ccbc2a6679f7969bebc90d645e4d3b384debf729d3134139afec5408f",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014380",
+   "name": "郑州商贸旅游职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "中原校区",
+     "address": "中原区建设西路347号",
+     "id": "4141014380-f1a8734f9a49"
+    },
+    {
+     "name": "新密校区",
+     "address": "新密市未来大道1号",
+     "id": "4141014380-dc1e3186748b"
+    }
+   ],
+   "source": {
+    "title": "郑州商贸旅游职业学院2026年普通高考招生章程",
+    "url": "https://14380.gaokao.haedu.cn/policy/brochure/2026/0511/151733.html",
+    "checked": "2026-12-23T15:48:19+00:00",
+    "digest": "bf64de022ccce3902972b8dcf0921b4d453805429e9ee22ba1eda3188e3e739e",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "facts": [
+     "郑州校区占地面积150.31亩"
+    ],
+    "url": "https://14380.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:56+00:00",
+    "digest": "cfc3f825fca9beb69c41c8e05100deb157cbfd31d7acdebb79d882f1ae5539bc",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014391",
+   "name": "郑州幼儿师范高等专科学校",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "象湖校区",
+     "address": "郑开大道66号",
+     "id": "4141014391-43e07294ed17"
+    },
+    {
+     "name": "杜岭校区",
+     "address": "市民新村北街9号",
+     "id": "4141014391-9b424a3505f1"
+    }
+   ],
+   "source": {
+    "title": "郑州幼儿师范高等专科学校2026年普通高招招生章程",
+    "url": "https://14391.gaokao.haedu.cn/policy/brochure/2026/0518/151967.html",
+    "checked": "2026-12-23T15:48:21+00:00",
+    "digest": "fd81be0c976343cb4891c741b37670132a30b002d4f3241827d439b89be8ed18",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-18"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生10000余人",
+     "占地面积380亩",
+     "纸质图书95万余册"
+    ],
+    "url": "https://14391.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:58+00:00",
+    "digest": "d5ef98d6f09ae987cc63e4fa6008cab4f144d85294c8d5ab94a2b288c2e0d148",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014405",
+   "name": "郑州黄河护理职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "高新校区",
+     "address": "西四环路200号",
+     "id": "4141014405-e18841e06a14"
+    },
+    {
+     "name": "新密校区",
+     "address": "新密市屏阳路868号",
+     "id": "4141014405-98b163c29a6d"
+    }
+   ],
+   "source": {
+    "title": "郑州黄河护理职业学院2026年招生章程",
+    "url": "https://14405.gaokao.haedu.cn/policy/brochure/2026/0520/151999.html",
+    "checked": "2026-12-23T15:48:23+00:00",
+    "digest": "0c10bef0cafa293b340fe10c5f159a97ac91a896cb3abf71bded4c9e11d17fb9",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-20"
+   },
+   "profile": {
+    "facts": [
+     "在校生达16000余人",
+     "总占地面积850亩"
+    ],
+    "url": "https://14405.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:53:59+00:00",
+    "digest": "01fc20eee5789249074b32193a78758943657344497d80657f611f82e84630eb",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "14405"
+     ],
+     "tag": "口径冲突",
+     "body": "2026 年章程列在校学生 17000 余人，院校简介为 16000 余人。两者均为全校描述，不进入月报。",
+     "title": "郑州黄河护理职业学院 · 招生章程",
+     "url": "https://14405.gaokao.haedu.cn/policy/brochure/2026/0520/151999.html",
+     "date": "2026-05-20",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141014466",
+   "name": "河南医学高等专科学校",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "新郑龙湖街道双湖大道8号",
+     "id": "4141014466-0e1876a2edd8"
+    }
+   ],
+   "source": {
+    "title": "河南医学高等专科学校2026年招生章程",
+    "url": "https://14466.gaokao.haedu.cn/policy/brochure/2026/0615/152450.html",
+    "checked": "2026-12-23T15:48:34+00:00",
+    "digest": "03abc773d749f4e2491a63a979c971610cb3f819d70edc7b80103c6ec47683ed",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-15"
+   },
+   "profile": {
+    "facts": [
+     "全日制学生12669人",
+     "占地面积80.79万平方米",
+     "馆藏图书90.75万册"
+    ],
+    "url": "https://14466.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:00+00:00",
+    "digest": "120214d0089f163026e3d1511a8ed9cc4ec0bb35f2eaeaa7db7d634498179094",
+    "period": "2025年1月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014478",
+   "name": "郑州财税金融职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "法定住所",
+     "address": "管城区郑尉路18号",
+     "id": "4141014478-e1380352c2d4"
+    }
+   ],
+   "source": {
+    "title": "校方 · 学院简介",
+    "url": "https://www.zzcsjr.edu.cn/info/1003/20727.htm",
+    "checked": "2026-12-23",
+    "type": "公开页面复核"
+   },
+   "profile": {
+    "facts": [
+     "在校生14981人",
+     "纸质藏书96万册"
+    ],
+    "url": "https://14478.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:02+00:00",
+    "digest": "6cc3e796508c604aa7435e93674e23e2d76d54548865e8e30bb6a364bad33585",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014607",
+   "name": "河南轻工职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "鑫苑路校址",
+     "address": "金水区鑫苑路6号",
+     "id": "4141014607-286b8907f9b1"
+    },
+    {
+     "name": "嵩山南路校址",
+     "address": "二七区嵩山南路426号",
+     "id": "4141014607-48882dd31e84"
+    },
+    {
+     "name": "园田路校址",
+     "address": "金水区园田路2号",
+     "id": "4141014607-536be408dc98"
+    }
+   ],
+   "source": {
+    "title": "2026 年对口升学招生章程",
+    "url": "https://www.havcli.edu.cn/info/1581/10641.htm",
+    "checked": "2026-12-23",
+    "type": "公开页面复核"
+   },
+   "profile": {
+    "facts": [
+     "在校生19280人",
+     "占地面积266.34亩"
+    ],
+    "url": "https://14607.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:03+00:00",
+    "digest": "bda908d2b1afa59bd78492dc13a8ddf6e1c56b0cd932b13b71a37c3692bbe2b4",
+    "period": "2024年7月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014608",
+   "name": "河南测绘职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "白沙园区工贸路30号",
+     "id": "4141014608-99ecf568cf95"
+    }
+   ],
+   "source": {
+    "title": "河南测绘职业学院2026年招生章程",
+    "url": "https://14608.gaokao.haedu.cn/policy/brochure/2026/0617/152515.html",
+    "checked": "2026-12-23T15:48:36+00:00",
+    "digest": "5debc2655b829ed8c02d560c3c60a66b394a62786348bd5a80101e27a97a3787",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-17"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生1.2万余人",
+     "占地面积300余亩"
+    ],
+    "url": "https://14608.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:04+00:00",
+    "digest": "0380cd80dfabd72186022c9d02e6128bcc9947603224f43255658ba5f279e6cf",
+    "period": "2024年6月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014635",
+   "name": "郑州卫生健康职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学校地址",
+     "address": "荥阳市京襄路069号",
+     "id": "4141014635-d20adf398a27"
+    }
+   ],
+   "source": {
+    "title": "2025 年学校章程 · 第六条",
+    "url": "https://www.zzhvc.edu.cn/html/1056/2025-11-27/content-4833.html",
+    "checked": "2026-12-23",
+    "type": "公开页面复核"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生近9000人",
+     "学校占地面积624亩"
+    ],
+    "url": "https://14635.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:06+00:00",
+    "digest": "c0864e0bac640fcc1aaaee5d0c2fd942ccc686ce48fd2df37ce766b595b0865a",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014637",
+   "name": "河南地矿职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地址",
+     "address": "郑东新区永继路51号",
+     "id": "4141014637-910b1dfb611c"
+    }
+   ],
+   "source": {
+    "title": "河南地矿职业学院2026招生章程",
+    "url": "https://14637.gaokao.haedu.cn/policy/brochure/2026/0617/152517.html",
+    "checked": "2026-12-23T15:48:47+00:00",
+    "digest": "52c51d0e447e55f80051918658075c8d1948fc82580771fe96424149125b2e84",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-17"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校高职学生近9000人",
+     "图书馆藏书352600册",
+     "总占地面积近400亩"
+    ],
+    "url": "https://14637.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:07+00:00",
+    "digest": "6b01dae169331253fb0f85977bfcd453ede4b8b8e3d7065833f337bdcd1afdd9",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014685",
+   "name": "郑州亚欧交通职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "中外合作办学及内地与港澳合作办学",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地址",
+     "address": "二七区幸福路2号",
+     "id": "4141014685-01a44a9cda58"
+    }
+   ],
+   "source": {
+    "title": "郑州亚欧交通职业学院2026年普招招生章程",
+    "url": "https://14685.gaokao.haedu.cn/policy/brochure/2026/0511/151762.html",
+    "checked": "2026-12-23T15:48:48+00:00",
+    "digest": "d6d0d450412c2ceab5a5d1691d4478b9d7b16c6e0b0454bd3571a0754a4e2127",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "facts": [
+     "4个专业"
+    ],
+    "url": "https://14685.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:07+00:00",
+    "digest": "417851f85c9310026e4c5e4d5251591bac12cdf946be42f1b8f639bb605fc0dd",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014718",
+   "name": "郑州电子商务职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "金岱路186号",
+     "id": "4141014718-2ed48971c33b"
+    }
+   ],
+   "source": {
+    "title": "2026年郑州电子商务职业学院普通高考招生章程",
+    "url": "https://14718.gaokao.haedu.cn/policy/brochure/2026/0513/151858.html",
+    "checked": "2026-12-23T15:48:49+00:00",
+    "digest": "335866072424f4233b84642af6dfc4264fb11ebd641c5be63b473e08a47d6e91",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-13"
+   },
+   "profile": {
+    "facts": [
+     "60余个校内实训厅"
+    ],
+    "url": "https://14718.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:08+00:00",
+    "digest": "992b557d4a4f4215298e9abb25198385d4d4c699d33982bb5bd97e5be1e17469",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014719",
+   "name": "郑州轨道工程职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "郑州校区",
+     "address": "建设西路三十里铺",
+     "id": "4141014719-ef0159a0a26a"
+    }
+   ],
+   "source": {
+    "title": "郑州轨道工程职业学院2026年普通高等学校招生章程",
+    "url": "https://14719.gaokao.haedu.cn/policy/brochure/2026/0515/151912.html",
+    "checked": "2026-12-23T15:48:52+00:00",
+    "digest": "a21cc3f99c1239808e3cd8720799171bd53315877b3cdfc33b39be83c53392b4",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-15"
+   },
+   "profile": {
+    "title": "郑州轨道工程职业学院 · 学校简介",
+    "url": "https://www.zzure.edu.cn/xxgk/xxjj.htm",
+    "facts": [
+     "教职工565人",
+     "专任教师416人"
+    ],
+    "checked": "2026-12-24"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014720",
+   "name": "郑州体育职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "登封市少林大道西段",
+     "id": "4141014720-d04682d95a74"
+    }
+   ],
+   "source": {
+    "title": "郑州体育职业学院2026年招生章程",
+    "url": "https://14720.gaokao.haedu.cn/policy/brochure/2026/0522/152023.html",
+    "checked": "2026-12-23T15:48:53+00:00",
+    "digest": "1cbc2914d7785660cab181d7e23a95c968f64c41177ae74e1834b56460f5ac90",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-22"
+   },
+   "profile": {
+    "facts": [
+     "在校生达万人",
+     "南北两校区总占地面积逾900亩"
+    ],
+    "url": "https://14720.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:10+00:00",
+    "digest": "de39fc0400305d74342356128cf1a3c7c3ea23e993693b8fca010ce4d341381d",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014753",
+   "name": "郑州城建职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地址",
+     "address": "巩义市中原西路6号",
+     "id": "4141014753-3d457e3b48f4"
+    }
+   ],
+   "source": {
+    "title": "郑州城建职业学院2026年招生章程",
+    "url": "https://14753.gaokao.haedu.cn/policy/brochure/2026/0526/152114.html",
+    "checked": "2026-12-23T15:49:03+00:00",
+    "digest": "3bee73ad97af6f59f591599748ec0d35bb89e01a7e9eb3429e6a49e42d29dfed",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-26"
+   },
+   "profile": {
+    "facts": [
+     "已建建筑面积40万平方米",
+     "图书馆建筑面积4.6万平方米",
+     "馆藏图书60余万册"
+    ],
+    "url": "https://14753.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:11+00:00",
+    "digest": "f2d3ed535f917d5449017193a7421977c2c268216baa46844e1579e3fda85273",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "14753"
+     ],
+     "tag": "学校用地",
+     "body": "2026 年章程列占地 2200 余亩，院校简介所写 4500 余亩是规划范围。已建建筑面积与规划占地区分。",
+     "title": "郑州城建职业学院 · 招生章程",
+     "url": "https://14753.gaokao.haedu.cn/policy/brochure/2026/0526/152114.html",
+     "date": "2026-05-26",
+     "checked": "2026-12-24"
+    },
+    {
+     "schools": [
+      "14753"
+     ],
+     "tag": "网络服务线索",
+     "body": "图书馆介绍提到馆内无线网络覆盖，仅对应图书馆说明，不能外推到宿舍。",
+     "title": "河南省阳光高考 · 院校简介",
+     "url": "https://14753.gaokao.haedu.cn/",
+     "date": "页面未标日期",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141014754",
+   "name": "郑州医药健康职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "学校地址",
+     "address": "新密市超化新区创业大道3号",
+     "id": "4141014754-40e32ba1b240"
+    }
+   ],
+   "source": {
+    "title": "郑州医药健康职业学院2026年普招招生章程",
+    "url": "https://14754.gaokao.haedu.cn/policy/brochure/2026/0515/151914.html",
+    "checked": "2026-12-23T15:49:05+00:00",
+    "digest": "974ccbc64dfd84a13dc00dbbf4882156057627daf51e074608e711fd42749487",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-15"
+   },
+   "profile": {
+    "facts": [
+     "规划征地3000亩",
+     "规划建筑面积70万平方米"
+    ],
+    "url": "https://14754.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:11+00:00",
+    "digest": "b3d9a5317e78fdc50b71a4514d33d26e5a284bab0c2958d1d5b96f58383728d5",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014796",
+   "name": "郑州软件职业技术学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地址",
+     "address": "航空港经济综合实验区南海大道36号",
+     "id": "4141014796-5933a37038e9"
+    }
+   ],
+   "source": {
+    "title": "郑州软件职业技术学院2026年招生章程",
+    "url": "https://14796.gaokao.haedu.cn/policy/brochure/2026/0512/151800.html",
+    "checked": "2026-12-23T15:49:05+00:00",
+    "digest": "41297448e452ce5590274e4c73b52f29a06afee404250ab1df612fb471eed138",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-12"
+   },
+   "profile": {
+    "facts": [
+     "6人间学生公寓"
+    ],
+    "url": "https://14796.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:12+00:00",
+    "digest": "f6786faefc8e3f871f4acb7dd5bf5b7103e69c970c26dbe92ca3918f2a77ab1b",
+    "period": "2024年6月"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "14796"
+     ],
+     "tag": "网络服务线索",
+     "body": "简介中提及高速校园网和 Wi-Fi 覆盖。没有可逐栋核对的验收范围。",
+     "title": "河南省阳光高考 · 院校简介",
+     "url": "https://14796.gaokao.haedu.cn/",
+     "date": "页面未标日期",
+     "checked": "2026-12-24"
+    }
+   ],
+   "other": ""
+  },
+  {
+   "code": "4141014797",
+   "name": "郑州智能科技职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "孟港路6号",
+     "id": "4141014797-212d177fbba9"
+    }
+   ],
+   "source": {
+    "title": "郑州智能科技职业学院2026年招生章程",
+    "url": "https://14797.gaokao.haedu.cn/policy/brochure/2026/0512/151831.html",
+    "checked": "2026-12-23T15:50:13+00:00",
+    "digest": "cb48f9ba1cf4273319debc7005ddde57555142829c7e4df78c6ee40bfea5bc4e",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-12"
+   },
+   "profile": {
+    "facts": [
+     "规划占地面积856亩",
+     "目前建筑面积15万多平方米"
+    ],
+    "url": "https://14797.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:14+00:00",
+    "digest": "af6e42c2ab19053a00f40083091dd5240f5e24deb41dc823626e53821fb75d3a",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014812",
+   "name": "郑州食品工程职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地点",
+     "address": "新郑市中华北路199号",
+     "id": "4141014812-8e63c00822af"
+    }
+   ],
+   "source": {
+    "title": "郑州食品工程职业学院2026年招生章程",
+    "url": "https://14812.gaokao.haedu.cn/policy/brochure/2026/0511/151731.html",
+    "checked": "2026-12-23T15:50:13+00:00",
+    "digest": "59bbe54833775bbbef92a375a6e42d5ca75d579b1e47c7a7504603e5d3e8864f",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "facts": [
+     "成立于2023年4月"
+    ],
+    "url": "https://14812.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:14+00:00",
+    "digest": "35a92ee1c004ce120831b1220f9ba2c0e5919dbf4e36afa03cc3fd0d99f451e5",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141014813",
+   "name": "郑州汽车工程职业学院",
+   "level": "专科",
+   "owner": "河南省教育厅",
+   "reason": "所在地为郑州市",
+   "area": "郑州市",
+   "remark": "民办",
+   "base": "",
+   "hint": "",
+   "places": [
+    {
+     "name": "办学地址",
+     "address": "中原区兰州路16号",
+     "id": "4141014813-005a2c18bb95"
+    }
+   ],
+   "source": {
+    "title": "郑州汽车工程职业学院2026年招生章程",
+    "url": "https://14813.gaokao.haedu.cn/policy/brochure/2026/0511/151760.html",
+    "checked": "2026-12-23T15:49:17+00:00",
+    "digest": "07934b69d82abe349b7ba0b5a43872116be3cd7f3f1d3e6c24cc7f27a6f4ba81",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-05-11"
+   },
+   "profile": {
+    "facts": [
+     "九个二级学院"
+    ],
+    "url": "https://14813.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:15+00:00",
+    "digest": "8390ec56d92abcb34f3d5ed3c3ad161f1b3cc9cbc23b7f07db1b844e830fcfa7",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": ""
+  },
+  {
+   "code": "4141010475",
+   "name": "河南大学",
+   "level": "本科",
+   "owner": "河南省",
+   "reason": "跨市校区候选",
+   "area": "开封市",
+   "remark": "",
+   "base": "",
+   "hint": "明伦、金明校区在开封",
+   "places": [
+    {
+     "name": "郑州龙子湖校区",
+     "address": "明理路北段379号",
+     "id": "4141010475-6aca815e55e9"
+    }
+   ],
+   "source": {
+    "title": "河南大学2026年普通本科招生章程",
+    "url": "https://10475.gaokao.haedu.cn/policy/brochure/2026/0623/155600.html",
+    "checked": "2026-12-23T15:49:22+00:00",
+    "digest": "dbd2d842afac796466c6201e8c168a05e0784c0f0c724d9f9b69c96b85f4b3f5",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-23"
+   },
+   "profile": {
+    "facts": [
+     "全日制在校生5万余人",
+     "总占地面积5500余亩"
+    ],
+    "url": "https://10475.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:16+00:00",
+    "digest": "fb952533a1c738a967e57751e983b8db3cfeb4c9eb128935b76f846b3cc53130",
+    "period": null
+   },
+   "models": [
+    {
+     "site": "site-henu-longzihu",
+     "campus": "campus-henu-longzihu",
+     "name": "郑州龙子湖校区",
+     "status": "layout_calibrated_stage0_partial",
+     "pending": [],
+     "objects": [
+      {
+       "id": "henu-bldg-1294840245",
+       "name": "右岸餐厅"
+      },
+      {
+       "id": "henu-bldg-1294927412",
+       "name": "友兰学堂南楼C座"
+      },
+      {
+       "id": "henu-bldg-1294927413",
+       "name": "友兰学堂南楼B座"
+      },
+      {
+       "id": "henu-bldg-1294927414",
+       "name": "友兰学堂南楼A座"
+      },
+      {
+       "id": "henu-bldg-1294938703",
+       "name": "九章学堂南楼B座"
+      },
+      {
+       "id": "henu-bldg-1294938704",
+       "name": "九章学堂南楼A座"
+      },
+      {
+       "id": "henu-bldg-1294938705",
+       "name": "九章学堂南楼C座"
+      },
+      {
+       "id": "henu-bldg-1294938706",
+       "name": "友兰学堂中楼"
+      },
+      {
+       "id": "henu-bldg-1296134617",
+       "name": "九章学堂北楼B座"
+      },
+      {
+       "id": "henu-bldg-1296134618",
+       "name": "九章学堂北楼A座"
+      },
+      {
+       "id": "henu-bldg-1296134619",
+       "name": "九章学堂南北楼C座"
+      },
+      {
+       "id": "henu-bldg-1296134620",
+       "name": "友兰学堂南北楼C座"
+      },
+      {
+       "id": "henu-bldg-1296134621",
+       "name": "友兰学堂北楼B座"
+      },
+      {
+       "id": "henu-bldg-1296134622",
+       "name": "友兰学堂北楼A座"
+      },
+      {
+       "id": "henu-bldg-1296134623",
+       "name": "九章学堂中楼"
+      }
+     ]
+    }
+   ],
+   "alert": "",
+   "notes": [],
+   "other": "https://xyh.henu.edu.cn/news/tzgg/show-5372.html"
+  },
+  {
+   "code": "4141014636",
+   "name": "河南物流职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "跨市校区候选",
+   "area": "新乡市",
+   "remark": "",
+   "base": "",
+   "hint": "郑州市金水区优胜北路3号，勿与平原校区混同",
+   "places": [
+    {
+     "name": "郑州校区",
+     "address": "金水区优胜北路3号",
+     "id": "4141014636-0104dc1d8eab"
+    }
+   ],
+   "source": {
+    "title": "2026 河南高招访谈",
+    "url": "https://ft.haedu.cn/2026/pages/%E6%B2%B3%E5%8D%97%E7%89%A9%E6%B5%81%E8%81%8C%E4%B8%9A%E5%AD%A6%E9%99%A2.html?el=1",
+    "checked": "2026-12-23",
+    "type": "公开页面复核"
+   },
+   "profile": {
+    "title": "河南物流职业学院 · 2026 河南高招访谈",
+    "url": "https://ft.haedu.cn/2026/pages/%E6%B2%B3%E5%8D%97%E7%89%A9%E6%B5%81%E8%81%8C%E4%B8%9A%E5%AD%A6%E9%99%A2.html?el=0",
+    "facts": [
+     "全日制在校生12000余人",
+     "三个校区占地700余亩",
+     "建筑面积约23.98万平方米"
+    ],
+    "checked": "2026-12-24"
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": "https://ft.haedu.cn/2026/pages/%E6%B2%B3%E5%8D%97%E7%89%A9%E6%B5%81%E8%81%8C%E4%B8%9A%E5%AD%A6%E9%99%A2.html?el=0"
+  },
+  {
+   "code": "4141014711",
+   "name": "河南女子职业学院",
+   "level": "专科",
+   "owner": "河南省",
+   "reason": "跨市校区候选",
+   "area": "新乡市",
+   "remark": "",
+   "base": "",
+   "hint": "北校区在新乡",
+   "places": [
+    {
+     "name": "南校区",
+     "address": "金水区经七路22号",
+     "id": "4141014711-c5b4ae7f221a"
+    },
+    {
+     "name": "东校区",
+     "address": "北环路东段10号",
+     "id": "4141014711-869511d3c7a5"
+    }
+   ],
+   "source": {
+    "title": "河南女子职业学院2026年招生章程",
+    "url": "https://14711.gaokao.haedu.cn/policy/brochure/2026/0617/152519.html",
+    "checked": "2026-12-23T15:49:31+00:00",
+    "digest": "0d37fc52b5930eb9825f292f48c97584b2daebcf1d8c1ab5373c60be640efd5d",
+    "type": "省阳光高考 · 招生章程",
+    "date": "2026-06-17"
+   },
+   "profile": {
+    "facts": [
+     "三个校区共计占地461.7亩"
+    ],
+    "url": "https://14711.gaokao.haedu.cn/",
+    "checked": "2026-12-23T15:54:18+00:00",
+    "digest": "0a6d59c5b27c40a31a107faff0fdf2d6827aed04c18af5b5c6335d0393d6011f",
+    "period": null
+   },
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": "https://xinmi.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/henan/cgxx/jggg/webinfo/2024/09/10/1656456.htm"
+  },
+  {
+   "code": "4241050673",
+   "name": "长城铝业公司职工工学院",
+   "level": "成人高校",
+   "owner": "河南省",
+   "reason": "成人高校线索",
+   "area": "",
+   "remark": "",
+   "base": "郑州市上街区济源路1号",
+   "hint": "具体校址及独立校园边界待核",
+   "places": [
+    {
+     "name": "继续教育平台地址",
+     "address": "上街区济源路1号",
+     "id": "4241050673-5669d437065d"
+    }
+   ],
+   "source": {
+    "title": "河南省继续教育公共服务平台列出办学地址，举办方有2026年办学公告",
+    "url": "https://www.hnscen.cn/wap/school/32",
+    "type": "成人高校 · 底册线索",
+    "checked": "2026-12-24"
+   },
+   "profile": {},
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": "https://zlky.chinalco.com.cn/xwzx/gsyw/202607/t20260729_174550.html"
+  },
+  {
+   "code": "4241050674",
+   "name": "郑州市职工大学",
+   "level": "成人高校",
+   "owner": "河南省",
+   "reason": "成人高校线索",
+   "area": "",
+   "remark": "",
+   "base": "郑州市中原区工人路84号",
+   "hint": "现址及是否仍有独立教学园区待核，历史地址不得直接落点",
+   "places": [
+    {
+     "name": "教学点联系地址",
+     "address": "中原区工人路84号",
+     "id": "4241050674-6cc47f3df60b"
+    }
+   ],
+   "source": {
+    "title": "郑州大学继续教育学院历史联络地址，2023年林山寨街道防汛预案列名该校",
+    "url": "https://dls.zzu.edu.cn/info/1037/5166.htm",
+    "type": "成人高校 · 底册线索",
+    "checked": "2026-12-24"
+   },
+   "profile": {},
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": "https://public.zhongyuan.gov.cn/D20X/7877697.jhtml"
+  },
+  {
+   "code": "4241051287",
+   "name": "河南开放大学",
+   "level": "成人高校",
+   "owner": "河南省",
+   "reason": "成人高校线索",
+   "area": "",
+   "remark": "",
+   "base": "龙子湖校区（郑州市金水区龙子湖北路36号）、黄河路校区（郑州市金水区黄河路124号）",
+   "hint": "与郑州信息科技职业学院共同列名，核对物理站址去重及联通业务归属",
+   "places": [
+    {
+     "name": "龙子湖校区",
+     "address": "龙子湖北路36号",
+     "id": "4241051287-04b345aefa56"
+    },
+    {
+     "name": "黄河路校区",
+     "address": "黄河路124号",
+     "id": "4241051287-ea08e829baea"
+    }
+   ],
+   "source": {
+    "title": "2026年河南省政府采购网招标公告载明两个校区及地址，中标公告再次列名",
+    "url": "https://xysxx.zfcg.henan.gov.cn/henan/content?channelCode=H600101&infoId=2018078",
+    "type": "成人高校 · 底册线索",
+    "checked": "2026-12-23"
+   },
+   "profile": {},
+   "models": [],
+   "alert": "",
+   "notes": [
+    {
+     "schools": [
+      "13565",
+      "51287"
+     ],
+     "tag": "共址线索",
+     "body": "物业采购同时列名郑州信息科技职业学院与河南开放大学，涉及龙子湖北路36号、黄河路124号，核对共址后再决定模型复用。",
+     "title": "河南省公共资源交易中心 · 郑州信息科技职业学院物业项目中标公告",
+     "date": "2026-10-16",
+     "url": "https://hnsggzyjy.henan.gov.cn/jyxx/002002/002002003/20261016/5380a24c-e751-4bda-b2e4-c317419b1d33.html",
+     "checked": "2026-12-23"
+    }
+   ],
+   "other": "https://zfcg.henan.gov.cn/henan/content?channelCode=H600102&infoId=2030211"
+  },
+  {
+   "code": "4241051411",
+   "name": "磨料磨具工业职工大学",
+   "level": "成人高校",
+   "owner": "河南省",
+   "reason": "成人高校线索",
+   "area": "",
+   "remark": "",
+   "base": "郑州市高新区莲花街100号（合署办公机构页面所列）",
+   "hint": "与河南工业大学继续教育学院合署办公，独立教学场地待核，不单凭办公地址新增校区",
+   "places": [
+    {
+     "name": "合署办公地址",
+     "address": "高新区莲花街100号",
+     "id": "4241051411-c34ed304f1fd"
+    }
+   ],
+   "source": {
+    "title": "河南工业大学网站确认合署办公、共享办学资源",
+    "url": "https://jxjy.haut.edu.cn/zgdx/xyjj.htm",
+    "type": "成人高校 · 底册线索",
+    "checked": "2026-12-24"
+   },
+   "profile": {},
+   "models": [],
+   "alert": "",
+   "notes": [],
+   "other": "https://www.haut.edu.cn/jyjx/jxjy.htm"
+  }
+ ]
+}

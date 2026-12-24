@@ -1,3 +1,4 @@
+import { HUEL, evidence } from '../../huel'
 import type { CoverageState, SemanticLayerMode } from '@ucan/engine'
 import { accounts, type Account, type Building, type Campus, type CoverageSummary, type Medium, type Review } from './api'
 import { icon, type IconName } from './icons'
@@ -30,7 +31,9 @@ export function overview(campus: Campus | null, medium: Medium) {
   const zone = campus.colocatedWith ?? campus.campusId
   const counts = campus.coverage[medium]
   return `<p class="campus-summary"><strong>${layers[medium]}</strong> ${summary(counts)}</p>
-    ${counts.sourceComplete ? '' : '<p class="muted">当期来源批次待核</p>'}
+    ${campus.campusId===HUEL?`<div class="chips">${chip('huel-toggle',campus.simulatedView?'关闭模拟':'显示模拟')+' '+chip('equipment','校区台账')}</div>
+    <p class="muted">联通合同要求 ≥ 500 M · 郑东、文北　<a href="${evidence.contract}" target="_blank" rel="noreferrer">附件 ↗</a></p>`:''}
+    ${campus.simulatedView ? '<p class="compliance">模拟覆盖仅供演示，不计入正式统计。</p>':counts.sourceComplete ? '' : '<p class="muted">当期来源批次待核</p>'}
     ${campus.isIsolatedDemo ? `<div class="chips" aria-label="演示分区">${Object.entries(zones).map(([id, label]) => chip('zone', label, id, id === zone)).join('')}</div>` : ''}
     ${campus.colocatedSiblings.length ? `<div class="chips" aria-label="切换共址档案">${campus.colocatedSiblings.map(sibling => chip('sibling', '共址 · ' + sibling.campusName, sibling.campusId)).join('')}</div>` : ''}
     <button type="button" class="secondary" data-action="reviews">我的待核查 ${icon('next')}</button>`
@@ -39,7 +42,7 @@ export function overview(campus: Campus | null, medium: Medium) {
 export function buildingMeta(building: Building) {
   return [
     category[building.category] ?? building.category,
-    building.levels === null ? '楼层待核' : building.levels + ' 层',
+    building.levels === null ? '楼层待核' : building.levels + (building.simulatedLevels?' 层（模拟）':building.reference?.levels?' 层（公开资料）':' 层'),
     building.heightSource?.endsWith('_estimate') && building.heightM != null
       ? `约 ${building.heightM} m（${heightSource[building.heightSource]}）`
       : building.heightSource ? '高度来源 · ' + (heightSource[building.heightSource] ?? building.heightSource) : '高度来源待核',
@@ -57,7 +60,7 @@ export function buildingRow(building: Building | Review, action = 'building', va
   const subtitle = 'campusName' in building ? building.campusName : buildingMeta(building)
   return `<button type="button" class="result-row" data-action="${action}" data-value="${escape(value)}">
     <span class="row-main"><strong>${escape(building.name)}</strong><small>${'campusName' in building ? escape(subtitle) : subtitle}</small></span>
-    <span class="row-status">${badge(building.coverage)}${building.hasSuggestion ? suggestionBadge : ''}</span>${icon('next')}
+    <span class="row-status">${building.simulatedCoverage?'<small>模拟</small>':''}${badge(building.coverage)}${building.hasSuggestion ? suggestionBadge : ''}</span>${icon('next')}
   </button>`
 }
 
@@ -76,7 +79,7 @@ export function claimLabel(building: Building, account: Account) {
 
 export function equipment(campus: Campus) {
   const count = (value: number | null) => value ?? '—'
-  return `<div class="equipment-list">${campus.equipment.map(item =>
+  return `${campus.simulatedLedger?'<p class="compliance">下列设备及用户数均为模拟值</p>':''}<div class="equipment-list">${campus.equipment.map(item =>
     `<article><h3>${escape(item.label)}</h3><dl><dt>规划</dt><dd>${count(item.planned)}</dd>
     <dt>实装</dt><dd>${count(item.installed)}</dd><dt>差额</dt><dd>${item.diff !== null && item.diff > 0 ? '+' : ''}${count(item.diff)}</dd></dl></article>`,
   ).join('')}</div><dl class="standalone">

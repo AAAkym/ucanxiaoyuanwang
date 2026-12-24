@@ -1,5 +1,9 @@
 import 'maplibre-gl/dist/maplibre-gl.css'
 import './style.css'
+import {mountAssistant} from '../../assistant/panel'
+import {fromSite,sites} from '../../assistant/query'
+import {archiveUrl} from '../../assistant/navigation'
+import { withPreview, totals, referenceText } from '../../huel'
 import {
   Campus3DEngine, floorPlan, type BuildingStates, type CoverageState, type FloorSliceState,
   type OcclusionMode, type SemanticLayerMode,
@@ -49,7 +53,7 @@ toolBar.innerHTML =
   iconButton('back', 'back', '返回') + iconButton('list', 'list', '名单') +
   iconButton('layers', 'layers', '图层')
 
-const engine = new Campus3DEngine({ container: scene, initialMode: 'city', autoEnterOnPin: false })
+const engine = new Campus3DEngine({ container: scene, compact:true, initialMode: 'city', autoEnterOnPin: false })
 const demoSite = 'site-demo-isolated'
 const henauSite = 'site-henau-longzihu'
 const henauCampus = 'campus-henau-longzihu'
@@ -57,6 +61,7 @@ const huelSite = 'site-huel-zhengdong'
 const huelCampus = 'campus-huel-zhengdong'
 let account: Account = 'emp_east'
 let month = ''
+let huelPreview = true
 let siteId: string | null = null
 let campusId: string | null = null
 let campus: Campus | null = null
@@ -68,6 +73,11 @@ let floorSlice: FloorSliceState = { exploded: false }
 let drawerState: DrawerState = 'peek'
 let activeSheet: Sheet | null = null
 let filter: Filter = 'all'
+let assistant:ReturnType<typeof mountAssistant>|undefined
+let agentIds:Set<string>|null=null
+function clearAssistantFilter(){
+  if(agentIds){agentIds=null;engine.setLegendFilter(null)}
+}
 let reviews: Reviews | null = null
 let reviewsError = ''
 let navigation = false
@@ -88,6 +98,14 @@ const showError = (error: unknown) => notify(errorMessage(error))
 const run = (work: Promise<unknown>) => { void work.catch(showError) }
 const ready = Promise.all([engine.ready, request<{ currentMonth: string }>(account, '/me')]).then(([, me]) => { month = me.currentMonth })
 run(ready)
+const loadHint = document.createElement('div')
+loadHint.className = 'model-hint'
+loadHint.hidden = true
+loadHint.setAttribute('aria-live','polite')
+document.body.appendChild(loadHint)
+engine.on('siteLoading',({siteId:id,phase})=>{if(siteId===id)loadHint.textContent=phase+'…'})
+engine.on('siteVisible',({siteId:id})=>{if(siteId===id)loadHint.hidden=true})
+engine.on('siteInterrupted',()=>{loadHint.textContent='三维渲染中断，正在恢复模型…';loadHint.hidden=false})
 
 function notify(message: string) {
   toast.textContent = message
@@ -147,14 +165,15 @@ function renderDraft(item: Building) {
 }
 
 function renderDrawer() {
+  assistant?.sync()
   const item = building()
   const plan = item && floorPlan(item)
   const title = item?.name ?? campus?.campusName ?? (siteId ? '正在读取校区' : '郑州全市')
   heading.innerHTML = `<div class="drawer-heading">
     <span class="heading-icon">${icon(item ? 'building' : 'pin')}</span>
-    <div class="heading-main"><h1>${escape(title)}</h1>
+    <div class="heading-main"><h1>${escape(title)}${campus?.simulatedView?'<small class="sim-label">含模拟</small>':''}</h1>
     <p class="muted">${item ? buildingMeta(item) : escape(campus?.schoolName ?? '校园网一站式看台')}</p></div>
-    ${item ? `<div class="heading-status"><span>正式覆盖 · ${layers[medium()]}</span>${badge(item.coverage)}${item.hasSuggestion ? suggestionBadge : ''}</div>` : ''}</div>
+    ${item ? `<div class="heading-status"><span>${item.simulatedCoverage?'模拟覆盖':'正式覆盖'} · ${layers[medium()]}</span>${badge(item.coverage)}${item.hasSuggestion ? suggestionBadge : ''}</div>` : ''}</div>
     ${campus?.isIsolatedDemo ? `<p class="compliance">${escape(campus.complianceBanner ?? '隔离测试库 · 虚构业务沙盘')}</p>` : ''}`
   if (loadError) {
     detail.innerHTML = `<p class="muted">${escape(loadError)}</p><button type="button" class="secondary" data-action="retry">重新加载</button>`
@@ -172,7 +191,8 @@ function renderDrawer() {
       <div class="chips floor-chips" aria-label="选择楼层">${plan.floors.map(({id,label})=>
         chip('floor', label, id, floorSlice.activeFloorId === id)).join('')}</div>
     </div>` : ''}
-    ${acceptance(item)}${renderDraft(item)}${suggestions(item)}` :
+    ${referenceText(item)?`<p class="muted">${escape(referenceText(item))}</p>`:''}
+    ${item.simulatedCoverage?'<p class="compliance">仅演示网络状态，不计入正式验收。</p>':acceptance(item)+renderDraft(item)}${suggestions(item)}` :
     campusId && !campus ? '<p class="muted" role="status">正在读取校区数据…</p>' : overview(campus, medium())
 }
 
@@ -196,8 +216,13 @@ async function refreshCampus() {
       request<Items<Building>>(account, path + '/buildings' + query(), undefined, controller.signal),
     ])
     if (controller.signal.aborted) return
-    campus = current
-    buildings = list.items
+    const view = withPreview(current,list.items,month,medium(),huelPreview)
+    campus = view.campus
+    buildings = view.rows
+    if (campus.simulatedView) {
+      const key=medium()
+      campus.coverage = {...current.coverage,[key]:{...current.coverage[key],...totals(buildings)}}
+    }
     loadError = ''
     applyStates()
     renderDrawer()
@@ -212,6 +237,7 @@ async function refreshCampus() {
 
 async function navigate(nextSite: string | null, nextCampus: string | null, nextMonth?: string) {
   if (navigation || writing) return false
+  clearAssistantFilter()
   navigation = true
   try {
     await ready
@@ -238,6 +264,8 @@ async function navigate(nextSite: string | null, nextCampus: string | null, next
     engine.applyBuildingStates({})
     renderHeader()
     renderDrawer()
+    loadHint.hidden=!nextSite||nextSite===previousSite||wasColocated
+    loadHint.textContent='正在加载三维楼栋…'
     if (nextSite === null || nextCampus === null) await engine.flyToCity()
     else if (wasColocated) await engine.switchColocatedCampus(nextCampus, month)
     else if (nextSite === demoSite) await engine.enterIsolatedDemo(nextCampus, month)
@@ -248,6 +276,7 @@ async function navigate(nextSite: string | null, nextCampus: string | null, next
     if (selectedId && (!selected || !floorPlan(selected)) && floorSlice.exploded) setFloorSlice(selectedId, { exploded: false })
     return true
   } catch (error) {
+    loadHint.hidden=true
     if (engine.getDiagnostics().activeSiteId !== nextSite) {
       siteId = null
       campusId = null
@@ -282,6 +311,7 @@ async function selectBuilding(id: string) {
 
 async function setLayer(value: SemanticLayerMode) {
   if (writing || navigation || layer === value) return
+  clearAssistantFilter()
   const previousMedium = medium()
   layer = value
   engine.setSemanticLayer(value)
@@ -353,7 +383,7 @@ function renderSheet() {
   if (!activeSheet) return
   element('sheet-title').textContent = labels[activeSheet]
   element('sheet-context').textContent = activeSheet === 'reviews' ? [month, layers[medium()]].filter(Boolean).join(' · ') :
-    activeSheet === 'layers' ? '' : [campus?.campusName, month, activeSheet === 'list' ? layers[medium()] : ''].filter(Boolean).join(' · ')
+    activeSheet === 'layers' ? '' : [campus?.campusName, campus?.simulatedView?'含模拟数据':'',month, activeSheet === 'list' ? layers[medium()] : ''].filter(Boolean).join(' · ')
   if (activeSheet === 'layers') {
     sheetBody.innerHTML = `<div class="chips layer-chips">${Object.entries(layers).map(([value, label]) => chip('layer', label, value, value === layer)).join('')}</div>`
     return
@@ -372,9 +402,10 @@ function renderSheet() {
       reviews.missingSources.map(item => `<p class="muted source-status">${escape(item.campusName)} · ${escape(item.reason)}</p>`).join('')
     return
   }
-  const filters = { all: '全部', unknown: '待核', uncovered: '未覆盖', partial: '部分', full: '全覆盖' }
-  const rows = buildings.filter(item => filter === 'all' || item.coverage === filter).map(item => buildingRow(item)).join('')
-  sheetBody.innerHTML = `<div class="chips filters" aria-label="筛选正式覆盖">${Object.entries(filters).map(([value, label]) => chip('filter', label, value, value === filter)).join('')}</div>
+  const filters = { all: agentIds?'清除筛选':'全部', unknown: '待核', uncovered: '未覆盖', partial: '部分', full: '全覆盖' }
+  if(agentIds)element('sheet-context').textContent+=' · 助手筛选 '+agentIds.size+' 项'
+  const rows = buildings.filter(item => (!agentIds||agentIds.has(item.buildingId))&&(filter === 'all' || item.coverage === filter)).map(item => buildingRow(item)).join('')
+  sheetBody.innerHTML = `<div class="chips filters" aria-label="筛选覆盖状态">${Object.entries(filters).map(([value, label]) => chip('filter', label, value, !agentIds&&value === filter)).join('')}</div>
     ${rows || `<p class="empty">${campusId ? '没有符合条件的楼栋。' : '请先选择校区。'}</p>`}`
 }
 
@@ -408,7 +439,7 @@ async function find(queryText: string) {
   results.innerHTML = '<p class="empty" role="status">正在搜索…</p>'
   const normalize = (input: string) => input.normalize('NFKC').toLowerCase().replace(/\s/g, '')
   const term = normalize(queryText)
-  const local = buildings.filter(item => normalize(item.name + ' ' + item.buildingId).includes(term))
+  const local = buildings.filter(item => normalize([item.name,item.reference?.label,item.reference?.alias,item.buildingId].join(' ')).includes(term))
   let remote = ''
   let error = ''
   try {
@@ -443,6 +474,7 @@ element('search-form').addEventListener('submit', event => {
 })
 accountSelect.addEventListener('change', () => {
   if (writing || navigation) { accountSelect.value = account; return }
+  clearAssistantFilter()
   account = accountSelect.value as Account
   draft = null
   buildings = []
@@ -513,12 +545,20 @@ detail.addEventListener('submit', event => {
 })
 
 function reset() {
+  clearAssistantFilter()
   setOcclusion('none', false)
   engine.resetView()
   renderDrawer()
 }
 
 const actions: Record<string, (value: string) => unknown> = {
+  'huel-toggle': () => {
+    if (campusId!==huelCampus) return
+    clearAssistantFilter()
+    huelPreview = !huelPreview
+    closeSearch()
+    return refreshCampus()
+  },
   city: enterCity, henau: () => enterSite(), huel: () => enterSite(huelSite, huelCampus),
   reset, top: () => engine.setTopDownView(),
   back: () => selectedId ? reset() : siteId && enterCity(),
@@ -526,6 +566,7 @@ const actions: Record<string, (value: string) => unknown> = {
   layers: () => openSheet('layers'),
   layer: value => { closeSheet(); return setLayer(value as SemanticLayerMode) },
   filter: value => {
+    clearAssistantFilter()
     filter = value as Filter
     renderSheet()
     sheetBody.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({ preventScroll: true })
@@ -551,6 +592,7 @@ const actions: Record<string, (value: string) => unknown> = {
   'search-campus': value => {
     const record = searchCampuses[Number(value)]
     if (!record) return
+    if (record.siteId === 'archive') return location.assign('/registry.html?school='+encodeURIComponent(record.campusId.slice(8)))
     if (!record.isIsolatedDemo && record.siteId !== henauSite && record.siteId !== huelSite) {
       notify('该校址暂未开放三维模型。')
       return
@@ -635,6 +677,30 @@ const mobile = {
 }
 declare global { interface Window { __UCAN_MOBILE__: typeof mobile } }
 window.__UCAN_MOBILE__ = mobile
+assistant=mountAssistant({
+  mobile:true,
+  context:()=>({scope:fromSite(siteId),month:month||'2026-12',medium:layer,account,page:'mobile',
+    buildingId:selectedId,buildingName:building()?.name,preview:huelPreview}),
+  run:async a=>{
+    if(draft||writing||navigation)throw new Error('请先完成编辑或等待页面切换。')
+    if(a.kind==='archive'||a.kind==='proposal'){location.assign(archiveUrl(a));return}
+    if(a.kind==='city'){await enterCity();return}
+    if(!a.scope)return
+    const id=sites[a.scope].id
+    clearAssistantFilter()
+    if(a.scope==='huel')huelPreview=a.preview!==false
+    if(siteId!==id||month!==a.month)await enterSite(id,id.replace('site-','campus-'),a.month)
+    else {if(selectedId)reset();await refreshCampus()}
+    await setLayer(a.layer||'wifi')
+    if(a.building)return selectBuilding(a.building)
+    if(a.show==='list'){
+      filter='all'
+      const ids=a.filter==='gap'?buildings.filter(b=>['partial','uncovered'].includes(b.coverage)).map(b=>b.buildingId):a.ids
+      if(ids?.length){agentIds=new Set(ids);engine.setLegendFilter(null,ids)}
+      openSheet('list')
+    }else if(a.show==='ledger')openSheet('equipment')
+  }
+})
 setDrawerState(drawerState)
 renderHeader()
 renderDrawer()

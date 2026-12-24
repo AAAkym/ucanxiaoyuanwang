@@ -13,6 +13,8 @@ export interface Campus3DEngineOptions {
   initialMode?: 'city' | 'isolated_sandbox'
   deviceTier?: DeviceTier | 'auto'
   reducedMotion?: boolean
+  /** Keep authored geometry while limiting resolution, texture memory and foliage. */
+  compact?: boolean
   /** Disable the default pin navigation when the host handles campusClick. */
   autoEnterOnPin?: boolean
   /** Override filenames for deployments with a custom asset manifest (no extension). */
@@ -90,6 +92,9 @@ export interface SpatialBlueprint {
   city_overview_camera: { zhengzhou_city: MapPreset; longzihu_corridor: MapPreset }
 }
 export interface EngineEvents {
+  siteInterrupted: { siteId: string }
+  siteLoading: {siteId:string; phase:string}
+  siteVisible: { siteId: string }
   buildingHover: { buildingId: string | null }
   buildingSelect: { buildingId: string | null }
   floorSelect: { buildingId: string; floorId: string }

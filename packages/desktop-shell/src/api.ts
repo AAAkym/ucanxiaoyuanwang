@@ -1,3 +1,4 @@
+import type { HuelBuilding } from '../../huel'
 import type { CoverageState, SemanticLayerMode } from '@ucan/engine'
 
 export const months = ['2026-10', '2026-11', '2026-12']
@@ -31,6 +32,7 @@ export interface Overview extends Summary {
 }
 export const counts = { landline_count: '固话', wired_count: '有线宽带', broadband_accounts: '宽带用户数' }
 export interface Ledger extends Campus, Record<keyof typeof counts, number | null> {
+  simulatedLedger?: boolean
   equipment: {
     key: string
     label: string
@@ -45,7 +47,7 @@ export interface Ledger extends Campus, Record<keyof typeof counts, number | nul
   canPublishAcceptance: boolean
   version: number
 }
-export interface Building {
+export interface Building extends HuelBuilding {
   buildingId: string
   name: string
   category: string
@@ -111,6 +113,7 @@ export async function load(user: string, month: string, medium: Medium, demo: bo
   return {
     overview, previous, ledger, rows: buildings?.items ?? [],
     reviews: reviews.items.filter(r => (r.siteId === 'site-demo-isolated') === demo),
-    missing: reviews.missingSources.some(item => item.campusId === campusId),
+    missing: (!demo && !!ledger && !!buildings?.items.some(b=>!b.sourceComplete))
+      || reviews.missingSources.some(item => (!demo && !campusId && item.campusId.startsWith("campus-")) || item.campusId === campusId),
   }
 }

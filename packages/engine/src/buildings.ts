@@ -448,7 +448,12 @@ export class Buildings {
   setScope(ids?: string[]) { this.scope = ids && new Set(ids); this.apply({}) }
   apply(states: BuildingStates) { this.states = states; this.refresh() }
   semantic(mode: SemanticLayerMode) { this.materials.semantic.value = mode !== 'original'; this.layer = mode; this.refresh() }
-  legend(filter: CoverageState[] | null) { this.filter = filter; this.refresh() }
+  private matchedIds: Set<string> | null = null
+  legend(filter: CoverageState[] | null, ids?: string[]) {
+    this.filter = filter
+    this.matchedIds = ids ? new Set(ids) : null
+    this.refresh()
+  }
   occlusion(mode: OcclusionMode) { this.mode = mode }
   hover(id: string | null) {
     const next = id ? this.all.get(id) ?? null : null
@@ -481,7 +486,7 @@ export class Buildings {
     const outside = this.scope && !this.scope.has(b.buildingId)
     const status = outside ? 'out_of_scope' : state?.coverage ?? 'unknown'
     const [color,symbol,description] = coverage[status]
-    const match = !this.filter || this.filter.includes(status)
+    const match = (!this.filter || this.filter.includes(status)) && (!this.matchedIds || this.matchedIds.has(b.buildingId))
     const semantic = this.layer !== 'original'
     const tint = new T.Color(color)
     for (const {mesh,base,batch,instance,floor} of b.parts) {

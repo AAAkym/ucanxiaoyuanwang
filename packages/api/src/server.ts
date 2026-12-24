@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { ApiError, registerApi } from './api.js';
 import { loadCatalog } from './catalog.js';
 import { openStore } from './store.js';
+import { registerRegistry } from './registry.js';
 
 const mimeTypes: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
@@ -122,7 +123,8 @@ export function createServer(repoRoot: string, stateFile = resolve(repoRoot, 'pr
   });
 
   app.setNotFoundHandler((_request, reply) => reply.code(404).send({ error: '资源不存在。' }));
-  app.register(async api => registerApi(api, catalog, store), { prefix: '/api/v1' });
+  app.register(async api => registerApi(api, catalog, store, repoRoot), { prefix: '/api/v1' });
+  app.register(async api => registerRegistry(api, repoRoot, process.env.REGISTRY_PATH, catalog), { prefix: '/api/registry' });
 
   async function staticFile(path: string) {
     if (path === '/api' || path.startsWith('/api/')) return null;
@@ -196,7 +198,7 @@ export function createServer(repoRoot: string, stateFile = resolve(repoRoot, 'pr
 const entry = process.argv[1] ? resolve(process.argv[1]) : '';
 if (entry === fileURLToPath(import.meta.url)) {
   const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
-  const host = process.env.HOST ?? '0.0.0.0';
+  const host = process.env.HOST ?? '127.0.0.1';
   const port = Number(process.env.PORT ?? '3000');
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT must be between 0 and 65535.');
   const app = createServer(repoRoot, process.env.DEMO_STATE_PATH);

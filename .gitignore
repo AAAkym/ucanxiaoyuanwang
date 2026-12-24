@@ -6,6 +6,8 @@
 *.xls
 *.xlsm
 *.db
+*.dpapi
+*.key
 *.sqlite*
 *.log
 *.zip

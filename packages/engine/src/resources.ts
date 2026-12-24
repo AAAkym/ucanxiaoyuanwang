@@ -21,8 +21,11 @@ const textureBase = '/assets/textures/'
 
 export function nextFrame() {
   return new Promise<void>(resolve=>{
-    if (document.hidden) setTimeout(resolve,0)
-    else requestAnimationFrame(()=>resolve())
+    // A hidden or throttled WebView can pause rAF between two decode batches.
+    // Still yield the main thread, but keep loading independently of presentation.
+    if(document.hidden){setTimeout(resolve,0);return}
+    const frame=requestAnimationFrame(()=>{clearTimeout(timer);resolve()})
+    const timer=setTimeout(()=>{cancelAnimationFrame(frame);resolve()},32)
   })
 }
 
@@ -52,7 +55,7 @@ export class Resources {
   }
 
   private getDraco() {
-    return (this.draco ??= new DRACOLoader(this.manager).setDecoderPath('/assets/decoders/draco/'))
+    return (this.draco ??= new DRACOLoader(this.manager).setWorkerLimit(2).setDecoderPath('/assets/decoders/draco/'))
   }
 
   disposeDecoders() {
@@ -285,6 +288,12 @@ export class Resources {
     } else {
       // Delicate sky-blue aerial haze starting beyond overview midground so foreground stays vivid.
       this.scene.fog = new T.FogExp2('#d8eaf8', 0.00022)
+      // Keep true geometry and baked AO. The compact path uses diffuse sky light
+      // instead of uploading the half-float environment and its reflection shaders.
+      if(this.compact){
+        this.scene.add(new T.HemisphereLight('#e6f2ff','#d4c9b8',1.35))
+        return
+      }
       const probe=await this.probe().catch(()=>null)
       if (this.disposed) return
       if (probe) {
@@ -398,7 +407,9 @@ export class Resources {
 
   // The map and the campus share a context. Commit only a few uploads
   // per frame, and never hold Three's GL state across an await.
-  stream(renderer:T.WebGLRenderer) {
+  compact=false
+  stream(renderer:T.WebGLRenderer, compact=false) {
+    this.compact=compact
     this.renderer=renderer
   }
 
@@ -489,6 +500,7 @@ export class Resources {
     const gl=renderer.getContext()
     const ext=gl.getExtension('KHR_parallel_shader_compile')
     const programs=renderer.info.programs ?? []
+    const compileDeadline = performance.now()+(this.compact?3000:10000)
     // A mesh reusing a program is cheap. Budget by new GPU programs so
     // several unique T1 finishes cannot occupy one camera frame together.
     for (let i=0; i<meshes.length;) {
@@ -496,7 +508,7 @@ export class Resources {
       if (this.disposed) return
       const base=programs.length
       // Let the map submit its own shaders between campus batches.
-      if (ext && base>=3 && !gl.getProgramParameter(programs[base-3].program,ext.COMPLETION_STATUS_KHR)
+      if (ext && performance.now()<compileDeadline && base>=3 && !gl.getProgramParameter(programs[base-3].program,ext.COMPLETION_STATUS_KHR)
         && !gl.isContextLost()) continue
       const start=performance.now()
       renderer.resetState()
@@ -513,7 +525,7 @@ export class Resources {
     // including programs queued after it. Wait for the *whole* batch.
     if (ext) {
       gl.flush()
-      while (!this.disposed && !gl.isContextLost() &&
+      while (!this.disposed && performance.now()<compileDeadline && !gl.isContextLost() &&
         programs.some(p=>!gl.getProgramParameter(p.program,ext.COMPLETION_STATUS_KHR))) await nextFrame()
     }
     let start=performance.now()

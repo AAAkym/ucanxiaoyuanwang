@@ -31,6 +31,8 @@
         <button data-mode="site" data-site="site-huel-zhengdong" data-site-campus="campus-huel-zhengdong">河财郑东</button>
       </nav>
       <div class="account">
+        <div id="ask-slot"></div>
+        <button id="quality" type="button">流畅</button>
         <label><i data-icon="month"></i><select aria-label="月份" id="month"></select></label>
         <label><i data-icon="person"></i><select aria-label="演示账号" id="account"></select></label>
         <a href="/m/" aria-label="手机H5壳" title="打开手机H5壳"><i data-icon="phone"></i><span>手机H5壳</span></a>
@@ -44,6 +46,12 @@
     <section id="candidates" class="glass popup" hidden></section>
     <div id="telemetry" hidden></div>
     <div id="toast" role="status" hidden></div>
+    <div id="model-loading" aria-live="polite" hidden></div>
+    <div id="loading-options" class="glass" hidden><button id="retry-stage">流畅模式重试</button><button id="cancel-stage">返回全市</button></div>
+    <dialog id="archives" aria-label="高校档案与台账">
+      <div class="archive-bar"><strong>高校档案与台账</strong><button id="restore-scene" type="button">关闭并返回三维 ×</button></div>
+      <iframe title="高校档案工作台"></iframe>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

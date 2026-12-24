@@ -100,10 +100,44 @@ body > #candidates { z-index: 5; width: 220px }
 }
 #ribbon { top: var(--top); background: #fff6e4f5; color: #964709; border: 1px solid #ffca80; font-size: 13px; font-weight: 600 }
 body > #toast { z-index: 7; top: calc(var(--top) + 44px); background: #122b43ed; color: white; overflow-wrap: anywhere }
+body > #model-loading { z-index: 6; top: var(--top); left: 50%; transform: translateX(-50%); padding: 10px 18px; border-radius: 12px; background: #132c45f2; color: white; box-shadow: 0 4px 18px #1233; text-align:center; pointer-events:none }
+#quality { padding:6px 8px; border:1px solid #cddae5; font-size:12px; color:#365772 }
+#loading-options { z-index:7; top:calc(var(--top) + 54px); left:50%; transform:translateX(-50%); padding:5px; border-radius:12px }
+#loading-options button { font-size:13px; padding:6px 9px }
+#retry-stage { color:#ad0b26; background:#fff1f3 }
+#model-loading::before { content:""; display:inline-block; width:11px; height:11px; border:2px solid #ffffff55; border-top-color:white; margin-right:9px; vertical-align:-2px; border-radius:50%; animation:spin 1s linear infinite }
+@keyframes spin { to {transform:rotate(360deg)} }
+body > #archives { inset: 0 0 0 auto; margin:0; border:0; padding:0; width:min(1100px,72vw); max-width:100vw; height:100dvh; max-height:100dvh; background:#f4f6fa; box-shadow:-8px 0 36px #15253640 }
+#archives::backdrop { background:#0b172d38 }
+#archives iframe { display:block; border:0; width:100%; height:calc(100% - 48px) }
+.archive-bar { display:flex; align-items:center; justify-content:space-between; height:48px; padding:0 16px; background:#152f47; color:white }
+#restore-scene { color:white; background:#ffffff1a; border-radius:7px; padding:6px 10px }
+#restore-scene:hover { background:#ffffff35 }
+@media(max-width:900px) { body > #archives { width:96vw } }
 
 /* Summary, legend and renderer diagnostics */
 body > #kpis { z-index: 4; top: var(--top); left: var(--edge); padding: 10px 14px; min-width: 196px }
 #kpis .line { min-height: 32px }
+.huel-switch, .huel-sim, .huel-flag { border-radius:8px; background:#fff2d6; color:#864000; font-size:12px }
+.huel-switch { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px; padding:5px 5px 5px 9px }
+.huel-switch button { color:#803e07; box-shadow:none; padding:5px 8px; background:white; border:1px solid #f5ce97; font-weight:600; border-radius:6px }
+#kpis .huel-switch button:is(:hover,:focus-visible) { color:#843c02; background:#fffbec; border-color:#c9802f }
+#kpis .huel-switch button[aria-pressed=false] { color:#1b4766 }
+.huel-switch:has([aria-pressed=false]) { background:#e5eff8; color:#1b4766 }
+.huel-switch [aria-pressed=false] { border-color:#ccdeec }
+.huel-flag { display:inline-block; margin-left:10px; padding:2px 7px; vertical-align:middle }
+.huel-source { font-size:13px; line-height:1.65; color:#214b64; background:#ebf5fa }
+.huel-source a { color:#075e92; font-size:12px; text-underline-offset:3px }
+.huel-sim { padding:8px 10px }
+.huel-alias { display:block; text-align:left }
+#kpis .huel-switch + .registry-entry { margin-bottom:0 }
+@media (max-height:690px) {
+  #kpis:has(.huel-switch) .line:not(.caption) { display: none }
+  #kpis:has(.huel-switch) .registry-entry { padding-block:6px }
+}
+#matches { max-height: min(62vh, 480px); overflow-y: auto }
+.registry-entry { display:block; margin:8px 0 4px; background:#c8102e; color:white; font-size:14px; font-weight:600; border-radius:9px; padding:10px 12px; text-align:center; text-decoration:none }
+.registry-entry:hover { background:#a6001b }
 #kpis .line > svg { color: var(--muted) }
 #kpis strong, #timeline strong { font-size: 17px; font-weight: 700 }
 .caption { font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 5px }
@@ -255,3 +289,40 @@ th { color: var(--muted); font-weight: 500 }
 .review button { background: white; color: #924100 }
 /* Compact attribution must follow the map's visibility when entering the sandbox. */
 #stage .maplibregl-ctrl-attrib.maplibregl-compact-show { visibility: inherit; padding-right: 28px }
+
+/* Keep the desktop dashboard operable in a narrow desktop side pane. */
+@media(max-width:730px){
+  body > header {gap:4px 6px;padding-inline:8px}
+  body > header h1 {font-size:0;gap:0}
+  body > header .knot {width:28px;height:28px}
+  .account a i {display:flex}
+  .account a {padding:4px 5px}
+  #kpis {max-width:calc(100vw - 162px)}
+  #kpis strong {font-size:14px}
+  #controls,body:has(#drawer.open) #controls {bottom:12px;left:50%}
+  #camera {max-width:calc(100vw - 14px);overflow:auto}
+  #camera button {white-space:nowrap}
+  #legend {bottom:167px;width:125px}
+  #legend button {padding:3px}
+  #legend > small {display:none}
+  #drawer.open {z-index:5}
+  body > #model-loading {width:max-content;max-width:94vw;padding:9px 13px;font-size:13px}
+  #loading-options {white-space:nowrap}
+}
+@media(max-width:500px){
+  :root {--edge:7px;--top:132px}
+  body > header {padding-block:4px;gap:2px 5px}
+  .account {width:100%;justify-content:space-between}
+  #ask-slot #ask-campus {padding:0 8px;width:auto}
+  #ask-slot #ask-campus span {display:inline}
+  body > #kpis {padding:7px;min-width:0;width:calc(100vw - 158px);font-size:12px}
+  #kpis .line {min-height:25px}
+  #kpis .line:not(.caption):has(svg):nth-child(2),#kpis .line:not(.caption):has(svg):nth-child(3){display:none}
+  #kpis .registry-entry {font-size:13px;padding:6px}
+  #drawer:not(.open) button {padding:9px}
+  .track {width:48vw}
+  #timeline {gap:4px;padding-right:9px}
+  #timeline strong {font-size:12px}
+  .huel-switch {flex-wrap:wrap}
+  .pill button {padding-inline:7px}
+}

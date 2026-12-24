@@ -1,5 +1,4 @@
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const months = ['2026-10', '2026-11', '2026-12'] as const;
@@ -23,6 +22,7 @@ interface BuildingSource {
   levels: number | null;
   height_m: number | null;
   height_source: string;
+  reference?: { label?: string; alias?: string; levels?: number; area?: string; history?: string };
   g07_slice_authorized?: boolean;
   g07_disabled_reason?: string;
   demo_seed_2026_11?: Partial<Record<Medium, FormalState | 'available'>>;
@@ -59,19 +59,8 @@ function readJson<T>(file: string): T {
   return JSON.parse(readFileSync(file, 'utf8')) as T;
 }
 
-// No supported reporting month in this workbook. Read once at startup and
-// keep the reference batch separate from both monthly ledgers and acceptance.
-function equipmentSamples(root: string) {
-  const path = join(root, 'private/ledger-imports/脱敏数据-校园台账12.23.xlsx');
-  if (!existsSync(path)) return [];
-  const venv = join(root, 'tools/blender-pipeline/.venv/bin/python');
-  const json = execFileSync(existsSync(venv) ? venv : 'python3',
-    ['-I', join(root, 'tools/ledger/read_equipment.py'), path], { encoding: 'utf8', timeout: 5000 });
-  return JSON.parse(json) as { school: string; campus: string; counts: number[] }[];
-}
-
 export function loadCatalog(repoRoot: string) {
-  const samples = equipmentSamples(repoRoot);
+  const directory = readJson<{schools: {code: string; name: string; base: string; places: {name: string; address: string}[]}[]}>(join(repoRoot, 'data/registry/schools.json')).schools;
   const spatialRoot = join(repoRoot, 'data/spatial');
   const blueprint = readJson<Blueprint>(join(spatialRoot, 'spatial_blueprint.json'));
   const demo = readJson<{ site_id: string; buildings: BuildingSource[]; zones: Zone[]; compliance_banner: string }>(
@@ -85,6 +74,12 @@ export function loadCatalog(repoRoot: string) {
     } else if (siteId === 'site-henau-longzihu' || siteId === 'site-huel-zhengdong') {
       const layout = readJson<{ buildings: BuildingSource[] }>(join(repoRoot, site.dataset_path));
       buildings = layout.buildings;
+      if (siteId === 'site-huel-zhengdong') {
+        const reference = readJson<{campus:string; buildings:Record<string, BuildingSource['reference']>}>(
+          join(repoRoot, 'data/registry/huel-public.json'));
+        if (reference.campus !== 'campus-huel-zhengdong') throw Error('河财资料校区不匹配');
+        buildings = buildings.map(b => ({...b, reference: reference.buildings[b.building_id]}));
+      }
     }
     const ids = new Set(buildings.map(building => building.building_id));
     if (ids.size !== buildings.length || site.buildings.length !== buildings.length ||
@@ -104,7 +99,7 @@ export function loadCatalog(repoRoot: string) {
         zone.service_buildings.some(id => !buildings.some(building => building.building_id === id)))) {
       throw new Error(`Stage 0 demo service scope disagrees for ${record.campus_id}`);
     }
-    const serviceIds = new Set(zone?.service_buildings ?? buildings.map(building => building.building_id));
+    const serviceIds = new Set(zone?.service_buildings ?? []);
     return [record.campus_id, {
       campusId: record.campus_id,
       campusName: record.name,
@@ -119,15 +114,12 @@ export function loadCatalog(repoRoot: string) {
       buildings: [...buildings].sort((a, b) => a.building_id.localeCompare(b.building_id)),
       serviceIds,
       demoEquipment: zone?.equipment_note,
-      referenceCounts: record.is_isolated_demo ? undefined : samples.find(row =>
-        row.school === school.name && row.campus === school.name + record.name)?.counts,
       sceneVersion: grounds.has(record.site_id) ? blueprint.schema_version : null,
     }] as const;
   }));
 
   return {
-    campuses,
-    sampleCount: samples.length,
+    campuses, directory,
     candidateSummary: blueprint.candidate_ledger_summary,
     demoBanner: demo.compliance_banner,
     generatedAt: blueprint.generated_at,

@@ -1,5 +1,9 @@
 import 'maplibre-gl/dist/maplibre-gl.css'
 import './style.css'
+import { mountAssistant } from '../../assistant/panel'
+import { fromSite, sites, type Action } from '../../assistant/query'
+import { archiveUrl, mapAction } from '../../assistant/navigation'
+import { HUEL, withPreview } from '../../huel'
 import { Campus3DEngine, floorPlan, type CameraAngle, type CoverageState, type FloorSliceState,
   type OcclusionMode, type SemanticLayerMode, type SpatialBlueprint } from '@ucan/engine'
 import type { Map as LibreMap } from 'maplibre-gl'
@@ -14,18 +18,96 @@ const panel = el('drawer')
 const candidates = el('candidates')
 const results = el('matches')
 const blueprintUrl = '/data/spatial/spatial_blueprint.json'
+const compact = new URLSearchParams(location.search).get('quality')!=='detail'
 const engine = new Campus3DEngine(el('stage'), {
-  blueprintUrl, styleUrl: '/map/style.daylight.json', initialMode: 'city',
+  compact, blueprintUrl, styleUrl: '/map/style.daylight.json', initialMode: 'city',
 })
 const s: State = {
-  mode: 'city', siteId: '', campusId: '', buildingId: null, layer: 'original', occlusion: 'none',
+  huelPreview: true, mode: 'city', siteId: '', campusId: '', buildingId: null, layer: 'original', occlusion: 'none',
   floorSlice: {exploded:false}, filter: null, account: 'emp_east', month: current, playing: false, tab: null, editing: false,
 }
 let data: Snapshot | undefined
+let helper:ReturnType<typeof mountAssistant>|undefined
+let agentIds:Set<string>|null=null
 let generation = 0
 let latest = Promise.resolve()
 let toastTimer: number, playTimer: number
 let writing = false
+const modelLoading = el('model-loading')
+const archives = el<HTMLDialogElement>('archives')
+const frame = archives.querySelector('iframe')!
+const siteNames: Record<string,string> = { 'site-henau-longzihu':'河农龙子湖', 'site-huel-zhengdong':'河财郑东' }
+let pendingSite = ''
+let loadWatch:number
+const fallback = el('loading-options')
+function changeQuality(){
+  const url=new URL(location.href)
+  if(pendingSite)url.searchParams.set('site',pendingSite)
+  if(compact)url.searchParams.set('quality','detail')
+  else url.searchParams.delete('quality')
+  location.assign(url.href)
+}
+const qualityButton=el<HTMLButtonElement>('quality')
+qualityButton.textContent=compact?'流畅':'精细'
+qualityButton.title=compact?'当前为流畅三维，点击切换到精细三维并重新加载':'当前为精细三维，点击切回流畅模式并重新加载'
+qualityButton.onclick=changeQuality
+el('retry-stage').onclick=()=>{if(!compact)changeQuality();else location.reload()}
+el('cancel-stage').onclick=()=>void enterCity().catch(report)
+let navigationId = 0
+function pendingModel(id: string, drawing = false) {
+  clearTimeout(loadWatch)
+  fallback.hidden=true
+  pendingSite=id
+  helper?.sync()
+  if (siteNames[id]) loadWatch=window.setTimeout(()=>{
+    if(pendingSite===id){
+      fallback.hidden=false
+      modelLoading.textContent=siteNames[id]+' · 加载较慢，仍可用问看台查数'
+    }
+  },drawing?6500:12500)
+  modelLoading.hidden = !siteNames[id]
+  modelLoading.textContent = siteNames[id] ? siteNames[id]+(drawing?' · 正在绘制楼栋…':' · 正在加载三维楼栋…') : ''
+}
+function updateAddress(site: string) {
+  const url = new URL(location.href)
+  url.searchParams.set('site',siteNames[site]?site:'city')
+  for(const key of ['building','ask','ids','show','layer','month','preview','gap'])url.searchParams.delete(key)
+  history.replaceState(null,'',url)
+}
+function openArchive(path: string) {
+  const dest=new URL(path,location.origin)
+  dest.searchParams.set('demo',s.account)
+  frame.src=dest.href
+  archives.showModal()
+}
+el('restore-scene').onclick = ()=>archives.close()
+archives.addEventListener('close',()=>{frame.src='about:blank';void refresh().catch(report)})
+archives.addEventListener('click',e=>{if(e.target===archives)archives.close()})
+document.addEventListener('click',event=>{
+  const link=(event.target as Element).closest<HTMLAnchorElement>('a.registry-entry')
+  if(link&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey){event.preventDefault();openArchive(link.href)}
+})
+window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==frame.contentWindow||!archives.open||e.data?.type!=='campus-3d')return
+  const site=e.data.site
+  archives.close()
+  const action=typeof e.data.scene==='string'?mapAction(new URLSearchParams(e.data.scene)):undefined
+  if(action&&site===sites[action.scope!].id)void runAssistant(action).catch(report)
+  else if(site==='city')void enterCity().catch(report)
+  else if(Object.hasOwn(siteNames,site)) {
+    const ready = site===s.siteId ? latest : enterSite(site,site.replace('site-','campus-'))
+    void ready.then(()=>focusFromArchive(e.data.building)).catch(report)
+  }
+})
+engine.on('siteLoading',({siteId,phase})=>{
+  if(siteId===pendingSite)modelLoading.textContent=siteNames[siteId]+' · '+phase+'…'
+})
+engine.on('siteVisible',event=>{if(event.siteId===pendingSite)pendingModel('')})
+engine.on('siteInterrupted',({siteId})=>{
+  pendingModel(siteId)
+  modelLoading.textContent='三维渲染中断，正在恢复模型…'
+})
+
 
 document.querySelectorAll<HTMLElement>('[data-icon]').forEach(i => i.innerHTML = icon(i.dataset.icon!))
 for (const [id, name] of Object.entries(accounts)) user.add(new Option(name, id))
@@ -47,9 +129,18 @@ function renderDrawer() {
   panel.hidden = !data?.ledger
   panel.classList.toggle('open', !!s.tab)
   panel.innerHTML = data ? drawer(s,data) : ''
+  if (agentIds && data?.ledger) {
+    const clear=document.createElement('button')
+    clear.textContent='助手筛选 · '+agentIds.size+' 项　×'
+    clear.className='agent-selection'
+    clear.dataset.action='clear-agent'
+    panel.querySelector('.tabs')?.after(clear)
+    if(!s.tab)panel.append(clear)
+  }
   if (s.tab === 'list' && data?.ledger) filterBuildings()
 }
 function render() {
+  helper?.sync()
   month.value = s.month
   user.value = s.account
   document.querySelectorAll<HTMLElement>('[data-mode]').forEach(node => {
@@ -73,6 +164,11 @@ function refresh() {
   panel.inert = true
   const task = load(s.account,s.month,medium(s),s.mode==='isolated_sandbox',s.campusId).then(next => {
     if (token !== generation) return
+    if (next.ledger && s.campusId===HUEL) {
+      const view = withPreview(next.ledger,next.rows,s.month,medium(s),s.huelPreview)
+      next.ledger = view.campus
+      next.rows = view.rows
+    }
     data = next
     const selected = next.rows.find(b=>b.buildingId===s.buildingId)
     if (s.floorSlice.exploded && s.buildingId && (!selected || !floorPlan(selected))) {
@@ -112,16 +208,23 @@ function prepareCity() {
   s.mode = 'city'
   s.siteId = s.campusId = ''
   s.filter = null
+  agentIds=null
   engine.setLegendFilter(null)
   data = undefined
   ++generation
   render()
 }
 async function enterCity() {
+  ++navigationId
+  pendingModel('')
+  el('stage').removeAttribute('aria-busy')
+  updateAddress('city')
   prepareCity()
   await Promise.all([engine.flyToCity(), refresh()])
 }
 engine.on('siteReady', event => {
+  if(event.siteId===pendingSite)pendingModel(event.siteId,true)
+  updateAddress(event.siteId)
   pause()
   if (s.siteId !== event.siteId) resetSelection()
   s.mode = event.mode
@@ -129,6 +232,7 @@ engine.on('siteReady', event => {
   s.campusId = event.campusId
   if (months.includes(event.month)) s.month = event.month
   s.filter = null
+  agentIds=null
   engine.setLegendFilter(null)
   engine.applyBuildingStates({})
   data = undefined
@@ -136,26 +240,35 @@ engine.on('siteReady', event => {
   void refresh().catch(report)
 })
 engine.on('campusClick', pin => {
-  if (!pin.available) toast(pin.name+' · 当前仅支持地图定位')
+  if (pin.available) pendingModel(pin.siteId)
+  else toast(pin.name+' · 当前仅支持地图定位')
 })
-engine.on('error', report)
+engine.on('error', error=>{pendingModel('');report(error)})
 
 async function navigate(site: string, id: string, m: string) {
+  if (site===pendingSite && site!==s.siteId && el('stage').getAttribute('aria-busy')==='true') return
+  const token=++navigationId
   pause()
   if (site !== s.siteId) {
     prepareCity()
+    if (siteNames[site]) updateAddress(site)
     el('ribbon').hidden = site !== 'site-demo-isolated'
-    toast('正在加载三维校址…')
+    pendingModel(site)
+    el('stage').setAttribute('aria-busy','true')
   }
   try {
     if (site === s.siteId) await engine.switchColocatedCampus(id,m)
     else if (site === 'site-demo-isolated') await engine.enterIsolatedDemo(id,m)
     else await engine.enterSite(site,id,m)
   } catch (error) {
+    if (token!==navigationId) return
+    pendingModel('')
+    el('stage').removeAttribute('aria-busy')
     await enterCity()
     throw error
   }
-  if (el('toast').textContent === '正在加载三维校址…') el('toast').hidden = true
+  if (token!==navigationId) return
+  el('stage').removeAttribute('aria-busy')
   await latest
 }
 function enterSite(siteId='site-henau-longzihu', campusId='campus-henau-longzihu', m=s.month) {
@@ -180,6 +293,14 @@ engine.on('buildingSelect', ({buildingId}) => {
   }
   render()
 })
+async function focusFromArchive(id: unknown) {
+  if (typeof id!=='string' || s.campusId!==HUEL || !data?.rows.some(b=>b.buildingId===id)) return
+  s.filter = null
+  agentIds=null
+  engine.setLegendFilter(null)
+  render()
+  await selectBuilding(id)
+}
 async function selectBuilding(id: string, angle: CameraAngle='auto', orbit=false) {
   await latest
   if (!data?.rows.some(b => b.buildingId === id)) throw new Error('当前校区未找到楼栋')
@@ -215,12 +336,14 @@ async function setFloorSlice(id: string, value: boolean | FloorSliceState, floor
 function setLayer(layer: SemanticLayerMode) {
   s.layer = layer
   s.filter = null
+  agentIds=null
   engine.setLegendFilter(null)
   engine.setSemanticLayer(layer)
   return refresh()
 }
 function setAccount(account: string) {
   if (!Object.hasOwn(accounts,account)) throw new Error('未知账号')
+  clearAgent()
   s.account = account
   data = undefined
   engine.applyBuildingStates({})
@@ -230,6 +353,7 @@ function setAccount(account: string) {
 function setMonth(value: string, playback=false) {
   if (!months.includes(value)) throw new Error('月份超出范围')
   if (!playback) pause()
+  clearAgent()
   s.month = value
   engine.setTimelineMonth(value)
   return refresh()
@@ -272,6 +396,7 @@ async function goTo(c: Campus) {
   closeSearch()
   query.value = ''
   query.blur()
+  if (c.siteId === 'archive') return openArchive('/registry.html?school='+encodeURIComponent(c.campusId.slice(8)))
   if (c.siteId === 'site-henau-longzihu' || c.siteId === 'site-huel-zhengdong') return enterSite(c.siteId,c.campusId)
   // These calibrated points have no Stage 1 GLB. Keep the engine in city
   // mode and move only its MapLibre camera, never request a nonexistent model.
@@ -294,7 +419,7 @@ function dismiss(target?: Element) {
 }
 document.addEventListener('pointerdown', event => dismiss(event.target as Element))
 document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return
+  if (event.key !== 'Escape' || archives.open || document.body.classList.contains('ai-open')) return
   event.preventDefault()
   const popup = !results.hidden || !candidates.hidden || el('reviews')?.hidden === false
   dismiss()
@@ -316,6 +441,7 @@ function filterBuildings() {
   const term = el<HTMLInputElement>('building-search').value.trim().toLowerCase()
   const buttons = panel.querySelectorAll<HTMLElement>('[data-query]')
   buttons.forEach(b=> b.hidden = !b.dataset.query!.toLowerCase().includes(term)
+    || !!agentIds && !agentIds.has(b.dataset.building!)
     || !!s.filter && b.dataset.coverage !== s.filter)
   el('empty').hidden = Array.from(buttons).some(b=>!b.hidden)
 }
@@ -341,7 +467,7 @@ function buildingPath() {
 const period = () => ({month:s.month,medium:medium(s)})
 async function submit(form: HTMLFormElement) {
   const c = data?.ledger
-  if (!c || locked(s)) return
+  if (!c || locked(s) || c.simulatedLedger) return
   const input = Object.fromEntries(new FormData(form))
   if (form.id==='fields' && s.editing && c.canEditFields) {
     const changes: Record<string,number> = {}
@@ -354,7 +480,7 @@ async function submit(form: HTMLFormElement) {
     },'台账已保存','PATCH')
   }
   const b = data?.rows.find(row=>row.buildingId===s.buildingId)
-  if (!b || b.coverage==='out_of_scope') return
+  if (!b || b.simulatedCoverage || b.coverage==='out_of_scope') return
   if (form.dataset.suggestion && c.canPublishAcceptance && c.isIsolatedDemo) {
     const item = b.suggestions.find(row=>row.id===form.dataset.suggestion)
     if (!item) return
@@ -393,16 +519,27 @@ async function click(button: HTMLButtonElement) {
   if (d.occ) return setOcclusion(s.occlusion===d.occ?'none':d.occ as OcclusionMode)
   if (d.month) return setMonth(d.month)
   if (d.filter && data) {
+    clearAgent()
     s.filter = s.filter === d.filter ? null : d.filter as CoverageState
     engine.setLegendFilter(s.filter ? [s.filter] : null)
     el('legend').innerHTML = legend(s,data)
-    if (s.tab === 'list') filterBuildings()
+    renderDrawer()
     return
   }
   if (d.building) return selectBuilding(d.building)
   if (d.angle) return selectBuilding(s.buildingId!,d.angle as CameraAngle,d.angle==='auto')
   if (d.floor) return setFloorSlice(s.buildingId!,true,s.floorSlice.activeFloorId===d.floor ? null : d.floor)
   switch (d.action) {
+    case 'clear-agent': clearAgent();renderDrawer();return
+    case 'huel-toggle':
+      clearAgent()
+      if (s.campusId!==HUEL) return
+      pause()
+      s.huelPreview = !s.huelPreview
+      s.filter = null
+      engine.setLegendFilter(null)
+      candidates.hidden = true
+      return refresh()
     case 'reviews':
       el('reviews').hidden = !el('reviews').hidden
       button.setAttribute('aria-expanded',String(!el('reviews').hidden))
@@ -410,7 +547,7 @@ async function click(button: HTMLButtonElement) {
     case 'play': return play()
     case 'top': return engine.setTopDownView()
     case 'north': return engine.setNorthUp()
-    case 'reset': return engine.resetView()
+    case 'reset': clearAgent();renderDrawer();return engine.resetView()
     case 'slice': return setFloorSlice(s.buildingId!, !s.floorSlice.exploded)
     case 'collapse': s.tab = null; s.editing = false; renderDrawer(); break
     case 'edit': s.editing = !s.editing; renderDrawer(); break
@@ -435,8 +572,60 @@ if (new URLSearchParams(location.search).get('debug') === '1') {
     bar.textContent = `${state} | DrawCalls ${d.drawCalls} | Tris ${d.triangles.toLocaleString('en-US')} | Tier ${d.deviceTier}`
   })
 }
+function clearAgent(){
+  if(!agentIds)return
+  agentIds=null
+  engine.setLegendFilter(null)
+}
+async function runAssistant(a:Action){
+  if(writing||s.editing)throw new Error('请先完成或取消正在编辑的表单。')
+  pause()
+  dismiss()
+  if(a.kind==='archive'||a.kind==='proposal'){openArchive(archiveUrl(a));return}
+  if(a.kind==='city')return enterCity()
+  if(!a.scope)return
+  const id=sites[a.scope].id,m=a.month||s.month
+  if(a.scope==='huel')s.huelPreview=a.preview!==false
+  if(s.siteId!==id){
+    if(pendingSite===id&&el('stage').getAttribute('aria-busy')==='true'){
+      const start=Date.now()
+      while(pendingSite===id&&s.siteId!==id&&Date.now()-start<12000)await new Promise(r=>setTimeout(r,150))
+    }else await enterSite(id,id.replace('site-','campus-'),m)
+  }
+  if(s.siteId!==id)throw new Error('校区尚未就绪，请在楼栋加载后重试。')
+  if(s.month!==m)await setMonth(m)
+  if(s.buildingId)engine.resetView()
+  await setLayer(a.layer||'wifi')
+  if(s.siteId!==id||!data?.ledger||s.month!==m)return
+  if(a.building)return selectBuilding(a.building)
+  const ids=a.filter==='gap'?data.rows.filter(b=>['partial','uncovered'].includes(b.coverage)).map(b=>b.buildingId):a.ids
+  if(ids?.length){
+    agentIds=new Set(data.rows.filter(b=>ids.includes(b.buildingId)).map(b=>b.buildingId))
+    engine.setLegendFilter(null,[...agentIds])
+  }
+  s.tab=a.show||null
+  render()
+}
+helper=mountAssistant({
+  context:()=>({scope:fromSite(pendingSite||s.siteId),account:s.account,month:s.month,medium:s.layer,
+    buildingId:s.buildingId,buildingName:data?.rows.find(b=>b.buildingId===s.buildingId)?.name,preview:s.huelPreview,page:'map'}),
+  run:runAssistant
+})
 engine.setTimelineMonth(s.month)
-void refresh().catch(report)
+const initialParams=new URLSearchParams(location.search)
+if(initialParams.get('assistant')==='1')helper.open()
+const requestedSite = initialParams.get('site') ?? (initialParams.has('debug') ? 'city' : 'site-huel-zhengdong')
+if (requestedSite==='site-henau-longzihu' || requestedSite==='site-huel-zhengdong') {
+  pendingModel(requestedSite)
+  const requestedBuilding = new URLSearchParams(location.search).get('building')
+  const requestedAction=mapAction(new URLSearchParams(location.search))
+  void engine.ready.then(async()=>{
+    if(navigationId!==0)return
+    await enterSite(requestedSite,requestedSite.replace('site-','campus-'))
+    if(requestedAction)await runAssistant(requestedAction)
+    else await focusFromArchive(requestedBuilding)
+  }).catch(report)
+} else void refresh().catch(report)
 Object.assign(window,{__UCAN_APP__:{
   engine, enterCity, enterSite, enterDemo, selectBuilding, setLayer, setOcclusion, setFloorSlice, setMonth, setAccount,
   getState: () => structuredClone({...s,medium:medium(s),...data}),

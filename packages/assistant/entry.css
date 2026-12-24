@@ -1,0 +1,20 @@
+#ask-slot {display:inline-flex;flex:none;align-items:center}
+#ask-slot #ask-campus {display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;height:34px;border:1px solid #284660;border-radius:18px;white-space:nowrap;background:#162f47;color:white;font-size:14px;line-height:1;font-weight:600;cursor:pointer;box-shadow:0 2px 4px #00254d16}
+#ask-slot #ask-campus svg {color:#91e5d8;width:18px;height:18px}
+#ask-slot #ask-campus:hover,#ask-slot #ask-campus[aria-expanded=true] {background:#125960;border-color:#125960;color:white}
+body.ai-open #drawer {visibility:hidden}
+body:has(#campus-agent.guiding) #drawer.open {max-height:calc(100dvh - var(--top) - 157px)}
+body.ai-open #controls {max-width:calc(100vw - 435px)}
+#drawer button.agent-selection {margin:6px auto 0;background:#e4f5f2;color:#14605a}
+#header .top-bar:has(#ask-slot) {grid-template-columns:28px minmax(0,1fr) auto auto auto}
+@media(max-width:1300px){
+ #ask-slot #ask-campus {font-size:13px;padding:0 9px;gap:3px}
+}
+@media(max-width:1150px) and (min-width:1031px),(max-width:570px){
+ #ask-slot #ask-campus {height:32px;width:32px;padding:0}
+ #ask-slot #ask-campus span {display:none}
+}
+#header #ask-slot #ask-campus {height:31px;width:31px;padding:0}
+@media(min-width:405px){#header #ask-slot #ask-campus {width:auto;padding:0 8px} #header #ask-slot #ask-campus span{display:inline!important}}
+#header #ask-slot #ask-campus span {display:none}
+@media(max-width:800px){body.ai-open #controls {max-width:100%}}

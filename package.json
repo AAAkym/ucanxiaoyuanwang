@@ -13,7 +13,10 @@
     "verify:stage1": "node tools/verify/stage1_verify.mjs"
   },
   "devDependencies": {
+    "@mapbox/vector-tile": "2.0.5",
+    "pbf": "4.0.2",
     "playwright-core": "^1.52.0",
+    "pmtiles": "4.3.0",
     "typescript": "^5.8.2",
     "vite": "^6.2.2"
   }

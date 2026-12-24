@@ -1,0 +1,151 @@
+{
+ "campus": "campus-huel-zhengdong",
+ "sha256": "4fa9672aedee91dd1d53de3ba70a210d4739acd806d2727fc152267ef505e1a5",
+ "source": "https://pdsbfx.zfcg.henan.gov.cn/henan/content?channelCode=H600102&infoId=1924473",
+ "attachment": "https://pdsbfx.zfcg.henan.gov.cn/cmsweb81e27e/henan/rootfiles/2026/02/13/a5a597746b7c431faa908cce582c8c3a.docx",
+ "contract": "https://zhecheng.zfcg.henan.gov.cn/cmsweb35rc67w/henan/rootfiles/2026/11/09/9c4dda1fbaee44d4b99371e60a5c56b9.pdf#page=7",
+ "history": "https://edu.dahe.cn/2020/01-14/579078.html",
+ "photos": "docs/huel-photo-landmarks.md",
+ "buildings": {
+  "huel-bldg-574058097": {
+   "area": "行政办公楼建筑面积 33318 ㎡"
+  },
+  "huel-bldg-574058098": {
+   "alias": "文韬楼",
+   "area": "1、2号教学楼合计 48738 ㎡"
+  },
+  "huel-bldg-574058100": {
+   "alias": "文锦楼",
+   "area": "1、2号教学楼合计 48738 ㎡"
+  },
+  "huel-bldg-574058101": {
+   "area": "综合实验楼建筑面积 28195.1 ㎡"
+  },
+  "huel-bldg-574058102": {
+   "area": "教学科研楼建筑面积 32824.3 ㎡"
+  },
+  "huel-bldg-574058103": {
+   "area": "图书馆建筑面积 47573.78 ㎡",
+   "levels": 12,
+   "history": "主馆地上 12 层，地下 1 层，见大河网历史报道。"
+  },
+  "huel-bldg-574058104": {
+   "area": "一楼餐厅建筑面积 4100 ㎡，其中就餐区 2000 ㎡"
+  },
+  "huel-bldg-574058105": {
+   "label": "静苑1号楼",
+   "levels": 6,
+   "area": "静苑1–6号楼合计 66157.4 ㎡"
+  },
+  "huel-bldg-574058106": {
+   "label": "静苑4号楼",
+   "levels": 6,
+   "area": "静苑1–6号楼合计 66157.4 ㎡"
+  },
+  "huel-bldg-574058107": {
+   "label": "静苑2号楼",
+   "levels": 6,
+   "area": "静苑1–6号楼合计 66157.4 ㎡"
+  },
+  "huel-bldg-574058108": {
+   "label": "静苑3号楼",
+   "levels": 6,
+   "area": "静苑1–6号楼合计 66157.4 ㎡"
+  },
+  "huel-bldg-574058109": {
+   "label": "静苑6号楼",
+   "levels": 6,
+   "area": "静苑1–6号楼合计 66157.4 ㎡"
+  },
+  "huel-bldg-574058111": {
+   "label": "静苑5号楼",
+   "levels": 6,
+   "area": "静苑1–6号楼合计 66157.4 ㎡"
+  },
+  "huel-bldg-574058113": {
+   "label": "雅苑7号楼",
+   "levels": 6,
+   "area": "雅苑1–8号楼合计 65166.5 ㎡"
+  },
+  "huel-bldg-574058114": {
+   "label": "雅苑8号楼",
+   "levels": 6,
+   "area": "雅苑1–8号楼合计 65166.5 ㎡"
+  },
+  "huel-bldg-574058115": {
+   "label": "雅苑5号楼",
+   "levels": 6,
+   "area": "雅苑1–8号楼合计 65166.5 ㎡"
+  },
+  "huel-bldg-574058116": {
+   "label": "雅苑6号楼",
+   "levels": 6,
+   "area": "雅苑1–8号楼合计 65166.5 ㎡"
+  },
+  "huel-bldg-574058117": {
+   "label": "雅苑3号楼",
+   "levels": 6,
+   "area": "雅苑1–8号楼合计 65166.5 ㎡"
+  },
+  "huel-bldg-574058118": {
+   "label": "雅苑2号楼",
+   "levels": 6,
+   "area": "雅苑1–8号楼合计 65166.5 ㎡"
+  },
+  "huel-bldg-574058119": {
+   "label": "雅苑4号楼",
+   "levels": 6,
+   "area": "雅苑1–8号楼合计 65166.5 ㎡"
+  },
+  "huel-bldg-574058120": {
+   "label": "雅苑1号楼",
+   "levels": 6,
+   "area": "雅苑1–8号楼合计 65166.5 ㎡"
+  },
+  "huel-bldg-574058122": {
+   "label": "馨苑1号楼",
+   "levels": 6,
+   "area": "馨苑1–3号楼合计 23952.4 ㎡"
+  },
+  "huel-bldg-574058123": {
+   "label": "馨苑2号楼",
+   "levels": 6,
+   "area": "馨苑1–3号楼合计 23952.4 ㎡"
+  },
+  "huel-bldg-574058124": {
+   "label": "馨苑3号楼",
+   "levels": 6,
+   "area": "馨苑1–3号楼合计 23952.4 ㎡"
+  },
+  "huel-bldg-574058125": {
+   "area": "一楼餐厅建筑面积 5000 ㎡，其中就餐区 2500 ㎡"
+  },
+  "huel-bldg-574058132": {
+   "area": "校医院建筑面积 5387.37 ㎡"
+  },
+  "huel-bldg-574058133": {
+   "label": "怡苑1号楼",
+   "levels": 11,
+   "area": "该楼建筑面积 14679 ㎡"
+  },
+  "huel-bldg-574058134": {
+   "label": "怡苑2号楼",
+   "levels": 11,
+   "area": "该楼建筑面积 14679 ㎡"
+  },
+  "huel-bldg-574058135": {
+   "label": "怡苑3号楼",
+   "levels": 11,
+   "area": "该楼建筑面积 14679 ㎡"
+  },
+  "huel-bldg-574058155": {
+   "label": "怡苑4号楼",
+   "levels": 11,
+   "area": "该楼建筑面积 16017.3 ㎡"
+  },
+  "huel-bldg-east-s": {
+   "alias": "建树楼",
+   "area": "建树楼建筑面积 15508 ㎡"
+  }
+ }
+}

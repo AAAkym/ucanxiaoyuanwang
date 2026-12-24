@@ -1,5 +1,5 @@
 import { currentMonth, media, type Campus, type Catalog, type Medium } from './catalog.js';
-import { coverageKey, emptyLedger, equipmentKeys, equipmentLabels, latestLedger, ledgerView, missingBasis, sourceComplete, type State } from './store.js';
+import { coverageKey, emptyLedger, latestLedger, ledgerView, missingBasis, sourceComplete, type State } from './store.js';
 
 export const accounts = [
   { id: 'emp_east', name: '一线网格员 · 张明', role: 'staff', authorizedCampuses: ['east-demo', 'campus-henau-longzihu'] },
@@ -23,21 +23,22 @@ export function buildingView(
   const authorized = inScope && account !== undefined && canAccess(account, campus.campusId);
   const key = coverageKey(campus.campusId, buildingId, month, medium);
   const acceptance = inScope ? state.formal[key] : undefined;
-  const coverage = inScope ? acceptance?.state ?? 'unknown' : 'out_of_scope';
+  const coverage = inScope ? acceptance?.state ?? 'unknown' : campus.isIsolatedDemo ? 'out_of_scope' : 'unknown';
   const suggestions = authorized ? state.suggestions.filter(item => item.campusId === campus.campusId &&
     item.buildingId === buildingId && item.month === month && item.medium === medium) : [];
   const active = suggestions.find(item => item.status !== 'closed' && item.status !== 'verified_by_acceptance');
   const complete = sourceComplete(campus, month, medium);
   const nextAction = coverage !== 'unknown' || !authorized ? null :
     active ? 'follow_acceptance' : complete ? 'check_with_owner' : 'check_source_batch';
-  const g07SliceAuthorized = inScope && building.g07_slice_authorized === true;
+  const g07SliceAuthorized = (inScope || !campus.isIsolatedDemo) && building.g07_slice_authorized === true;
 
   return {
     buildingId, name: building.name, category: building.category,
-    levels: building.levels ?? null, heightM: building.height_m ?? null, heightSource: building.height_source,
+    ...(building.reference && {reference: building.reference, modelLevels: building.levels}),
+    levels: building.reference?.levels ?? building.levels ?? null, heightM: building.height_m ?? null, heightSource: building.height_source,
     coverage, sourceComplete: inScope && complete, version: acceptance?.version ?? 0,
     acceptanceId: acceptance?.id ?? null, acceptanceDate: acceptance?.date ?? null,
-    acceptanceBasis: acceptance?.basis ?? (coverage === 'unknown' ? missingBasis : null),
+    acceptanceBasis: acceptance?.basis ?? (!campus.isIsolatedDemo ? '待核 · 缺应服务清单及正式验收' : coverage === 'unknown' ? missingBasis : null),
     suggestions, hasSuggestion: active !== undefined, claimant: authorized ? state.claims[key]?.claimant ?? null : null,
     nextAction, g07SliceAuthorized,
     g07DisabledReason: g07SliceAuthorized ? null : building.g07_disabled_reason ?? '当前档案无该楼栋的授权分层图纸。',
@@ -75,27 +76,20 @@ export function campusSummary(catalog: Catalog, campus: Campus) {
 
 export function campusDetail(state: Readonly<State>, catalog: Catalog, campus: Campus, month: string, account: Account) {
   const authorized = canAccess(account, campus.campusId);
-  const editable = month === currentMonth;
+  const editable = campus.isIsolatedDemo && month === currentMonth;
   const historicalCorrection = account.role === 'admin' && month < currentMonth;
-  const visibleLedger = authorized || campus.isIsolatedDemo;
+  const visibleLedger = campus.isIsolatedDemo;
   const ledger = ledgerView(visibleLedger ? latestLedger(state, campus.campusId, month) : emptyLedger());
-  // Never propagate undated counts into historical months or an edit form.
-  const counts = authorized && !campus.isIsolatedDemo && month === currentMonth &&
-    !ledger.version ? campus.referenceCounts : undefined;
-  const equipmentSample = counts && equipmentKeys.map((key, i) => {
-    const planned = counts[i], installed = counts[i + equipmentKeys.length];
-    return { key, label: equipmentLabels[key], planned, installed, diff: installed - planned };
-  });
   const coverage = Object.fromEntries(media.map(medium => [medium, {
     ...summarize(state, campus, month, medium),
     sourceComplete: sourceComplete(campus, month, medium),
   }])) as Record<Medium, ReturnType<typeof summarize> & { sourceComplete: boolean }>;
 
   return {
-    ...campusSummary(catalog, campus), month, editable, ...ledger, equipmentSample, coverage,
+    ...campusSummary(catalog, campus), month, editable, ...ledger, coverage,
     sceneVersion: campus.sceneVersion,
-    canEditFields: authorized && (editable || historicalCorrection),
-    canSubmitSuggestion: authorized && editable && campus.serviceIds.size > 0,
-    canPublishAcceptance: account.role === 'admin' && (editable || historicalCorrection) && campus.serviceIds.size > 0,
+    canEditFields: campus.isIsolatedDemo && authorized && (editable || historicalCorrection),
+    canSubmitSuggestion: campus.isIsolatedDemo && authorized && editable && campus.serviceIds.size > 0,
+    canPublishAcceptance: campus.isIsolatedDemo && account.role === 'admin' && (editable || historicalCorrection) && campus.serviceIds.size > 0,
   };
 }

@@ -32,15 +32,18 @@ const seams: Record<string, number[]> = {
 interface Source {
   buildingId: string
   levels: number | null
+  modelLevels?: number | null
   heightM: number | null
   g07SliceAuthorized?: boolean
 }
 
-export function floorPlan({buildingId, levels, heightM, g07SliceAuthorized}: Source) {
+export function floorPlan({buildingId, levels, modelLevels, heightM, g07SliceAuthorized}: Source) {
   const custom = seams[buildingId]
   // Missing storey counts follow the same 3.6 m fallback as architecture.py.
   // Never write these illustrative counts back to the ledger or to G07.
-  const count = levels ?? custom?.length ?? Math.max(2,Math.round((heightM ?? 0)/3.6))
+  // Physical records can differ from the archived mesh. Keep controls in
+  // sync with the renderer, whose seams are based on the original model.
+  const count = modelLevels ?? levels ?? custom?.length ?? Math.max(2,Math.round((heightM ?? 0)/3.6))
   if (!g07SliceAuthorized && (!/^(huel|henau)-/.test(buildingId) || !heightM)) return null
   const cuts = custom ?? Array.from({length:count},(_,i)=>(i+1)*(heightM ?? 0)/count)
   const gate = cuts.length === 1
@@ -48,7 +51,9 @@ export function floorPlan({buildingId, levels, heightM, g07SliceAuthorized}: Sou
     id: buildingId + (i === cuts.length ? '-ROOF' : '-F'+(i+1)),
     label: i === cuts.length ? (gate ? '门顶' : '屋顶') : gate ? '门体' : (i+1)+'F',
   }))
-  const note = g07SliceAuthorized ? '仅有整栋口径，严禁自动推算单层信号' :
+  const note = modelLevels && levels && modelLevels!==levels
+    ? `按原模型展示 ${modelLevels} 层结构，公开资料为 ${levels} 层。网络状态仅到整栋。`
+    : g07SliceAuthorized ? '仅有整栋口径，严禁自动推算单层信号' :
     (gate ? '门体结构示意' : '楼层结构示意' + (levels ? '' : '（按模型估算 '+count+' 层）')) + ' · 覆盖数据仅到整栋'
   // Only the lower auditorium rises beside the stationary clock.
   const clock = buildingId === 'huel-bldg-central-ne'

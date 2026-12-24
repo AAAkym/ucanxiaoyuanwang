@@ -133,6 +133,7 @@ button:disabled { opacity: .6; cursor: wait; }
 }
 .desktop-link { padding-inline: 8px; color: var(--ink); text-decoration: none; }
 
+.registry-entry { color:#b8001a; line-height:23px; font-size:12px; text-decoration:none; font-weight:700; margin-left:auto; white-space:nowrap }
 .places { display: flex; gap: 5px; height: 23px; align-items: flex-start; }
 .places button {
   display: flex;
@@ -237,6 +238,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .heading-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .heading-main h1 { font-size: 18px; line-height: 1.22; }
 .heading-main p { margin-top: 3px; }
+.sim-label { vertical-align:middle; display:inline-block; color:#874303; background:#fff1d3; font-size:11px; padding:3px 6px; border-radius:5px; margin-left:6px }
 .heading-status { display: grid; justify-items: end; align-content: center; gap: 3px; white-space: nowrap; }
 .heading-status > span:first-child { color: var(--muted); font-size: 10px; }
 .compliance {
@@ -538,3 +540,5 @@ button:disabled { opacity: .6; cursor: wait; }
   }
   body::after { bottom: 9px; width: 110px; height: 4px; background: #111; }
 }
+
+.model-hint{position:fixed;z-index:12;top:115px;left:50%;transform:translateX(-50%);background:#15334ded;color:white;border-radius:12px;padding:8px 12px;font-size:13px;pointer-events:none;white-space:nowrap}

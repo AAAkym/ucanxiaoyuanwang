@@ -64,6 +64,7 @@ export class Materials {
     for (const family of new Set(Object.values(surfaces))) {
       if (family==='indoor_kiln_brick') continue
       this.assets.texture(family+'_albedo.webp',true)
+      if(this.assets.compact)continue
       this.assets.texture(family+'_normal.webp')
       this.assets.texture(family+'_orm.webp')
     }
@@ -112,19 +113,21 @@ export class Materials {
       const isGround = /^MAT_(GROUND_|EMBANKMENT_|SPORTS_|WATER_)/.test(name)
       const [mr, mg, mb, aoMed, mixStr] = surfaceStats[family]
       if (!m.map) m.map = this.assets.texture(family + '_albedo.webp', true)
-      if (!m.normalMap) m.normalMap = this.assets.texture(family + '_normal.webp')
-      m.normalScale.setScalar(isGround ? .36 : .42)
-      const orm = this.assets.texture(family + '_orm.webp')
-      // Preserve offline Cycles-baked aoMap (UV1) on T1 hero landmarks when present.
-      if (!hadBakedAO) {
-        m.aoMap = orm
-        m.aoMapIntensity = .68
-      } else {
-        m.aoMapIntensity = .84
+      if(!this.assets.compact){
+        if (!m.normalMap) m.normalMap = this.assets.texture(family + '_normal.webp')
+        m.normalScale.setScalar(isGround ? .36 : .42)
+        const orm = this.assets.texture(family + '_orm.webp')
+        // Preserve offline Cycles-baked aoMap (UV1) on T1 hero landmarks when present.
+        if (!hadBakedAO) {
+          m.aoMap = orm
+          m.aoMapIntensity = .68
+        } else {
+          m.aoMapIntensity = .84
+        }
+        m.roughnessMap = m.metalnessMap = orm
+        m.roughness = 1
+        m.metalness = 1
       }
-      m.roughnessMap = m.metalnessMap = orm
-      m.roughness = 1
-      m.metalness = 1
       // Tint the sampled albedo too. Neutralizing only the material colour
       // leaves the red in a custom brick map underneath a blue Wi-Fi overlay.
       const tintable = /^MAT_(WALL_|ROOF_(CONCRETE|TERRACOTTA))/.test(name)
@@ -178,6 +181,7 @@ export class Materials {
     } else if (finishes[name]) {
       ;[m.roughness, m.metalness] = finishes[name]
       if (name.startsWith('MAT_GLASS')) {
+        if(this.assets.compact)m.emissive.set('#374c59')
         const curtain = name === 'MAT_GLASS_CURTAIN'
         m.envMapIntensity = 2.05
         m.customProgramCacheKey = () => curtain ? 'glass/curtain' : 'glass/window'
@@ -309,30 +313,6 @@ export function enableRadialFog(scene: T.Scene, fogStart: number) {
           #endif
         `)
       }
-    }
-  })
-}
-
-/** Screen-door fade at the city/site transition. The same threshold is used
- * for all surfaces at a pixel so buildings maintain normal depth occlusion. */
-export function enableCampusFade(scene: T.Scene, fade: T.Uniform<number>) {
-  const seen = new Set<T.Material>()
-  scene.traverseVisible(mesh => {
-    if (!(mesh instanceof T.Mesh)) return
-    const material: T.Material = mesh.material
-    if (seen.has(material)) return
-    seen.add(material)
-    const key = material.customProgramCacheKey()
-    const compile = material.onBeforeCompile.bind(material)
-    material.customProgramCacheKey = () => key + '/campus-fade'
-    material.onBeforeCompile = (shader,renderer) => {
-      compile(shader,renderer)
-      shader.uniforms.campusFade = fade
-      shader.fragmentShader = 'uniform float campusFade;\n' + shader.fragmentShader.replace(
-        '#include <clipping_planes_fragment>', `
-          #include <clipping_planes_fragment>
-          if (campusFade < 1.0 && fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715)))) >= campusFade) discard;
-        `)
     }
   })
 }

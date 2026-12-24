@@ -1,3 +1,4 @@
+import { registerAssistant } from './assistant.js';
 import { randomUUID } from 'node:crypto';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
@@ -107,7 +108,7 @@ function canonical(value: unknown): unknown {
   return value;
 }
 
-export async function registerApi(app: FastifyInstance, catalog: Catalog, store: Store) {
+export async function registerApi(app: FastifyInstance, catalog: Catalog, store: Store, repoRoot:string) {
   const sessions = new Map<string, Account>();
   const cookieName = 'ucan_demo_session';
   const sessionCookie = (request: FastifyRequest) => request.headers.cookie?.split(';')
@@ -124,6 +125,8 @@ export async function registerApi(app: FastifyInstance, catalog: Catalog, store:
     if (!account) throw new ApiError(401, '请选择演示账号。');
     return account;
   }
+
+  registerAssistant(app,repoRoot,currentAccount)
 
   function getCampus(campusId: string): Campus {
     const campus = catalog.campuses.get(campusId);
@@ -237,7 +240,13 @@ export async function registerApi(app: FastifyInstance, catalog: Catalog, store:
       const terms = [campus.campusId, campus.campusName, campus.schoolName, campus.siteId, campus.district, ...campus.aliases];
       return terms.join(' ').normalize('NFKC').toLowerCase().includes(keyword);
     }).map(campus => ({ ...campusSummary(catalog, campus), authorized: canAccess(account, campus.campusId) }));
-    return { month, total: items.length, items };
+    const extra = keyword && scope !== 'demo' ? catalog.directory.filter(s =>
+      [s.name,s.code,s.base,...s.places.flatMap(p => [p.name,p.address,s.name+p.name])]
+        .some(v=>v.normalize('NFKC').replace(/\s/g,'').toLowerCase().includes(keyword.replace(/\s/g,''))))
+      .map(s=>({campusId:'archive-'+s.code, schoolId:s.code, schoolName:s.name, campusName:'高校档案',
+        siteId:'archive',district:s.places.slice(0,2).map(p=>p.name+' '+p.address).join(' · ') || '地址待核',
+        modelingStatus:'查看资料',isIsolatedDemo:false,authorized:false,colocatedSiblings:[],colocatedWith:null})) : [];
+    return { month, total: items.length + extra.length, items: [...items,...extra] };
   });
 
   app.get<CampusRoute>('/campuses/:campusId', request => campusDetail(
@@ -248,6 +257,7 @@ export async function registerApi(app: FastifyInstance, catalog: Catalog, store:
     const account = currentAccount(request);
     const campus = getCampus(request.params.campusId);
     authorize(account, campus);
+    if (!campus.isIsolatedDemo) throw new ApiError(403, '真实资料须在高校档案中单独登录后处理。');
     const body = object(request.body);
     const month = monthOf(body.month ?? request.query.month);
     const reason = string(body.reason, 'reason');
@@ -308,6 +318,7 @@ export async function registerApi(app: FastifyInstance, catalog: Catalog, store:
     const account = currentAccount(request);
     const campus = getCampus(request.params.campusId);
     authorize(account, campus);
+    if (!campus.isIsolatedDemo) throw new ApiError(403, '真实资料须在高校档案中单独登录后处理。');
     const building = getBuilding(campus, request.params.buildingId, true);
     const body = object(request.body);
     const month = monthOf(body.month ?? request.query.month);
@@ -332,6 +343,7 @@ export async function registerApi(app: FastifyInstance, catalog: Catalog, store:
     const account = currentAccount(request);
     const campus = getCampus(request.params.campusId);
     authorize(account, campus);
+    if (!campus.isIsolatedDemo) throw new ApiError(403, '真实资料须在高校档案中单独登录后处理。');
     const building = getBuilding(campus, request.params.buildingId, true);
     const body = object(request.body);
     const month = monthOf(body.month ?? request.query.month);
@@ -375,6 +387,7 @@ export async function registerApi(app: FastifyInstance, catalog: Catalog, store:
     const prior = store.state.suggestions.find(item => item.id === request.params.id);
     if (!prior) throw new ApiError(404, '建议不存在。');
     authorize(account, getCampus(prior.campusId));
+    if (!getCampus(prior.campusId).isIsolatedDemo) throw new ApiError(403, '请使用核查中心。');
     const body = object(request.body);
     const action = oneOf(['review', 'comment', 'close', 'return'], body.action ?? 'review', 'action');
     if (action !== 'comment' || prior.submitter !== account.id) requireAdmin(account);
@@ -408,6 +421,7 @@ export async function registerApi(app: FastifyInstance, catalog: Catalog, store:
     requireAdmin(account);
     const body = object(request.body);
     const campus = getCampus(requiredString(body.campusId, 'campusId'));
+    if (!campus.isIsolatedDemo) throw new ApiError(403, '真实验收须由资料管理员发布。');
     const building = getBuilding(campus, requiredString(body.buildingId, 'buildingId'), true);
     const month = monthOf(body.month);
     const medium = mediumOf(body.medium);
@@ -469,7 +483,7 @@ export async function registerApi(app: FastifyInstance, catalog: Catalog, store:
       const totals = summarize(store.state, campus, month, medium, buildingId);
       return {
         month, ...totals, totals, sourceComplete: sourceComplete(campus, month, medium),
-        sceneVersion: campus.sceneVersion, editable: month === currentMonth,
+        sceneVersion: campus.sceneVersion, editable: campus.isIsolatedDemo && month === currentMonth,
         ...(view && { coverage: view.coverage, acceptanceId: view.acceptanceId,
           acceptanceDate: view.acceptanceDate, acceptanceBasis: view.acceptanceBasis }),
       };

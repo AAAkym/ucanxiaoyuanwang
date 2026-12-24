@@ -1,5 +1,5 @@
 import * as T from 'three'
-import type { Map as LibreMap, StyleSpecification } from 'maplibre-gl'
+import type { Map as LibreMap, StyleSpecification, CustomLayerInterface } from 'maplibre-gl'
 import type { Campus3DEngineOptions, DeviceTier, EngineMode, EngineDiagnostics, EngineEvents, EngineEvent,
   FocusOptions, BuildingStates, SemanticLayerMode, CoverageState, OcclusionMode, FloorSliceState,
   SpatialBlueprint, SiteBlueprint } from './types.js'
@@ -7,7 +7,7 @@ import { cityView, createMap, GeoFrame, maskBuildings, showCampusPins, styleFor,
 import { approachCampus, detectTier, fitFocusShadowFrustum, fitShadowFrustum, focusMap, illuminate, MapDragRig, pickInput, Sandbox } from './camera.js'
 import { Buildings } from './buildings.js'
 import { foliage, type TreePlacement } from './foliage.js'
-import { enableCampusFade, enableRadialFog, Materials } from './materials.js'
+import { enableRadialFog, Materials } from './materials.js'
 import { json, nextFrame, Resources } from './resources.js'
 
 export { floorPlan } from './floor-plan.js'
@@ -38,11 +38,10 @@ class Site {
   campusRoot?: T.Object3D
   trees?: ReturnType<typeof foliage>
   masked = false
-  fade = new T.Uniform(1)
-  reveal = 0
   orbit = false
   previous = 0
   renderCount = 0
+  frameShown = false
   constructor(readonly data: SiteBlueprint, public campus: string) {}
 }
 
@@ -130,7 +129,11 @@ export class Campus3DEngine {
     if (this.listeners.get('error')?.size) this.emit('error',error)
     else console.error(error)
   }
-  private get ratio() { return Math.min(devicePixelRatio || 1, 1.5) }
+  private get ratio() {
+    if (!this.options.compact) return Math.min(devicePixelRatio || 1,1.5)
+    const pixels = Math.max(1,this.options.container.clientWidth*this.options.container.clientHeight)
+    return Math.min(devicePixelRatio || 1,1.1,Math.sqrt(1900000/pixels))
+  }
   private duration(value: number) { return this.reduced ? 0 : value }
   private isAnimating(site: Site) {
     return (site.sandbox ? site.sandbox.active : site.orbit) || !!site.buildings?.isAnimating || !!site.buildings?.shadowDirty
@@ -161,7 +164,7 @@ export class Campus3DEngine {
     const map = this.map = createMap(this.mapDiv,this.style,this.data,this.ratio,this.reduced,pin => {
       this.emit('campusClick',pin)
       if (this.options.autoEnterOnPin !== false && pin.available && pin.campusId) this.enterSite(pin.siteId,pin.campusId,this.month).catch(this.error)
-    },this.error,hovered => this.mapRig?.setHover(hovered))
+    },this.error,hovered => this.mapRig?.setHover(hovered),this.options.compact)
     this.mapRig = new MapDragRig(map,this.reduced,signal,() => {
       if (this.site) this.site.orbit = false
     })
@@ -237,7 +240,9 @@ export class Campus3DEngine {
       if (this.map) showCampusPins(this.map,false)
       if (sandbox) this.startSandbox(site)
       else this.startGeo(site)
-      site.sun = illuminate(site.renderer,site.assets.scene,this.tier,sandbox)
+      const renderTier = this.options.compact && !sandbox ? 'mobile-medium' : this.tier
+      // Keep the campus meshes and medium foliage in compact mode without baking a shadow atlas.
+      site.sun = illuminate(site.renderer,site.assets.scene,this.options.compact && !sandbox ? 'mobile-low' : this.tier,sandbox)
       this.resize()
       const siteModels: Record<string, string> = {
         'site-henau-longzihu': 'henau-longzihu',
@@ -260,9 +265,11 @@ export class Campus3DEngine {
           } catch { return null }
         })),()=>[])
       if (!sandbox) {
-        site.assets.stream(site.renderer)
+        site.assets.stream(site.renderer,this.options.compact)
         site.materials.preloadCampus()
       }
+      const progress=(phase:string)=>{if(!this.obsolete(id)&&!sandbox)this.emit('siteLoading',{siteId,phase})}
+      progress('读取楼栋与地标')
       const [root, trees, loaded, speciesRoot] = await Promise.all([
         site.assets.model(path+'.glb'),
         json<TreePlacement[] | {trees:TreePlacement[]}>(path+'.trees.json',site.abort.signal),
@@ -271,6 +278,7 @@ export class Campus3DEngine {
         site.assets.daylight(site.renderer,sandbox,this.tier)
       ])
       if (this.obsolete(id)) return
+      progress('组装三维楼栋')
       if (loaded.length) {
         for (const item of loaded) {
           if (!item) continue
@@ -295,9 +303,9 @@ export class Campus3DEngine {
       }
       await buildings.assemble(root,site.abort.signal)
       site.campusRoot = root
-      site.trees = foliage(site.assets,Array.isArray(trees) ? trees : trees.trees, meta, this.tier, speciesRoot)
+      site.trees = foliage(site.assets,Array.isArray(trees) ? trees : trees.trees, meta, renderTier, speciesRoot)
       enableRadialFog(site.assets.scene, sandbox ? 180 : 620)
-      if (site.geo && !this.reduced) enableCampusFade(site.assets.scene,site.fade)
+      progress('准备材质与图层')
       await site.assets.prepare(site.camera)
       if (this.obsolete(id)) return
       if (site.renderer.shadowMap.enabled) fitShadowFrustum(site.sun,root,sandbox)
@@ -357,9 +365,10 @@ export class Campus3DEngine {
     const map = this.map!
     this.overlay.hidden = true
     const frame = site.geo = new GeoFrame(site.data)
-    map.addLayer({
+    const campusLayer: CustomLayerInterface = {
       id:layerId,type:'custom',renderingMode:'3d',
       onAdd:(_,gl) => {
+        if (site.renderer) return
         site.renderer = new T.WebGLRenderer({canvas:map.getCanvas(),context:gl as WebGL2RenderingContext,alpha:true})
       },
       render:(_,args) => {
@@ -376,14 +385,8 @@ export class Campus3DEngine {
         }
         this.overlay.hidden = !visible
         if (!visible) return
-        if (!this.reduced) {
-          const now=performance.now()
-          if (!site.reveal) site.reveal=now
-          const arriving=T.MathUtils.smoothstep(now-site.reveal,0,295)
-          site.fade.value = Math.min(arriving,T.MathUtils.smoothstep(map.getZoom(),14.5,14.95))
-          if (arriving<1) map.triggerRepaint()
-          this.overlay.style.opacity = String(site.fade.value)
-        }
+        // MapLibre may idle immediately after a render. Show a complete first
+        // frame without making readiness depend on an extra animation frame.
         frame.project(args,site.camera)
         site.renderer.resetState()
         try {
@@ -395,18 +398,51 @@ export class Campus3DEngine {
         if (this.isAnimating(site)) map.triggerRepaint()
         else site.previous = 0
       }
-    })
+    }
+    map.addLayer(campusLayer)
+    // MapLibre serializes the style on context loss but drops custom layers.
+    // Three restores its own renderer. Keep the original scene and camera.
+    const interrupted=()=>{
+      if (site!==this.site) return
+      site.frameShown=false
+      this.emit('siteInterrupted',{siteId:site.data.site_id})
+    }
+    const reconnect=()=>{
+      if (site!==this.site || site.abort.signal.aborted) return
+      if (!map.getLayer(layerId)) map.addLayer(campusLayer)
+      site.renderer.shadowMap.needsUpdate = true
+      if (site.buildings) site.buildings.shadowDirty = true
+      site.masked = map.getZoom()>=14.5
+      maskBuildings(map,this.style!,site.masked ? site.data : undefined)
+      showCampusPins(map,false)
+      if (!site.masked) this.overview(site,0)
+      map.triggerRepaint()
+    }
+    const restored=()=>{
+      if (map.isStyleLoaded()) requestAnimationFrame(reconnect)
+      else map.once('style.load', reconnect)
+    }
+    map.on('webglcontextlost',interrupted)
+    map.on('webglcontextrestored',restored)
+    site.abort.signal.addEventListener('abort',()=>{
+      map.off('style.load',reconnect)
+      map.off('webglcontextlost',interrupted)
+      map.off('webglcontextrestored',restored)
+    },{once:true})
     const overviewZoom=site.data.camera_presets?.campus_overview.zoom ?? 16
     const closeUp=()=>site === this.site && !!site.buildings && !map.isMoving()
       && !this.mapRig?.active && !this.isAnimating(site) && map.getZoom()>overviewZoom+.25
+    // Keep native GLB signs, AO and geometry. Opt into the full detail
+    // maps explicitly as they add up to 320 MiB before GPU upload.
     const onIdle=()=>{
+      if (this.options.compact) return
       if (closeUp()) void site.assets.refine(closeUp,()=>map.triggerRepaint()).catch(reason=>{
         if (site === this.site) this.error(reason)
       })
     }
     map.on('idle',onIdle)
     site.abort.signal.addEventListener('abort',()=>map.off('idle',onIdle),{once:true})
-    this.overview(site,1500,true)
+    this.overview(site,this.options.compact?620:1500,true)
   }
 
   private render(site: Site, now: number) {
@@ -423,6 +459,11 @@ export class Campus3DEngine {
       site.buildings!.shadowDirty = false
     }
     site.renderer.render(site.assets.scene,site.camera)
+    // The scene graph can be ready while the basemap is still visible.
+    if (!site.frameShown && !site.renderer.getContext().isContextLost()) {
+      site.frameShown = true
+      if (site === this.site) this.emit('siteVisible',{siteId:site.data.site_id})
+    }
     site.renderCount++
     this.sample(now)
   }
@@ -540,7 +581,8 @@ export class Campus3DEngine {
       this.mapRig?.stop()
       this.resetMapControls(false)
       const target=view(site.data.camera_presets.campus_overview)
-      if (entering && !this.reduced) approachCampus(this.map,target,duration,()=>!!site.buildings)
+      if (entering && this.options.compact) this.map.jumpTo(target)
+      else if (entering && !this.reduced) approachCampus(this.map,target,duration,()=>!!site.buildings)
       else this.map.flyTo({...target,duration:this.duration(duration)})
     }
   }
@@ -602,9 +644,9 @@ export class Campus3DEngine {
     this.site?.buildings?.apply(states)
     this.invalidate()
   }
-  setLegendFilter(allowedStates: CoverageState[] | null) {
+  setLegendFilter(allowedStates: CoverageState[] | null, ids?: string[]) {
     this.legend = allowedStates
-    this.site?.buildings?.legend(allowedStates)
+    this.site?.buildings?.legend(allowedStates,ids)
     this.invalidate()
   }
   setOcclusionMode(mode: OcclusionMode) {
@@ -680,14 +722,14 @@ export class Campus3DEngine {
     this.renderScheduled = false
     site.abort.abort()
     site.sandbox?.controls.dispose()
-    if (site.geo && this.map) {
+    if (site.geo && this.map && this.map.style) {
       if (this.map.getLayer(layerId)) this.map.removeLayer(layerId)
       if (site.masked) maskBuildings(this.map,this.style!)
       this.mapRig?.stop()
       this.mapRig?.setHover(false)
       this.resetMapControls(false)
     }
-    if (this.map) showCampusPins(this.map,true)
+    if (this.map?.style) showCampusPins(this.map,true)
     site.assets.dispose()
     site.renderer?.dispose()
     if (site.sandbox) {
