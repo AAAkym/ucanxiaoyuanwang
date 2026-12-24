@@ -151,7 +151,7 @@ body > #kpis { z-index: 4; top: var(--top); left: var(--edge); padding: 10px 14p
 .review-btn strong { color: var(--red) }
 .review-btn[aria-expanded=true] :is(svg,strong) { color: white !important }
 #legend { bottom: 60px; left: var(--edge); padding: 12px; width: 156px; font-size: 13px }
-#legend .caption { padding: 2px 6px 8px }
+#legend .caption { padding: 2px 3px 8px; font-size: 12px; gap: 4px; white-space: nowrap }
 #legend button { padding: 6px; width: 100%; justify-content: start; border-radius: 8px }
 #legend [aria-pressed=true] { color: #132d48; background: #deeaf6; box-shadow: inset 0 0 0 1px #9db6ce }
 #legend > .coverage { margin-top: 6px; padding: 10px 6px 2px; border-top: 1px solid var(--line) }
@@ -234,6 +234,14 @@ th { color: var(--muted); font-weight: 500 }
 .counts { display: flex; padding: 8px 0 }
 .counts label { flex: 1; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted) }
 .counts b { color: #172e44; font-size: 15px; padding: 0 4px }
+@media (max-height: 950px) {
+  .scroll:has(.huel-sim + #fields) .huel-source { padding: 7px 10px; line-height: 1.45 }
+  .scroll:has(.huel-sim + #fields) .huel-source p { line-height: 1.45 }
+  .scroll:has(.huel-sim + #fields) .huel-sim { padding: 6px 10px; margin-bottom: 0 }
+  .huel-sim + #fields { gap: 4px; margin-top: 4px }
+  .huel-sim + #fields :is(th,td) { padding-block: 4px }
+  .huel-sim + #fields .counts { padding-block: 4px }
+}
 
 #ribbon:not([hidden]) ~ #drawer.open { max-height: calc(100dvh - var(--top) - 44px) }
 @media (max-width: 1630px) {

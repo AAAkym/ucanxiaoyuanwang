@@ -1,4 +1,4 @@
-import { HUEL, evidence, referenceText, totals } from '../../huel'
+import { HUEL, HENAU, evidence, henauEvidence, hasPreview, referenceLinks, referenceText, totals } from '../../huel'
 import { floorPlan } from '@ucan/engine'
 import type { CoverageState, EngineMode, FloorSliceState, OcclusionMode, SemanticLayerMode } from '@ucan/engine'
 import { accounts, counts, current, months, type Building, type Campus, type Ledger, type Snapshot } from './api'
@@ -44,7 +44,7 @@ const categories: Record<string,string> = {
 }
 const heights: Record<string,string> = {
   model_estimate:'模型估高', clock_estimate:'含钟塔，主体约 21 m', roof_estimate:'含屋顶，主体约 22 m',
-  assumed:'估算楼高，细节待核', estimated_from_levels:'按层数估算', osm_measured:'OSM 标注', demo_parametric_spec:'演示参数',
+  assumed:'模型估高', estimated_from_levels:'按层数估算', osm_measured:'OSM 标注', demo_parametric_spec:'演示参数',
 }
 const statuses: Record<string,string> = {
   submitted:'待验收建议', in_review:'审核中', needs_evidence:'待补证', closed:'已关闭', verified_by_acceptance:'已验收',
@@ -55,7 +55,7 @@ const modelStatus: Record<string,string> = {
 }
 export const tabs = { detail:'楼栋与验收', ledger:'校区台账', list:'楼栋名单' }
 export interface State {
-  huelPreview: boolean
+  preview: boolean
   mode: EngineMode
   siteId: string
   campusId: string
@@ -98,17 +98,25 @@ function reviewMenu(data: Snapshot) {
 }
 export function kpis(s: State, data: Snapshot) {
   const o = data.overview
-  if (s.campusId===HUEL) {
+  if (hasPreview(s.campusId)) {
+    const henau = s.campusId===HENAU
+    const name = henau?'河农龙子湖':'河财郑东'
+    const code = henau?'4141010466':'4141010484'
+    const ap = data.ledger?.equipment.find(e=>e.key==='ap')
+    let info = metric('wired','联通接入要求','≥ 500 M')
+    if (henau) info = data.ledger?.simulatedLedger && ap
+      ? metric('wired','模拟 AP 实装 / 规划',ap.installed+' / '+ap.planned)
+      : metric('school','宿舍组团 · 2023 年','7 组')
     const {full,total} = totals(data.rows)
     const extra = data.rows.filter(b=>b.simulatedCoverage).length
-    return `<div class="line caption">河财郑东 <small>${s.month}</small></div>
-      ${metric('school','物业资料匹配',data.rows.filter(b=>b.reference).length+' / '+data.rows.length)}
-      ${metric('wired','联通接入要求','≥ 500 M')}
+    return `<div class="line caption">${name} <small>${s.month}</small></div>
+      ${metric('school',henau?'公开资料关联对象':'物业资料匹配',data.rows.filter(b=>b.reference).length+' / '+data.rows.length)}
+      ${info}
       <div class="huel-switch">
         <b>${extra?layers[medium(s)]+' 模拟全覆盖　'+full+'/'+total:'原始记录 · 无模拟覆盖'}</b>
-        <button data-action="huel-toggle" aria-pressed="${s.huelPreview}">${s.huelPreview?'关闭模拟':'显示模拟'}</button>
+        <button data-action="huel-toggle" aria-pressed="${s.preview}">${s.preview?'关闭模拟':'显示模拟'}</button>
       </div>
-      <a class="registry-entry" href="/registry.html?school=4141010484">河财档案与依据　↗</a>`
+      <a class="registry-entry" href="/registry.html?school=${code}">${name.slice(0,2)}档案与依据　↗</a>`
   }
   if (o.scope === 'real') return metric('pin','已核校准校址',o.verifiedSites)
     + metric('school','普通高校候选',o.ordinaryCandidates) + metric('tasks','成人高校待核',o.adultCandidates) + reviewMenu(data)
@@ -131,7 +139,7 @@ export function legend(s: State, data: Snapshot) {
   const hits = s.filter ? rows.filter(r => r.coverage === s.filter).length : total
   return `<div class="line caption" title="命中数 / 当前模型对象数">${simulated?'模拟 ':''}${layers[medium(s)]} <strong>${hits} / ${total}</strong></div>
     ${(Object.keys(states) as CoverageState[]).map(k => `<button data-filter="${k}" ${pressed(s.filter === k)}>${coverage(k)}<small>${rows.filter(r=>r.coverage===k).length}</small></button>`).join('')}
-    ${simulated?'<small>仅作演示 · 不计入验收</small>':'<div class="coverage"><b class="orange">!</b>待验收建议</div>'}
+    ${simulated?'<small>模型对象 · 不计入验收</small>':'<div class="coverage"><b class="orange">!</b>待验收建议</div>'}
     ${!simulated && s.mode==='site' ? '<small>模型对象 · 应服务范围待核</small>' : ''}`
 }
 export function controls(s: State, data?: Snapshot) {
@@ -168,8 +176,12 @@ function ledger(c: Ledger, s: State) {
     ${c.campusId===HUEL ? `<article class="huel-source"><b>公开合同 · 郑东及文北</b>
       <p>联通宽带最低 500 M，含两校互联光纤。项目总带宽至少 6.6 G，医保专线另计。均为合同要求。</p>
       <a href="${esc(evidence.contract)}" target="_blank" rel="noreferrer">查看技术要求 · 第 7 页 ↗</a></article>` : ''}
-    ${c.simulatedLedger ? '<p class="huel-sim">以下设备及用户数为模拟值，仅用于演示。</p>':''}
-    <form id="fields"><div class="line"><h3>${c.simulatedLedger?'模拟设备':sample ? '脱敏设备样本' : '月度设备'} · 8 类</h3>
+    ${c.campusId===HENAU ? `<article class="huel-source"><b>校方公告 · 2026 年校园网升级</b>
+      <p>龙子湖、文化路合计约 2.3 万个信息点。中标单位为河南翼东家实业有限公司，公告未列龙子湖月度实装量。</p>
+      <a href="${esc(henauEvidence.upgrade)}" target="_blank" rel="noreferrer">项目范围 ↗</a>　
+      <a href="${esc(henauEvidence.award)}" target="_blank" rel="noreferrer">中标公告 ↗</a></article>` : ''}
+    ${c.simulatedLedger ? '<p class="huel-sim">设备与用户均为模拟值，差额为实装减规划。</p>':''}
+    <form id="fields"><div class="line"><h3>${c.simulatedLedger?'月度设备（模拟）':sample ? '脱敏设备样本' : '月度设备'} · 8 类</h3>
       ${!locked(s) && c.canEditFields && !c.simulatedLedger ? `<button type="button" data-action="edit">${s.editing?'取消':sample?'编辑月度台账':'编辑台账'}</button>` : '<small>只读</small>'}</div>
     ${sample ? '<small>统计月待核 · 仅供对照，未计入月度统计</small>' : ''}
     <table><thead><tr><th>设备</th><th>规划</th><th>实装</th><th>差额</th></tr></thead>
@@ -192,7 +204,7 @@ function detail(b: Building, c: Ledger, s: State) {
   return `<h2>${esc(b.name)}</h2>
     <p>${esc(categories[b.category] ?? b.category)}　·　${b.levels == null ? '层数待核' : esc(b.levels)+' 层'+(b.simulatedLevels?'（模拟）':b.reference?.levels?'（公开资料）':'')}　·　${b.modelLevels && b.modelLevels!==b.levels?'原模型 ':''}${b.heightSource?.endsWith('_estimate')?'约 ':''}${esc(b.heightM)} m（${esc(heights[b.heightSource] ?? b.heightSource)}）</p>
     ${info?`<article class="huel-source">${esc(info)}
-      ${b.reference?`<p><a href="${esc(evidence.source)}" target="_blank" rel="noreferrer">物业招标附件 ↗</a>${b.reference.history?`　<a href="${esc(evidence.history)}" target="_blank" rel="noreferrer">图书馆报道 ↗</a>`:''}</p>`:''}</article>`:''}
+      ${b.reference?`<p>${referenceLinks(b).map(link=>`<a href="${esc(link.url)}" target="_blank" rel="noreferrer">${esc(link.label)} ↗</a>`).join('　')}</p>`:''}</article>`:''}
     <div class="angles">${['front','back','left','right','auto'].map((a,i)=>
       `<button data-angle="${a}">${['正面','背面','左侧','右侧','环绕'][i]}</button>`).join('')}</div>
     ${plan ? `<button class="switch" data-action="slice" ${pressed(slice.exploded)}>${icon('original')}${slice.exploded?'收起楼层':'展开楼层'}</button>
@@ -201,7 +213,7 @@ function detail(b: Building, c: Ledger, s: State) {
       <p>${esc(plan.note)}</p>` : `<p>${esc(b.g07DisabledReason)}</p>`}
     ${b.simulatedCoverage?`<section><div class="line"><h3>${layers[medium(s)]} · 模拟覆盖</h3>${coverage(b.coverage)}</div>
       <p class="huel-sim">未查到本楼的公开验收记录。此处仅为 ${s.month} 演示值，不计入正式统计。</p>
-      <a class="registry-entry" href="/registry.html?school=4141010484">查看校区网络资料　↗</a></section>`:`
+      <a class="registry-entry" href="/registry.html?campus=${encodeURIComponent(c.campusId)}">查看校区网络资料　↗</a></section>`:`
     <section><div class="line"><h3>${layers[medium(s)]} 正式覆盖</h3>${coverage(b.coverage)}</div>
     <dl>${b.acceptanceId ? '<dt>验收编号</dt><dd>'+esc(b.acceptanceId)+'</dd>' : ''}<dt>验收依据</dt><dd>${esc(b.acceptanceBasis)}</dd><dt>验收日期</dt><dd>${esc(b.acceptanceDate)}</dd></dl></section>
     <section><div class="line"><h3>现场核验</h3>
@@ -233,7 +245,7 @@ export function drawer(s: State, data: Snapshot) {
   if (!s.tab) return `${s.buildingId?'<button data-tab="detail">'+icon('pin')+'楼栋与验收</button>':''}
     <button data-tab="list">${icon('list')}楼栋名单</button><button data-tab="ledger">${icon('book')}校区台账</button>`
   const b = data.rows.find(r => r.buildingId === s.buildingId)
-  return `<div class="heading"><div><strong>${esc(c.campusName)}${s.campusId===HUEL && s.huelPreview?'<span class="huel-flag">含模拟数据</span>':''}</strong><small>${esc(c.schoolName)} · ${s.month}${locked(s)?' · 只读':''}</small></div>
+  return `<div class="heading"><div><strong>${esc(c.campusName)}${c.simulatedView?'<span class="huel-flag">含模拟数据</span>':''}</strong><small>${esc(c.schoolName)} · ${s.month}${locked(s)?' · 只读':''}</small></div>
       <button aria-label="收起详情" data-action="collapse">${icon('close')}</button></div>
     <div class="tabs">${Object.entries(tabs).map(([k,t])=>`<button data-tab="${k}" ${pressed(k===s.tab)} ${k==='detail'&&!b?'disabled':''}>${t}</button>`).join('')}</div>
     <div class="scroll">${s.tab==='ledger' ? ledger(c,s) : s.tab==='detail' && b ? detail(b,c,s) : `

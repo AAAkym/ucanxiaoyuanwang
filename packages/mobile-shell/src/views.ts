@@ -1,4 +1,4 @@
-import { HUEL, evidence } from '../../huel'
+import { HUEL, HENAU, evidence, henauEvidence, hasPreview } from '../../huel'
 import type { CoverageState, SemanticLayerMode } from '@ucan/engine'
 import { accounts, type Account, type Building, type Campus, type CoverageSummary, type Medium, type Review } from './api'
 import { icon, type IconName } from './icons'
@@ -30,10 +30,12 @@ export function overview(campus: Campus | null, medium: Medium) {
   if (!campus) return '<p class="muted">在地图上轻触校址，或搜索学校、校区和楼号。</p><button type="button" class="secondary" data-action="reviews">我的待核查</button>'
   const zone = campus.colocatedWith ?? campus.campusId
   const counts = campus.coverage[medium]
-  return `<p class="campus-summary"><strong>${layers[medium]}</strong> ${summary(counts)}</p>
-    ${campus.campusId===HUEL?`<div class="chips">${chip('huel-toggle',campus.simulatedView?'关闭模拟':'显示模拟')+' '+chip('equipment','校区台账')}</div>
-    <p class="muted">联通合同要求 ≥ 500 M · 郑东、文北　<a href="${evidence.contract}" target="_blank" rel="noreferrer">附件 ↗</a></p>`:''}
-    ${campus.simulatedView ? '<p class="compliance">模拟覆盖仅供演示，不计入正式统计。</p>':counts.sourceComplete ? '' : '<p class="muted">当期来源批次待核</p>'}
+  const status = counts.total || !hasPreview(campus.campusId) ? summary(counts) : '暂无正式覆盖统计，应服务范围待核'
+  return `<p class="campus-summary"><strong>${layers[medium]}</strong> ${status}</p>
+    ${hasPreview(campus.campusId)?`<div class="chips">${chip('huel-toggle',campus.simulatedView?'关闭模拟':'显示模拟')+' '+chip('equipment','校区台账')}</div>`:''}
+    ${campus.campusId===HUEL?`<p class="muted">联通合同要求 ≥ 500 M · 郑东、文北　<a href="${evidence.contract}" target="_blank" rel="noreferrer">附件 ↗</a></p>`:''}
+    ${campus.campusId===HENAU?`<p class="muted">龙子湖、文化路合计约 2.3 万个信息点　<a href="${henauEvidence.upgrade}" target="_blank" rel="noreferrer">校方公告 ↗</a>　<a href="/registry.html?school=4141010466">河农档案 ↗</a></p>`:''}
+    ${campus.simulatedView ? `<p class="compliance">${escape(campus.month)} · 按模型对象模拟，不计入正式统计。</p>`:counts.sourceComplete ? '' : '<p class="muted">当期来源批次待核</p>'}
     ${campus.isIsolatedDemo ? `<div class="chips" aria-label="演示分区">${Object.entries(zones).map(([id, label]) => chip('zone', label, id, id === zone)).join('')}</div>` : ''}
     ${campus.colocatedSiblings.length ? `<div class="chips" aria-label="切换共址档案">${campus.colocatedSiblings.map(sibling => chip('sibling', '共址 · ' + sibling.campusName, sibling.campusId)).join('')}</div>` : ''}
     <button type="button" class="secondary" data-action="reviews">我的待核查 ${icon('next')}</button>`
@@ -79,7 +81,7 @@ export function claimLabel(building: Building, account: Account) {
 
 export function equipment(campus: Campus) {
   const count = (value: number | null) => value ?? '—'
-  return `${campus.simulatedLedger?'<p class="compliance">下列设备及用户数均为模拟值</p>':''}<div class="equipment-list">${campus.equipment.map(item =>
+  return `${campus.simulatedLedger?'<p class="compliance">设备与用户均为模拟值，差额为实装减规划。</p>':''}<div class="equipment-list">${campus.equipment.map(item =>
     `<article><h3>${escape(item.label)}</h3><dl><dt>规划</dt><dd>${count(item.planned)}</dd>
     <dt>实装</dt><dd>${count(item.installed)}</dd><dt>差额</dt><dd>${item.diff !== null && item.diff > 0 ? '+' : ''}${count(item.diff)}</dd></dl></article>`,
   ).join('')}</div><dl class="standalone">

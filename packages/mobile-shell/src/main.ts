@@ -1,9 +1,9 @@
 import 'maplibre-gl/dist/maplibre-gl.css'
 import './style.css'
 import {mountAssistant} from '../../assistant/panel'
-import {fromSite,sites} from '../../assistant/query'
+import {fromSite,sites,periods} from '../../assistant/query'
 import {archiveUrl} from '../../assistant/navigation'
-import { withPreview, totals, referenceText } from '../../huel'
+import { hasPreview, withPreview, totals, referenceLinks, referenceText } from '../../huel'
 import {
   Campus3DEngine, floorPlan, type BuildingStates, type CoverageState, type FloorSliceState,
   type OcclusionMode, type SemanticLayerMode,
@@ -61,7 +61,7 @@ const huelSite = 'site-huel-zhengdong'
 const huelCampus = 'campus-huel-zhengdong'
 let account: Account = 'emp_east'
 let month = ''
-let huelPreview = true
+let preview = true
 let siteId: string | null = null
 let campusId: string | null = null
 let campus: Campus | null = null
@@ -191,7 +191,8 @@ function renderDrawer() {
       <div class="chips floor-chips" aria-label="选择楼层">${plan.floors.map(({id,label})=>
         chip('floor', label, id, floorSlice.activeFloorId === id)).join('')}</div>
     </div>` : ''}
-    ${referenceText(item)?`<p class="muted">${escape(referenceText(item))}</p>`:''}
+    ${referenceText(item)?`<p class="muted">${escape(referenceText(item))}</p>
+      ${referenceLinks(item).map(link=>`<a href="${escape(link.url)}" target="_blank" rel="noreferrer">${escape(link.label)} ↗</a>`).join('　')}`:''}
     ${item.simulatedCoverage?'<p class="compliance">仅演示网络状态，不计入正式验收。</p>':acceptance(item)+renderDraft(item)}${suggestions(item)}` :
     campusId && !campus ? '<p class="muted" role="status">正在读取校区数据…</p>' : overview(campus, medium())
 }
@@ -216,7 +217,7 @@ async function refreshCampus() {
       request<Items<Building>>(account, path + '/buildings' + query(), undefined, controller.signal),
     ])
     if (controller.signal.aborted) return
-    const view = withPreview(current,list.items,month,medium(),huelPreview)
+    const view = withPreview(current,list.items,month,medium(),preview)
     campus = view.campus
     buildings = view.rows
     if (campus.simulatedView) {
@@ -389,7 +390,9 @@ function renderSheet() {
     return
   }
   if (activeSheet === 'equipment') {
-    sheetBody.innerHTML = campus ? equipment(campus) : '<p class="empty">当前没有月度设备数据。</p>'
+    const picker = hasPreview(campusId) ? `<div class="chips" aria-label="设备月份">${periods.map(m=>
+      chip('equipment-month',Number(m.slice(-2))+'月',m,m===month)).join('')}${chip('huel-toggle',preview?'关闭模拟':'显示模拟')}</div>` : ''
+    sheetBody.innerHTML = campus ? picker + equipment(campus) : '<p class="empty">当前没有月度设备数据。</p>'
     return
   }
   if (activeSheet === 'reviews') {
@@ -553,10 +556,17 @@ function reset() {
 
 const actions: Record<string, (value: string) => unknown> = {
   'huel-toggle': () => {
-    if (campusId!==huelCampus) return
+    if (!hasPreview(campusId)) return
     clearAssistantFilter()
-    huelPreview = !huelPreview
+    preview = !preview
     closeSearch()
+    return refreshCampus()
+  },
+  'equipment-month': value => {
+    if (!hasPreview(campusId) || !periods.includes(value) || month===value) return
+    clearAssistantFilter()
+    month = value
+    engine.setTimelineMonth(value)
     return refreshCampus()
   },
   city: enterCity, henau: () => enterSite(), huel: () => enterSite(huelSite, huelCampus),
@@ -680,7 +690,7 @@ window.__UCAN_MOBILE__ = mobile
 assistant=mountAssistant({
   mobile:true,
   context:()=>({scope:fromSite(siteId),month:month||'2026-12',medium:layer,account,page:'mobile',
-    buildingId:selectedId,buildingName:building()?.name,preview:huelPreview}),
+    buildingId:selectedId,buildingName:building()?.name,preview}),
   run:async a=>{
     if(draft||writing||navigation)throw new Error('请先完成编辑或等待页面切换。')
     if(a.kind==='archive'||a.kind==='proposal'){location.assign(archiveUrl(a));return}
@@ -688,7 +698,7 @@ assistant=mountAssistant({
     if(!a.scope)return
     const id=sites[a.scope].id
     clearAssistantFilter()
-    if(a.scope==='huel')huelPreview=a.preview!==false
+    preview=a.preview!==false
     if(siteId!==id||month!==a.month)await enterSite(id,id.replace('site-','campus-'),a.month)
     else {if(selectedId)reset();await refreshCampus()}
     await setLayer(a.layer||'wifi')

@@ -1,4 +1,4 @@
-import { totals, withPreview, referenceText } from '../huel'
+import { totals, withPreview, referenceLinks, referenceText } from '../huel'
 import type { Building, Ledger } from '../desktop-shell/src/api'
 
 export const sites={
@@ -37,9 +37,10 @@ function queryType(q:string):Intent {
   if(/演示路线|带我演示|怎么演示|如何演示|讲稿|展示路线|路演|讲解|怎么讲|带我看|汇报顺序|^演示|演示这个/.test(q))return 'present'
   if(/优化|改进|建议|改造|修改方向|怎么改|怎样改|改善|更好|如何展示|怎么展示|怎么展现|如何展现|卡死|卡顿|加载慢/.test(q))return 'improve'
   if(/对比|比较|相比|比上个?月|上个?月比|变化|环比|提升|增减/.test(q))return 'compare'
-  if(/设备|差额|实装|规划|AP|ONU|交换机|网关|服务器|固话|用户数|账户数|宽带用户/i.test(q))return 'inventory'
+  if(/公开资料|招标|中标|采购|服务点|营业厅|网络维护|网口|信息点|组团|校园网升级|全校.*(?:AP|设备)|(?:AP|设备).*来源/i.test(q))return 'profile'
+  if(/设备|差额|实装|规划|AP|ONU|AC|BRAS|交换机|防火墙|网关|服务器|固话|用户数|账户数|宽带用户|有线宽带数|校区台账|月度台账/i.test(q))return 'inventory'
   if(/楼高|几层|楼层|面积|哪里|定位|放大|飞到|找到|详情|这栋|这个楼|这幢/.test(q))return 'building'
-  if(/公开资料|合同|招标|依据|来源|采购|简介|地址|学生人数|在校|档案|带宽/.test(q))return 'profile'
+  if(/合同|依据|来源|简介|地址|学生人数|在校|档案|带宽|校园网(?:信息|资料|情况|介绍|[？?]?$)/.test(q))return 'profile'
   if(/先去|优先|待核查|变更记录|查漏|核查|待办|待匹配|待审核|哪里缺|差异|缺什么|台账/.test(q))return 'check'
   if(/全市|几所|多少所/.test(q))return 'city'
   if(/有线|无线|覆盖|待核|宿舍|上个月|5g|wi[- ]?fi|信号|图层|原貌|名单|几个|多少/.test(q.toLowerCase()))return 'coverage'
@@ -57,7 +58,8 @@ export function interpret(question:string,ctx:Context,ai?:Plan,previous?:Plan):P
   const intent=kind==='correction'||kind==='report'||kind==='present'||kind==='improve'||kind==='compare'?kind:ai?.intent&&ai.intent!=='other'?ai.intent:kind
   const follow=/^(和上|生成本月|起草本月|起草覆盖|有哪些需要改进|按刚才|同上|按上次|与上|那|再|换成|也看|同样|刚才|它|上个|上月|这栋|还有|改看)|呢[？?]?$/.test(q)
   const same=follow && previous && (scope==='current'||scope===previous.scope||(!a&&!b&&scope===ctx.scope))
-  const month=q.match(/(?:20\d\d[-年/])?(?:1[0-2]|0?[1-9])月/)?.[0]||q.match(/20\d\d-\d\d/)?.[0]
+  const dateText=q.replace(/\s+/g,'')
+  const month=dateText.match(/(?:20\d\d[-年/])?(?:1[0-2]|0?[1-9])月/)?.[0]||dateText.match(/20\d\d-\d\d/)?.[0]
   const period=month?month.includes('-')&&!month.endsWith('月')?month:(month.match(/^20\d\d/)?.[0]||'2026')+'-'+(month.match(/(\d{1,2})月/)?.[1]||'').padStart(2,'0'):/上个?月/.test(q)&&intent!=='compare'?'previous':intent==='compare'&&ai?.month==='previous'?'current':ai?.month
   return {
     intent:follow&&previous&&['other','coverage'].includes(intent)&&!explicitFilter(q)&&!explicitMedium(q)?previous.intent:intent,
@@ -88,21 +90,27 @@ async function snapshot(scope:Scope,month:string,layer:Medium,preview:boolean,c:
   return {campus,rows,simulated:rows.some(r=>r.simulatedCoverage),complete:rows.some(b=>b.sourceComplete)}
 }
 function profile(s:FactSchool,q:string,scope?:Scope):Result {
-  const prefer=/网络|带宽|联通|合同|采购|接入/.test(q)?/联通|接入|合同|出口/:/宿舍|公寓/.test(q)?/宿舍|公寓/:/图书馆/.test(q)?/图书馆/:/./
+  let prefer=/./
+  if(/网络|带宽|联通|合同|采购|接入/.test(q))prefer=/联通|接入|合同|出口/
+  if(/宿舍|公寓|组团/.test(q))prefer=/宿舍|公寓/
+  if(/图书馆|网口|Wi-?Fi/i.test(q))prefer=/图书馆 Wi-Fi|^图书馆$/
+  if(/服务点|营业厅|网络维护/.test(q))prefer=/联通服务点|网络维护/
+  if(/全校.*(?:AP|设备)|(?:AP|设备).*来源|出口带宽/i.test(q))prefer=/全校 AP|全校设备/
+  if(/项目|升级|中标|信息点|校园网(?:信息|资料|情况|介绍|[？?]?$)/.test(q)&&scope==='henau')prefer=/校园网升级/
   const notes=[...s.notes].sort((a,b)=>Number(prefer.test(b.tag))-Number(prefer.test(a.tag)))
   const lines=notes.slice(0,2).map(n=>n.tag+' · '+n.date+'\n'+n.body)
   if(!lines.length||/学生|人数|面积|简介/.test(q))lines.unshift((s.profile.facts||[]).join('，')||'当前没有可核实的校级数量。')
-  if(/地址|哪|位置/.test(q)||!notes.length)lines.unshift(s.places.slice(0,3).map(p=>p.name+' · '+p.address).join('\n'))
+  if(/地址|在哪|位置/.test(q)&&!/服务点|营业厅/.test(q)||!notes.length)lines.unshift(s.places.slice(0,3).map(p=>p.name+' · '+p.address).join('\n'))
   const refs=notes.slice(0,2).flatMap(n=>n.url&&/^https?:\/\//i.test(n.url)?[{label:n.tag+'原文',url:n.url}]:[])
-  return {title:s.name,scope,refs,context:'公开档案 · 校级信息',lines,note:'项目要求与校级数据不能直接用于逐栋验收。',source:'高校档案 · '+s.notes.length+' 条专题资料',actions:[archive(s.code),...(scope?[view(scope,'打开三维','original',periods[2],true)]:[])]}
+  return {title:s.name,scope,refs,context:'公开档案 · 校级信息',lines,note:'项目要求与校级数据不能直接用于逐栋验收。',source:'高校档案 · '+notes.length+' 条专题资料',actions:[archive(s.code),...(scope?[view(scope,'打开三维','original',periods[2],true)]:[])]}
 }
 function guide(scope:Scope,month:string,ctx:Context):Result {
-  return {title:'两分钟看懂校园网',context:'演示路线 · 可逐步切换',lines:['先用原貌说明校区布局，再用覆盖图找出薄弱楼栋，最后回到设备台账和公开依据。','河农缺少逐栋验收批次，适合展示资料核查。河财的网络颜色用于模拟演示。'],
+  return {title:'两分钟看懂校园网',context:'演示路线 · 可逐步切换',lines:['先用原貌说明校区布局，再用覆盖图找出薄弱楼栋，最后回到设备台账和公开依据。','河农和河财的模拟覆盖及设备数均可关闭。查看公开资料时，请留意校区、时间和统计范围。'],
     actions:[tools.review],tour:[
       {...view(scope,'看校区原貌','original',month,ctx.preview),sub:'先指给观众看校园布局。三维对象是定位依据，正式覆盖率还要核对应服务清单。'},
-      {...view('huel','看 Wi-Fi 缺口','wifi',month,true),filter:'gap',show:'list',sub:'当前是河财模拟覆盖。点名单里的任一楼名，可从全景下钻到具体楼栋。'},
-      {...view('huel','对照设备台账','wifi',month,true),show:'ledger',sub:'对照模拟 AP 规划和实装，说明差额需要查工单。不把合同带宽当作实测网速。'},
-      {...archive(sites.huel.code,'directory','核对合同依据'),sub:'最后展示可追溯的公开合同。'}
+      {...view(scope,'看 Wi-Fi 缺口','wifi',month,true),filter:'gap',show:'list',sub:'当前是模拟覆盖。点名单里的任一楼名，可从全景下钻到具体楼栋。'},
+      {...view(scope,'对照设备台账','wifi',month,true),show:'ledger',sub:'对照模拟 AP 规划和实装，说明差额需要查工单。不把合同带宽当作实测网速。'},
+      {...archive(sites[scope].code,'directory','核对公开依据'),sub:scope==='henau'?'查看河农升级项目公告，区分两校区总数和龙子湖模拟月表。':'最后展示可追溯的公开合同。'}
     ],follow:['生成本月简报','怎么优化这个大屏？']}
 }
 function matchBuilding(rows:Building[],question:string,plan:Plan,selected?:string|null) {
@@ -130,7 +138,7 @@ export async function inspect(question:string,plan:Plan,c:Context,signal:AbortSi
   const kind=plan.intent
   const raw=plan.medium==='current'?c.medium:plan.medium
   const layer=raw==='original'?'wifi':raw
-  const preview=/只看真|真实|正式|不含模拟|关闭模拟|不要模拟/.test(q)?false:/模拟|演练/.test(q)?true:c.preview
+  const preview=/只看真|真实|正式|原始数据|不含模拟|关闭模拟|不要模拟|待核(?!查)/.test(q)?false:/模拟|演练/.test(q)?true:c.preview
   const directory=()=>dir?Promise.resolve(dir):read<Directory>('registry/index',c,signal)
   const model=plan.scope==='henau'||plan.scope==='huel'?plan.scope:undefined
   const code=model?sites[model].code:plan.scope==='directory'?c.code:undefined
@@ -145,7 +153,7 @@ export async function inspect(question:string,plan:Plan,c:Context,signal:AbortSi
       const count=new Set(lines.map(k=>k.split('/')[0])).size
       const batches=(dir.acceptance||[]).filter(x=>x.month===month&&(!place||x.place===place)&&(!network||network===x.medium))
       const prefix=month+' · '+(c.label||'当前可见范围')+' · 资料版本 '+dir.rev
-      if(!dir.actor)return {...base,title:'正式月报需要资料登录',context:prefix,lines:['请在档案页登录后查看授权月表和验收批次。未定月参考批次及河财模拟数据均未计入。'],actions:[tools.month]}
+      if(!dir.actor)return {...base,title:'正式月报需要资料登录',context:prefix,lines:['请在档案页登录后查看授权月表和验收批次。未定月参考批次及模拟数据均未计入。'],actions:[tools.month]}
       const summary=[prefix,`有正式月表的校区 ${count} 个，可见验收批次 ${batches.length} 份。`,
         ...batches.map(b=>{
           const states=b.scope.map(id=>b.results.find(t=>t.id===id)?.state||'unknown')
@@ -223,13 +231,13 @@ export async function inspect(question:string,plan:Plan,c:Context,signal:AbortSi
       lines:both.map(({rows,simulated},i)=>{
         const n=totals(rows)
         return (i?'河财郑东':'河农龙子湖')+' · '+n.total+' 个三维对象，'+(simulated?`模拟全覆盖 ${n.full}，部分 ${n.partial}，未覆盖 ${n.uncovered}`:`待核 ${n.unknown}，暂无完整验收批次`)
-      }),note:'两校缺少可比的正式验收分母，不按模拟数值排名。',actions:[view('henau','看河农',layer,month,false),view('huel','看河财',layer,month,preview)]}
+      }),note:'两校缺少可比的正式验收分母，不按模拟数值排名。',actions:[view('henau','看河农',layer,month,preview),view('huel','看河财',layer,month,preview)]}
   }
   if(!model||kind==='city'){
     const d=await directory()
     const models=d.schools.flatMap(s=>s.models).filter(m=>fromSite(m.site)!=='city')
     return {...base,title:'郑州高校总览',context:'学校档案 · 同校去重',stats:[['学校条目',d.schools.length],['地址记录',d.schools.reduce((a,b)=>a+b.places.length,0)],['精细三维',models.length]],
-      lines:['可进入河农龙子湖或河财郑东。请点名校区，再查楼栋、设备或月报。'],note:'学校和地图条目不能作为联通覆盖率分母。',actions:[{kind:'city',label:'全市地图'},view('henau','河农龙子湖','original',month,false),view('huel','河财郑东','original',month,preview),tools.review],follow:['两校覆盖情况对比','带我演示看台']}
+      lines:['可进入河农龙子湖或河财郑东。请点名校区，再查楼栋、设备或月报。'],note:'学校和地图条目不能作为联通覆盖率分母。',actions:[{kind:'city',label:'全市地图'},view('henau','河农龙子湖','original',month,preview),view('huel','河财郑东','original',month,preview),tools.review],follow:['两校覆盖情况对比','带我演示看台']}
   }
   const current=await snapshot(model,month,layer,preview,c,signal)
   const {rows,campus,simulated}=current
@@ -254,17 +262,17 @@ export async function inspect(question:string,plan:Plan,c:Context,signal:AbortSi
     const found=details.length?details:plan.category!=='all'?selection:[]
     if(found.length!==1)return {...common,title:found.length?'选择要定位的楼栋':'暂未匹配到这栋楼',lines:[found.length?'点选下方楼名可直接定位。':'请使用楼栋名单内的名称，或先在地图点选楼栋。'],targets:targets(found),actions:[list(rows,'全部楼栋')]}
     const b=found[0],extra=referenceText(b)
-    return {...common,title:b.name,lines:[extra||'可打开模型查看建筑外形和分层示意。'],
+    return {...common,title:b.name,refs:referenceLinks(b),lines:[extra||'可打开模型查看建筑外形和分层示意。'],
       stats:[['层数',b.levels?b.levels+(b.simulatedLevels?'（模拟）':b.reference?.levels?'（公开）':'（模型）'):'待核'],[media[layer],labels[b.coverage]]],
       actions:[{...targets(found)[0],label:'定位到这栋楼',layer:raw},proof],follow:['起草覆盖核查建议','生成本月简报']}
   }
   if(kind==='inventory'){
     const rows=campus.equipment.filter(e=>e.installed!=null&&e.planned!=null)
-    const focus=rows.filter(e=>norm(q).includes(norm(e.label))||norm(q).includes(norm(e.key)))
+    const focus=rows.filter(e=>norm(q).includes(norm(e.label))||norm(q).includes(norm(e.key))||(e.key==='gateway'&&q.includes('网关')))
     const items=focus.length?focus:rows
-    return {...common,context:name+' · '+month,title:'校区设备与用户',lines:items.length?items.map(e=>`${e.label}　规划 ${e.planned} · 实装 ${e.installed} · 差额 ${delta(e.diff!)}`):['没有本月实装和规划记录，无法判断设备差额。'],
+    return {...common,context:name+' · '+month,title:campus.simulatedLedger?'校区设备与用户 · 模拟':'校区设备与用户',lines:items.length?items.map(e=>`${e.label}　规划 ${e.planned} · 实装 ${e.installed} · 差额 ${delta(e.diff!)}`):['没有本月实装和规划记录，无法判断设备差额。'],
       stats:rows.length?[['固话',campus.landline_count??'—'],['有线宽带',campus.wired_count??'—'],['宽带用户',campus.broadband_accounts??'—']]:[],
-      source:'校区台账 · 差额为实装减规划',note:campus.simulatedLedger?'模拟设备与用户，仅作演示。差额原因需查原始工单。':'缺报不按零值计算。',actions:[ledger,proof]}
+      source:(campus.simulatedLedger?'模拟台账':'校区台账')+' · 差额为实装减规划',note:campus.simulatedLedger?'模拟设备与用户，仅作演示。差额原因需查原始工单。':'缺报不按零值计算。',actions:[ledger,proof]}
   }
   const noBatch=!simulated&&!current.complete
   const stats:Result['stats']=[['全覆盖',noBatch?'—':n.full,'full'],['部分',noBatch?'—':n.partial,'partial'],['未覆盖',noBatch?'—':n.uncovered,'uncovered'],['待核',n.unknown,'unknown']]
@@ -274,7 +282,7 @@ export async function inspect(question:string,plan:Plan,c:Context,signal:AbortSi
     const g=valid?growth(selection,prev.rows.filter(scoped),category):null
     const change=g?g.text:!prev?'没有更早的可比快照。':'缺少同口径验收批次，暂不计算环比。'
     const ap=campus.equipment.find(e=>e.key==='ap'),beforeAp=prev?.campus.equipment.find(e=>e.key==='ap')
-    const api=ap?.installed!=null&&beforeAp?.installed!=null?`AP 实装由 ${beforeAp.installed} 变为 ${ap.installed}，差额 ${delta(ap.installed-beforeAp.installed)}。`:''
+    const api=ap?.installed!=null&&beforeAp?.installed!=null?`校区 AP 实装由 ${beforeAp.installed} 变为 ${ap.installed}，环比 ${delta(ap.installed-beforeAp.installed)}。`:''
     if(kind==='compare')return {...common,context:name+' · '+media[layer]+' · '+(comparison?comparison+' → ':'')+month,title:'月度变化',stats,lines:[change,api].filter(Boolean),targets:targets(g?.changes||[]),actions:[g?.changes.length?list(g.changes,'看变化楼栋'):overview,ledger]}
     const stamp='查询时间 '+new Date().toLocaleString('zh-CN',{hour12:false})+' · '+source
     const draft=[context+(simulated?' · 模拟演示稿':' · 核查草稿'),`三维清单含 ${n.total} 个对象。`+(simulated||current.complete?`全覆盖 ${n.full}，部分覆盖 ${n.partial}，未覆盖 ${n.uncovered}，待核 ${n.unknown}。`:`其中 ${n.unknown} 个待核，未取得可计算正式覆盖率的分母。`),change,api,note,stamp,'下一步建议先核对应服务范围和验收批次，再按楼栋补充现场记录。'].filter(Boolean).join('\n\n')

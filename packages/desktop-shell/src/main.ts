@@ -3,7 +3,7 @@ import './style.css'
 import { mountAssistant } from '../../assistant/panel'
 import { fromSite, sites, type Action } from '../../assistant/query'
 import { archiveUrl, mapAction } from '../../assistant/navigation'
-import { HUEL, withPreview } from '../../huel'
+import { hasPreview, withPreview } from '../../huel'
 import { Campus3DEngine, floorPlan, type CameraAngle, type CoverageState, type FloorSliceState,
   type OcclusionMode, type SemanticLayerMode, type SpatialBlueprint } from '@ucan/engine'
 import type { Map as LibreMap } from 'maplibre-gl'
@@ -23,7 +23,7 @@ const engine = new Campus3DEngine(el('stage'), {
   compact, blueprintUrl, styleUrl: '/map/style.daylight.json', initialMode: 'city',
 })
 const s: State = {
-  huelPreview: true, mode: 'city', siteId: '', campusId: '', buildingId: null, layer: 'original', occlusion: 'none',
+  preview: true, mode: 'city', siteId: '', campusId: '', buildingId: null, layer: 'original', occlusion: 'none',
   floorSlice: {exploded:false}, filter: null, account: 'emp_east', month: current, playing: false, tab: null, editing: false,
 }
 let data: Snapshot | undefined
@@ -164,8 +164,8 @@ function refresh() {
   panel.inert = true
   const task = load(s.account,s.month,medium(s),s.mode==='isolated_sandbox',s.campusId).then(next => {
     if (token !== generation) return
-    if (next.ledger && s.campusId===HUEL) {
-      const view = withPreview(next.ledger,next.rows,s.month,medium(s),s.huelPreview)
+    if (next.ledger && hasPreview(s.campusId)) {
+      const view = withPreview(next.ledger,next.rows,s.month,medium(s),s.preview)
       next.ledger = view.campus
       next.rows = view.rows
     }
@@ -294,7 +294,7 @@ engine.on('buildingSelect', ({buildingId}) => {
   render()
 })
 async function focusFromArchive(id: unknown) {
-  if (typeof id!=='string' || s.campusId!==HUEL || !data?.rows.some(b=>b.buildingId===id)) return
+  if (typeof id!=='string' || !hasPreview(s.campusId) || !data?.rows.some(b=>b.buildingId===id)) return
   s.filter = null
   agentIds=null
   engine.setLegendFilter(null)
@@ -533,9 +533,9 @@ async function click(button: HTMLButtonElement) {
     case 'clear-agent': clearAgent();renderDrawer();return
     case 'huel-toggle':
       clearAgent()
-      if (s.campusId!==HUEL) return
+      if (!hasPreview(s.campusId)) return
       pause()
-      s.huelPreview = !s.huelPreview
+      s.preview = !s.preview
       s.filter = null
       engine.setLegendFilter(null)
       candidates.hidden = true
@@ -585,7 +585,7 @@ async function runAssistant(a:Action){
   if(a.kind==='city')return enterCity()
   if(!a.scope)return
   const id=sites[a.scope].id,m=a.month||s.month
-  if(a.scope==='huel')s.huelPreview=a.preview!==false
+  s.preview=a.preview!==false
   if(s.siteId!==id){
     if(pendingSite===id&&el('stage').getAttribute('aria-busy')==='true'){
       const start=Date.now()
@@ -608,7 +608,7 @@ async function runAssistant(a:Action){
 }
 helper=mountAssistant({
   context:()=>({scope:fromSite(pendingSite||s.siteId),account:s.account,month:s.month,medium:s.layer,
-    buildingId:s.buildingId,buildingName:data?.rows.find(b=>b.buildingId===s.buildingId)?.name,preview:s.huelPreview,page:'map'}),
+    buildingId:s.buildingId,buildingName:data?.rows.find(b=>b.buildingId===s.buildingId)?.name,preview:s.preview,page:'map'}),
   run:runAssistant
 })
 engine.setTimelineMonth(s.month)

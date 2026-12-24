@@ -10,6 +10,7 @@
     "build:api": "pnpm --filter @ucan/api build",
     "build": "pnpm build:engine && pnpm build:desktop && pnpm build:mobile && pnpm build:api",
     "serve": "pnpm --filter @ucan/api start",
+    "verify:live": "node tools/verify/live.mjs",
     "verify:stage1": "node tools/verify/stage1_verify.mjs"
   },
   "devDependencies": {

@@ -74,12 +74,11 @@ export function loadCatalog(repoRoot: string) {
     } else if (siteId === 'site-henau-longzihu' || siteId === 'site-huel-zhengdong') {
       const layout = readJson<{ buildings: BuildingSource[] }>(join(repoRoot, site.dataset_path));
       buildings = layout.buildings;
-      if (siteId === 'site-huel-zhengdong') {
-        const reference = readJson<{campus:string; buildings:Record<string, BuildingSource['reference']>}>(
-          join(repoRoot, 'data/registry/huel-public.json'));
-        if (reference.campus !== 'campus-huel-zhengdong') throw Error('河财资料校区不匹配');
-        buildings = buildings.map(b => ({...b, reference: reference.buildings[b.building_id]}));
-      }
+      const filename = siteId === 'site-huel-zhengdong' ? 'huel-public.json' : 'henau-public.json';
+      const reference = readJson<{campus:string; buildings:Record<string, BuildingSource['reference']>}>(
+        join(repoRoot, 'data/registry', filename));
+      if (reference.campus !== siteId.replace('site-', 'campus-')) throw Error('楼栋公开资料校区不匹配');
+      buildings = buildings.map(b => ({...b, reference: reference.buildings[b.building_id]}));
     }
     const ids = new Set(buildings.map(building => building.building_id));
     if (ids.size !== buildings.length || site.buildings.length !== buildings.length ||

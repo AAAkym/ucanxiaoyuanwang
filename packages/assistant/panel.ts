@@ -75,7 +75,7 @@ export function mountAssistant(opts:Options) {
   function intro(c:Context) {
     const hello=node('article','intro')
     hello.append(node('span','kicker','校园网助手'),node('h2','','这次想看什么？'))
-    const current=c.page==='month'?'按授权范围起草月报':c.page==='history'?'有哪些变更记录？':c.page==='review'?'现在有哪些待核查事项？':c.buildingId?'这栋楼有几层，覆盖怎么样？':c.page==='ledger'?'参考台账有哪些差异？':c.page==='directory'?'这所学校有哪些公开资料来源？':c.scope==='henau'?'河农的待核是什么意思？':'河财哪些宿舍 Wi-Fi 没覆盖？'
+    const current=c.page==='month'?'按授权范围起草月报':c.page==='history'?'有哪些变更记录？':c.page==='review'?'现在有哪些待核查事项？':c.buildingId?'这栋楼有几层，覆盖怎么样？':c.page==='ledger'?'参考台账有哪些差异？':c.page==='directory'?'这所学校有哪些公开资料来源？':c.scope==='henau'?'河农龙子湖月度设备和宽带用户数':'河财哪些宿舍 Wi-Fi 没覆盖？'
     const examples=['带我演示这个大屏',current,'对比两校的 Wi-Fi 覆盖']
     if(c.page!=='month')examples.push(c.scope==='city'||c.scope==='directory'?'起草河财本月简报':'起草本月简报')
     if(c.scope==='huel'||c.scope==='henau'||c.code)examples.push('起草覆盖核查建议')
@@ -132,7 +132,7 @@ export function mountAssistant(opts:Options) {
     badge.title=detach?'恢复当前页面范围':'本次提问不限定校区'
     tags.replaceChildren(badge,node('span','',c.month))
     if(['map','mobile','month'].includes(c.page))tags.append(node('span','',c.page==='month'&&!c.reportMedium?'全部网络':media[c.medium]))
-    if(!detach&&c.scope==='huel'&&c.preview)tags.append(node('span','simulated','含模拟'))
+    if(!detach&&(c.scope==='huel'||c.scope==='henau')&&c.preview)tags.append(node('span','simulated','含模拟'))
     if(detach)tags.append(node('span','','全市'))
   }
   function open(){

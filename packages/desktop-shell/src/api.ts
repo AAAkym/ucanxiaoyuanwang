@@ -32,6 +32,7 @@ export interface Overview extends Summary {
 }
 export const counts = { landline_count: '固话', wired_count: '有线宽带', broadband_accounts: '宽带用户数' }
 export interface Ledger extends Campus, Record<keyof typeof counts, number | null> {
+  simulatedView?: boolean
   simulatedLedger?: boolean
   equipment: {
     key: string

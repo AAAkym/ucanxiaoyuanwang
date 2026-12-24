@@ -2,6 +2,8 @@ import './registry.css'
 import {mountAssistant} from '../../assistant/panel'
 import {fromCode} from '../../assistant/query'
 import {readDraft,mapUrl} from '../../assistant/navigation'
+import henau from '../../../data/registry/henau-scenario.json'
+import longzihu from '../../../data/registry/henau-public.json'
 import huel from '../../../data/registry/huel-scenario.json'
 import publication from '../../../data/registry/huel-public.json'
 import 'maplibre-gl/dist/maplibre-gl.css'
@@ -33,12 +35,19 @@ if(window.parent!==window){
    const a=e.target.closest('a')
    if(!a||a.origin!==location.origin||a.pathname!=='/')return
    e.preventDefault()
-   parent.postMessage({type:'campus-3d',site:new URL(a.href).searchParams.get('site'),building:new URL(a.href).searchParams.get('building')},location.origin)
+   const scene=new URL(a.href)
+   parent.postMessage({type:'campus-3d',site:scene.searchParams.get('site'),building:scene.searchParams.get('building'),scene:scene.search},location.origin)
  })
 }
 const isHuel=s=>s.code==='4141010484'
-const huelName=b=>D.labels[b.id]||(huel.aliases[b.id]?huel.aliases[b.id]+' · 模拟':b.name)
-const findHuel=(label,id='')=>`<a class="btn tiny" href="/?site=site-huel-zhengdong${id?'&amp;building='+encodeURIComponent(id):''}">${esc(label)} ↗</a>`
+const isHenau=s=>s.code==='4141010466'
+const hasExample=s=>isHuel(s)||isHenau(s)
+const aliases={...huel.aliases,...henau.aliases}
+const displayName=b=>D.labels[b.id]||(aliases[b.id]?aliases[b.id]+' · 模拟':b.name)
+function findModel(s,label,id=''){
+ const site=isHenau(s)?'site-henau-longzihu':'site-huel-zhengdong'
+ return `<a class="btn tiny" href="/?site=${site}${id?'&amp;building='+encodeURIComponent(id):''}">${esc(label)} ↗</a>`
+}
 const getKey=l=>l.hash+':'+l.row
 const action=(op,obj)=>api('/action',{rev:D.rev,op,...obj})
 function toast(s){$('msg').hidden=false;$('msg').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,4100)}
@@ -65,7 +74,7 @@ async function load(){
    s.geo=D.geo.filter(g=>g.code===s.code)
    s.pending=s.models.flatMap(m=>m.pending)
    s.geo.sort((a,b)=>b.count-a.count)
-   s.key=norm([s.name,s.code,isHuel(s)?'河财 财大 HUEL':'',...s.rows.map(l=>l.values[2]),...s.geo.map(g=>g.label),...s.places.flatMap(p=>[p.name,p.address,s.name+p.name]),s.base].join(' '))
+   s.key=norm([s.name,s.code,isHuel(s)?'河财 财大 HUEL':'',isHenau(s)?'河农龙子湖 河南农大 HENAU':'',...s.rows.map(l=>l.values[2]),...s.geo.map(g=>g.label),...s.places.flatMap(p=>[p.name,p.address,s.name+p.name]),s.base].join(' '))
  }
  D.schools.sort((a,b)=>Number(!!b.rows.length)-Number(!!a.rows.length)||Number(!!b.notes.length)-Number(!!a.notes.length))
  if(!D.schools.some(s=>s.code===code))code=D.schools[0].code
@@ -73,6 +82,7 @@ async function load(){
 }
 function directory(){
  const filters={all:['全部学校',()=>true],ref:['有台账',s=>s.rows.length],unmatched:['别名待核',s=>s.rows.some(l=>!l.place)],geo:['有地图',s=>s.geo.length],none:['缺地图',s=>!s.geo.length],model:['已校准',s=>s.models.some(m=>m.status.includes('calibrated'))],facts:['有校级数据',s=>s.profile.facts?.length],events:['有专题资料',s=>s.notes.length],adult:['成人高校',s=>s.level==='成人高校']}
+ filters.example=['有模拟台账',hasExample]
  $('filter').innerHTML=opts(Object.entries(filters).map(([k,[n,f]])=>[k,n+' · '+D.schools.filter(f).length]))
  if(!filters[group])group='all'
  $('filter').value=group
@@ -106,6 +116,7 @@ function render(){
  $('metrics').innerHTML=metrics.map(([v,t,p])=>`<div><b>${v}</b>${esc(t)}<p>${esc(p)}</p></div>`).join('')
  const full=!['directory','ledger'].includes(tab)
  document.querySelector('.columns').classList.toggle('full',full)
+ if(tab==='ledger'&&group==='ref'&&!school.rows.length&&hasExample(school))group='example'
  if(tab==='ledger'&&group==='ref'&&!school.rows.length&&rows.length){school=D.schools.find(s=>s.rows.length)||school;code=school.code}
  if(tab==='ledger'&&group==='ref'&&!rows.length)group='all'
  assistant.sync()
@@ -118,31 +129,63 @@ function render(){
  history.replaceState(null,'','?'+new URLSearchParams({tab,school:code,...(tab==='ledger'&&selected?{row:selected}:{}),...(tab==='month'?{month}:{}),...(geoId?{geo:geoId}:{})}))
 }
 const identity=s=>`<div class="spread"><h2>${esc(s.name)}</h2>${tab==='ledger'?btn('查看学校资料','school',s.code,'tiny'):s.rows.length?btn('查看台账 · '+s.rows.length,'ledger',s.code,'primary'):tag(s.geo.length?'有地图线索':'位置待核','amber')}</div><p class="sub">${esc(s.level)}　·　${esc(s.owner)}　·　${s.code}　${tag(s.reason)}</p>`
-function huelArchive(s){
- const model=s.models.find(m=>m.campus===huel.campus)
+function campusArchive(s){
+ if(!hasExample(s))return ''
+ const isLongzihu=isHenau(s)
+ const scenario=isLongzihu?henau:huel
+ const model=s.models.find(m=>m.campus===scenario.campus)
  if(!model)return ''
- const pub=publication.buildings
- const objects=model.objects
- const entries=objects.map(b=>{
+ const pub=isLongzihu?longzihu.buildings:publication.buildings
+ const entries=model.objects.map(b=>{
    const r=pub[b.id]||{}
    const desc=[r.label,r.alias,r.levels && r.levels+' 层',r.area,r.history].filter(Boolean).map(esc).join(' · ')
-   const simulated=huel.levels[b.id]?tag(huel.levels[b.id]+' 层 · 模拟','amber'):''
-   return [esc(huelName(b)),desc||simulated||'采用原模型参数',findHuel('定位',b.id)]
+   const simulated=scenario.levels[b.id]?tag(scenario.levels[b.id]+' 层 · 模拟','amber'):''
+   return [esc(displayName(b)),desc||simulated||'采用原模型参数',findModel(s,'定位',b.id)]
  })
- const official=stats([['物业资料匹配',Object.keys(pub).length+' 个对象'],['学生公寓',Object.values(pub).filter(x=>x.label).length+' 栋'],['联通接入要求','≥ 500 M'],['合同总带宽要求','≥ 6.6 G']])
+ const official=isLongzihu?longzihuSummary():stats([['物业资料匹配',Object.keys(pub).length+' 个对象'],['学生公寓',Object.values(pub).filter(x=>x.label).length+' 栋'],['联通接入要求','≥ 500 M'],['合同总带宽要求','≥ 6.6 G']])+
+   `<p class="source">带宽为郑东及文北两校区的合同要求，医保专线另计。${link(publication.contract,'技术附件第 7 页')}　${link(publication.source,'物业公告及附件')}</p>`
+ const buildingNote=isLongzihu?'宿舍按楼翼建模，组团与整栋数据只计一次。两座生活区配套楼和西北配套楼按位置模拟编号。':'物业范围以原件为准。多栋合计值不可重复相加。东北配套楼使用模拟编号，缺失楼层按模型高度估算。'
+ return section(model.name+' · 楼栋与网络',official+
+  `<details><summary>楼栋明细与三维定位 · ${entries.length} 个对象</summary>
+   <p class="sub">${buildingNote}</p>
+   <div class="huel-objects">${table(['楼名','资料及口径','模型'],entries)}</div></details>`+
+   simulatedLedger(scenario,isLongzihu?'henau':'huel'),findModel(s,isLongzihu?'打开河农三维':'打开河财三维'))
+}
+function longzihuSummary(){
+ const {sources,groups,buildings}=longzihu
+ const rooms=groups.reduce((n,g)=>n+g.rooms,0)
+ return stats([['公开资料关联',Object.keys(buildings).length+' 个对象'],['2023 年宿舍组团',groups.length+' 组'],['该项目宿舍',rooms+' 间'],['两校区信息点','约 2.3 万个']])+
+   `<p>2026 年升级项目涉及龙子湖和文化路，中标单位为河南翼东家实业有限公司。两校区合计约 116 栋楼，未披露单校区月度实装数。</p>
+    <p class="source">${link(sources.upgrade,'遴选范围')}　${link(sources.award,'中标公告')}　${link(sources.guide,'2024 级网络指南')}</p>
+    <details><summary>学生公寓组团与楼翼 · 2023 年</summary>
+    <p>组团共涉及 9 个园名。房间数和面积取自当年洗衣设施项目，仅按组团汇总。${link(sources.dorm,'原始清单')}</p>
+    ${table(['组团','公寓','建筑面积 / ㎡','宿舍 / 间','模型部件'],groups.map(g=>[esc(g.code),esc(g.name),g.area,g.rooms,g.wings.length]))}</details>`
+}
+function simulatedLedger(scenario,scope){
  const med=Object.keys(networks)
- const example=Object.entries(huel.months).reverse().map(([m,row])=>[m,...med.map(k=>{
-    const v=Object.values(row.network[k])
-    return ['full','partial','uncovered'].map(t=>v.filter(c=>c===t).length).join(' / ')
- }),row.equipment.ap.join(' / '),row.broadband_accounts])
- return section('郑东校区 · 楼栋与网络',official+
-  `<p class="source">带宽为郑东及文北两校区的合同要求，医保专线另计。${link(publication.contract,'技术附件第 7 页')}　${link(publication.source,'物业公告及附件')}</p>
-   <details><summary>楼栋明细与三维定位 · ${objects.length} 个对象</summary>
-   <p class="sub">物业范围以原件为准。多栋合计值不可重复相加。东北配套楼使用模拟编号，缺失楼层按模型高度估算。</p>
-   <div class="huel-objects">${table(['楼名','资料及口径','模型'],entries)}</div></details>
-   <details><summary>网络与设备模拟台账 · 3 个月 ${tag('仅供演示','amber')}</summary>
-   <p>各网络依次列全覆盖、部分覆盖、未覆盖的模型对象数。下表全部为模拟数据，不计入正式月报或验收。</p>
-   ${table(['模拟月份',...med.map(k=>networks[k]),'AP 规划 / 实装','宽带用户'],example)}</details>`,findHuel('打开河财三维'))
+ const periods=Object.entries(scenario.months).reverse()
+ const example=periods.map(([month,row])=>{
+   const url=mapUrl({scope,month,show:'ledger',layer:'wifi',preview:true})
+   return [`<a href="${esc(url)}">${esc(month)} ↗</a>`,...med.map(k=>{
+     const v=Object.values(row.network[k])
+     return ['full','partial','uncovered'].map(t=>v.filter(c=>c===t).length).join(' / ')
+   }),row.landline_count,row.wired_count,row.broadband_accounts]
+ })
+ const labels={ap:'AP',onu:'ONU',switch:'交换机',ac:'AC',gateway:'出口网关',bras:'BRAS',firewall:'防火墙',server:'服务器'}
+ const equipment=Object.entries(labels).map(([key,label])=>[label,...periods.map(([,row])=>{
+    const [plan,installed]=row.equipment[key]
+    return [plan,installed,installed-plan].join(' / ')
+ })])
+ return `<details ${scope==='henau'||tab==='ledger'?'open':''}><summary>网络与设备模拟台账 · ${periods.length} 个月 ${tag('仅供演示','amber')}</summary>
+   <p>网络依次列全覆盖、部分覆盖、未覆盖的模型对象数。点月份可回到对应三维台账。下表均为模拟值，不计入正式月报或验收。</p>
+   ${table(['模拟月份',...med.map(k=>networks[k]),'固话','有线宽带数','宽带用户 / 户'],example)}
+   <p><b>8 类月度设备 · 模拟</b>　规划 / 实装 / 差额（实装减规划）</p>
+   ${table(['设备',...periods.map(([m])=>m)],equipment)}</details>`
+}
+function serviceTag(s){
+ if(isHenau(s))return tag('2024 年有联通服务点记录 · 当前未取得验收单','amber')
+ if(isHuel(s))return tag('郑东、文北有联通接入合同要求','green')
+ return tag('联通服务范围待核','amber')
 }
 function profile(){
  const s=school,src=s.source
@@ -150,7 +193,7 @@ function profile(){
  <div class="stats facts">${(s.profile.facts||[]).map(x=>`<div><small>校级资料</small><b>${esc(x)}</b></div>`).join('')}</div>
  ${s.profile.facts?.length?`<p class="source">${link(s.profile.url,s.profile.title||'河南省阳光高考 · 院校简介')}　${esc(s.profile.period||'统计时间未标明')} · 仅供参考，不分摊至校区</p>`:''}
  ${s.rows.length?`<div class="record">${s.rows.map(rowBtn).join('')}</div>`:''}
- <div class="spread block"><h3>地址与办学线索</h3>${isHuel(s)?tag('郑东、文北有联通接入合同要求','green'):tag('联通服务范围待核','amber')}</div>
+ <div class="spread block"><h3>地址与办学线索</h3>${serviceTag(s)}</div>
  ${s.places.map(p=>`<div class="item spread"><b>${esc(p.name)}</b><span>${esc(p.address)} ${D.actor?.admin?`<small>${esc(p.id)}</small>`:""}</span></div>`).join('')}
  ${s.base&&!s.places.length?note(s.base):''}${s.hint?note(s.hint,'notice'):''}
  <p class="source block">${link(src.url,src.title)}　${esc(src.date||src.type)} ${s.other?link(s.other,'补充出处'):''}</p>
@@ -161,11 +204,11 @@ function profile(){
  const mapped=s.geo.find(g=>g.id===geoId)||s.geo.find(g=>place&&g.label.includes(place.name))||s.geo[0]
  geoId=mapped?.id||''
  const geo=`<section id="location"><div class="spread"><h3>地图与楼群</h3>${s.models.filter(m=>/henau-longzihu|huel-zhengdong/.test(m.site)).map(m=>`<a class="btn tiny" href="/?site=${m.site}">进入精细三维 · ${esc(m.name)} ↗</a>`).join('')}</div>
- ${isHuel(s)&&parent!==window?note('可从楼栋明细直接定位至精细三维模型。'):mapped?`<div class="events block">${s.geo.map(g=>btn(g.label,'geo',g.id,g===mapped?'active tiny':'tiny')).join('')}</div><div id="map" aria-label="离线校址轮廓"></div>
+ ${hasExample(s)&&parent!==window?note('可从楼栋明细直接定位至精细三维模型。'):mapped?`<div class="events block">${s.geo.map(g=>btn(g.label,'geo',g.id,g===mapped?'active tiny':'tiny')).join('')}</div><div id="map" aria-label="离线校址轮廓"></div>
  <div class="spread"><small>© OpenStreetMap contributors · ODbL 1.0 / Protomaps</small>${tag(mapped.count?mapped.count+' 个候选轮廓':'暂无建筑轮廓','amber')}</div>
  <p class="sub">仅按底图名称匹配学校，具体校区与边界待核。${mapped.count?'楼高按 16 米示意，轮廓不参与覆盖率统计。':''}点击地图后可滚轮缩放。</p>`:note('尚未匹配到可靠的本地地图对象，保留地址线索，未放置猜测坐标。','notice')}
- ${s.pending.map(b=>`<div class="item spread">${esc(huelName(b))} ${D.actor?.admin?btn('核定名称','label',b.id):tag(D.labels[b.id]?'已确认':huel.aliases[b.id]?'示意编号':'名称待核','amber')}</div>`).join('')}</section>`
- return overview+(isHuel(s)?huelArchive(s):'')+(observations?section('公开资料与项目记录',observations,btn('提交复核','propose',s.code,'tiny')):'')+geo+section('联通业务核查',note('服务归属、覆盖范围及正式验收按月份和网络类型单独核实。公开项目不直接用于本月验收。')+btn('提交核查建议','propose',s.code)+' '+btn('查看月度复盘','tab','month'))
+ ${s.pending.map(b=>`<div class="item spread">${esc(displayName(b))} ${D.actor?.admin?btn('核定名称','label',b.id):tag(D.labels[b.id]?'已确认':aliases[b.id]?'示意编号':'名称待核','amber')}</div>`).join('')}</section>`
+ return overview+campusArchive(s)+(observations?section('公开资料与项目记录',observations,btn('提交复核','propose',s.code,'tiny')):'')+geo+section('联通业务核查',note('服务归属、覆盖范围及正式验收按月份和网络类型单独核实。公开项目不直接用于本月验收。')+btn('提交核查建议','propose',s.code)+' '+btn('查看月度复盘','tab','month'))
 }
 async function drawMap(id,ticket){
  const [g,{default:ml},{Protocol},style]=await Promise.all([api('/geo/'+id),import('maplibre-gl'),import('pmtiles'),fetch('/map/style.daylight.json').then(r=>r.json())])
@@ -216,7 +259,7 @@ function renderFields(l){
 function ledgerPage(){
  const s=school
  const l=s.rows.find(x=>getKey(x)===selected||String(x.row)===selected)||s.rows[0]
- if(!l&&isHuel(s))return huelArchive(s)+section('资料范围',note('上面的演示记录独立保存。公开合同及楼栋来源在学校档案中查看。')+btn('河财公开资料','school',s.code))
+ if(!l&&hasExample(s))return campusArchive(s)+section('资料范围',note('演示记录独立保存，学校档案保留网络及楼栋资料原文链接。')+btn('学校公开资料','school',s.code))
  if(!l)return section('参考台账',empty('该校暂未导入台账。可在本机登录后上传 Excel 文件。')+btn('查看学校档案','school',s.code))
  selected=getKey(l)
  const mapped=s.places.find(x=>x.id===l.place)
@@ -244,11 +287,15 @@ function review(){
  checks:['口径待核',D.schools.flatMap(s=>s.notes.filter(n=>/冲突|馆舍口径|学校用地/.test(n.tag)).map(n=>taskT(s.name+' · '+n.tag,n.body,link(n.url,'查原文')+btn('学校档案','school',s.code)+btn('提交复核','propose',s.code))))],
  alias:['校区待匹配',rows.filter(l=>!l.place).map(l=>taskT(l.values[2]||'原行缺校区',l.batch+' · 第 '+l.row+' 行',btn('查看原行','row',getKey(l))+(l.code?btn('确认别名','alias',getKey(l)):'')))],
  diff:['设备差异',rows.flatMap(l=>l.devices.filter(x=>x.diff!==0&&x.diff!=null).map(x=>taskT(l.values[2]+' · '+x.label,'规划 '+x.plan+'　实装 '+x.actual+'　差额 '+(x.diff>0?'+':'')+x.diff,btn('查原表','row',getKey(l))+btn('提报','propose',l.code))))],
- geo:['楼名待核',D.schools.flatMap(s=>s.pending.filter(b=>!D.labels[b.id]).map(b=>taskT(s.name+' · '+huelName(b),huel.aliases[b.id]?'按位置模拟编号，尚无正式命名依据。':b.id,(isHuel(s)?findHuel('查看三维',b.id):btn('查地图','school',s.code))+btn('核定名称','label',b.id))))],
- sources:['范围与验收',D.schools.flatMap(s=>s.models.map(m=>taskT(s.name+' · '+m.name,m.campus===huel.campus?'有两校区接入合同。已补全三类网络模拟记录，逐栋验收仍需原件。':'按月份和网络类型查看应服务清单与正式验收。资料不全时不计算覆盖率。',(m.campus===huel.campus?findHuel('模拟效果'):'')+btn('查看批次','tab','month'))))],
+ geo:['楼名待核',D.schools.flatMap(s=>s.pending.filter(b=>!D.labels[b.id]).map(b=>taskT(s.name+' · '+displayName(b),aliases[b.id]?'按位置模拟编号，尚无正式命名依据。':b.id,(hasExample(s)?findModel(s,'查看三维',b.id):btn('查地图','school',s.code))+btn('核定名称','label',b.id))))],
+ sources:['范围与验收',D.schools.flatMap(s=>s.models.map(m=>{
+   const model=m.campus===huel.campus||m.campus===henau.campus
+   const intro=isHenau(s)?'两校区有网络升级公告。':'有两校区接入合同。'
+   return taskT(s.name+' · '+m.name,model?intro+'已补全三类网络模拟记录，逐栋验收仍需原件。':'按月份和网络类型查看应服务清单与正式验收。资料不全时不计算覆盖率。',(model?findModel(s,'模拟效果'):'')+btn('查看批次','tab','month'))
+ }))],
  task:['员工建议',D.tasks.map(t=>taskT(t.status+' · '+t.subject,(t.place?placeName(t.place)+'　':'')+t.actor+' / '+t.note+(t.reply?'　反馈：'+t.reply:''),btn('查看学校','school',t.code)+(t.status==='待补证'&&D.actor?.name===t.actor?btn('补证重提','supplement',t.id):'')+(D.actor?.admin?btn('审核','reply',t.id):'')))],
  conflict:['月表冲突',Object.entries(D.conflicts).map(([k,v])=>taskT(placeName(k.split('/')[0])+' · '+k.split('/')[1],fieldName(+k.split('/')[2])+' · '+v.length+' 个候选值',btn('裁决','resolve',k)))],
- evidence:['公开项目',D.schools.flatMap(s=>s.notes.filter(n=>/成交|服务|合同|交流|启用|采购|项目/.test(n.tag)).map(n=>taskT(s.name+' · '+n.tag,n.body,link(n.url,n.date)+btn('查看档案','school',s.code))))]
+ evidence:['公开项目',D.schools.flatMap(s=>s.notes.filter(n=>/成交|服务|合同|交流|启用|采购|项目|校园网升级/.test(n.tag)).map(n=>taskT(s.name+' · '+n.tag,n.body,link(n.url,n.date)+btn('查看档案','school',s.code))))]
  }
  return section('核查队列',`<div class="events block">${Object.entries(items).map(([k,[label,a]])=>btn(label+' '+a.length,'queue',k,k===queue?'active':'')).join('')}</div>`+
  note('设备差异按原始记录逐项对照，未判断盈亏。员工建议与月表冲突需登录查看，任何建议都不会直接改变网络覆盖。')+(items[queue][1].join('')||empty('当前权限下没有此类记录。')))
@@ -342,7 +389,7 @@ function formal(){
 async function handle(el){
  const {do:op,id}=el.dataset,l=rows.find(x=>getKey(x)===id)
  if(op==='close')return box.close()
- if(op==='tab')return go(id,id==='ledger'&&!school.rows.length?rows.find(x=>x.code)?.code||code:code,id==='directory'&&tab==='ledger'?selected:'')
+ if(op==='tab')return go(id,id==='ledger'&&!school.rows.length&&!hasExample(school)?rows.find(x=>x.code)?.code||code:code,id==='directory'&&tab==='ledger'?selected:'')
  if(op==='ledger')return go('ledger',id,selected)
  if(op==='row'){
    if(!l?.code)throw Error('缺少匹配学校，请核对原始工作簿')
@@ -350,7 +397,7 @@ async function handle(el){
    return go('ledger',l.code,id)
  }
  if(op==='school'){
-   if(tab==='ledger'&&el.closest('aside')&&D.schools.find(s=>s.code===id)?.rows.length){code=id;selected='';render();return}
+   if(tab==='ledger'&&el.closest('aside')&&D.schools.some(s=>s.code===id&&(s.rows.length||hasExample(s)))){code=id;selected='';render();return}
    if(tab!=='directory'||!el.closest('aside'))return go('directory',id,tab==='ledger'&&code===id?selected:'')
    code=id;geoId='';selected='';render();window.scrollTo(0,0);return
  }

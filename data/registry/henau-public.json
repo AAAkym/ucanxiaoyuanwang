@@ -1,0 +1,581 @@
+{
+ "campus": "campus-henau-longzihu",
+ "notes": [
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "校园网升级范围",
+   "body": "WXZB2026-0143 涵盖龙子湖、文化路。公告概况为学生约 3 万人、楼宇约 116 栋、信息点约 2.3 万个。要求最迟 2026 年 8 月 31 日建成，运营期按 7 月 15 日起算 6 年。公告未拆分校区，也不能证明完工。",
+   "title": "河南农业大学 · 校园网络提质升级二次遴选公告",
+   "url": "https://www.henau.edu.cn/info/1141/47079.htm",
+   "date": "2026-03-27",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "校园网升级中标",
+   "body": "校方公布 WXZB2026-0143 中标单位为河南翼东家实业有限公司。中标结果未列龙子湖逐楼验收或月度设备数量，不能推定联通独家承建。",
+   "title": "河南农业大学 · 校园网络提质升级二次中标公告",
+   "url": "https://www.henau.edu.cn/info/1141/47309.htm",
+   "date": "2026-04-17",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "全校 AP 与出口",
+   "body": "2023—2024 学年，三校区合计无线 AP 超过 3,600 个，注册用户 51,276 人。全校出口 15 Gbps，其中联通 3 Gbps。注册人数与龙子湖宽带户数口径不同。",
+   "title": "河南农业大学 · 本科教学质量报告（2023—2024 学年）正文第 9 页 · 公开副本",
+   "url": "https://pdf.6617.com/jiaoxuebaogao/20250411/45b374510cfab53c.pdf#page=12",
+   "date": "2023—2024 学年",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "校级报告发布",
+   "body": "校方发布了 2023—2024 学年本科教学质量报告。网络数据见第二部分第七节，范围包括文化路、龙子湖和许昌。",
+   "title": "河南农业大学教务处 · 教学质量报告发布通知及附件",
+   "url": "https://www.henau.edu.cn/info/1004/43501.htm",
+   "date": "2024-12-03",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "全校设备历史",
+   "body": "2022—2023 学年校级报告列出无线 AP 2,600 余个、交换机与路由器合计 600 余台、数据中心服务器 50 余台。设备类别和范围有区别，不将合计数作为龙子湖交换机实装量。",
+   "title": "河南农业大学教务处 · 本科教学质量报告（2022—2023 学年）第二部分第七节",
+   "url": "https://jwc.henau.edu.cn/uploads/soft/240904/52-240Z4153930.pdf#page=13",
+   "date": "2022—2023 学年",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "宿舍组团",
+   "body": "龙子湖洗衣设施项目列出 7 个组团、2,901 间宿舍，D5 合列海棠园和玉兰园，D10 合列桂花园和桃李园。面积与房间数只按组团计一次，限该项目当时范围。",
+   "title": "河南农业大学后勤处 · 龙子湖校区学生公寓洗衣设施比选公告",
+   "url": "https://www.henau.edu.cn/info/1141/35127.htm",
+   "date": "2023-01-17",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "图书馆与行政中心",
+   "body": "龙子湖校区配套工程公告中，图书馆约 47,000 ㎡，行政中心约 17,000 ㎡。均为工程概况值。",
+   "title": "河南农业大学国资处 · 图书馆和行政中心室外管网招标公告",
+   "url": "https://gzc.henau.edu.cn/info/1093/1158.htm",
+   "date": "2017-04-14",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "第一实验楼",
+   "body": "消防维保范围列示龙子湖第一实验楼建筑面积 5 万㎡。此处为消防项目数据。",
+   "title": "河南农业大学国资处 · 龙子湖物业、保安及消防维保项目",
+   "url": "https://gzc.henau.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbnewsid=1965&wbtreeid=1097",
+   "date": "2019-12-06",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "第二实验楼",
+   "body": "校方报道龙子湖第二实验楼地上 5 层、地下 1 层，总建筑面积 12 万㎡，共 666 间房。三维模型拆为南、中、北三个分区，分区均保留原有 4 层示意。",
+   "title": "河南农业大学 · 龙子湖校区第二实验楼主体建设完工",
+   "url": "https://www.henau.edu.cn/info/1002/1222.htm",
+   "date": "2021-09-22",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "宿舍名录",
+   "body": "龙子湖改造项目列出菊潭园、青梅园、兰亭园、紫竹园、玉兰园、海棠园、桂花园、桃李园、牡丹园。不可按模型楼翼数量重复计楼。",
+   "title": "河南农业大学 · 龙子湖校区节能改造项目中标公告",
+   "date": "2025-10-13",
+   "url": "https://gzc.henau.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbnewsid=4531&wbtreeid=1120",
+   "checked": "2026-12-23"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "后勤项目",
+   "body": "预公告项目包括文化路 7 栋、龙子湖 9 栋宿舍。仅限该项目范围，不能代替网络应服务清单。",
+   "title": "河南农业大学 · 学生公寓洗浴项目预公告",
+   "date": "2025-09-29",
+   "url": "https://www.henau.edu.cn/info/1141/45630.htm",
+   "checked": "2026-12-23"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "楼名线索",
+   "body": "生活区便民服务公告提到龙子湖东路9号院生活区商业楼，尚未对应具体的南北轮廓。",
+   "title": "河南农业大学 · 生活区便民服务",
+   "date": "2025-02-17",
+   "url": "https://www.henau.edu.cn/info/1141/43901.htm",
+   "checked": "2026-12-23"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "校区地址",
+   "body": "校方国际教育学院列出文化路校区农业路 63 号，龙子湖校区龙子湖高校园区 15 号。后者也见于招生章程的注册地址。",
+   "title": "河南农业大学国际教育学院 · 联系地址",
+   "url": "https://gj.henau.edu.cn/",
+   "date": "未注明发布日期",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "门牌线索",
+   "body": "校内另一学院网页将龙子湖校区列为平安大道 218 号。两种门牌暂归为同名校区的地址线索，未重复计校区。",
+   "title": "河南农业大学马尔凯理工学院 · 龙子湖校区",
+   "url": "https://mek.henau.edu.cn/index.php?c=show&id=86",
+   "date": "未注明发布日期",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "联通服务点",
+   "body": "2024 级指南明确龙子湖第二餐厅负一层有联通和移动办理点，菊潭 126 为信息化办公室。指南另列桃李园学生公寓，未将该办理点分配至同名的龙子湖楼翼。服务点不能证明整校承建或当前验收。",
+   "title": "河南农业大学 · 2024 级新生网络服务指南",
+   "url": "https://itc.henau.edu.cn/a/fuwuzhinan/xueshengfuwu/20240912/208.html",
+   "date": "2024-09-12",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "宿舍网络与图书馆 Wi-Fi",
+   "body": "2024 级指南介绍宿舍每间有 1 至 2 个墙面网口，CMCC-HENAU 面向宿舍、办公楼及教学楼，HENAU-WiFi 的服务区域包括龙子湖图书馆。适用范围来自当年指南，不代表当前逐楼实测。",
+   "title": "河南农业大学信息化办公室 · 新生网络服务指南",
+   "url": "https://itc.henau.edu.cn/a/fuwuzhinan/xueshengfuwu/20240912/208.html",
+   "date": "2024-09-12",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "龙子湖网络维护",
+   "body": "校后勤服务大厅列出的龙子湖网络维护电话为 56990005。该页面未标明更新日期，未拨测。",
+   "title": "河南农业大学后勤服务大厅 · 常用电话",
+   "url": "https://houqinchu.henau.edu.cn/server/tellist",
+   "date": "页面未标日期",
+   "checked": "2026-12-24"
+  },
+  {
+   "schools": [
+    "10466"
+   ],
+   "tag": "接入采购公示",
+   "body": "信息化办公室公示拟在龙子湖校区采购移动 3G 带宽接入一个月。该资料仅为采购公示，无成交或验收结论。",
+   "title": "河南农业大学 · 中国移动接入服务单一来源公示",
+   "url": "https://www.henau.edu.cn/info/1141/47939.htm",
+   "date": "2026-06-05",
+   "checked": "2026-12-24"
+  }
+ ],
+ "sources": {
+  "upgrade": "https://www.henau.edu.cn/info/1141/47079.htm",
+  "award": "https://www.henau.edu.cn/info/1141/47309.htm",
+  "guide": "https://itc.henau.edu.cn/a/fuwuzhinan/xueshengfuwu/20240912/208.html",
+  "dorm": "https://www.henau.edu.cn/info/1141/35127.htm",
+  "library": "https://gzc.henau.edu.cn/info/1093/1158.htm",
+  "lab1": "https://gzc.henau.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbnewsid=1965&wbtreeid=1097",
+  "lab2": "https://www.henau.edu.cn/info/1002/1222.htm",
+  "report": "https://pdf.6617.com/jiaoxuebaogao/20250411/45b374510cfab53c.pdf#page=12",
+  "maintenance": "https://houqinchu.henau.edu.cn/server/tellist"
+ },
+ "groups": [
+  {
+   "code": "D1",
+   "name": "青梅园",
+   "area": 17884,
+   "rooms": 347,
+   "wings": [
+    "henau-dorm-qingmei-n",
+    "henau-dorm-qingmei-s",
+    "henau-dorm-qingmei-w"
+   ]
+  },
+  {
+   "code": "D2",
+   "name": "兰亭园",
+   "area": 17884,
+   "rooms": 347,
+   "wings": [
+    "henau-dorm-lanting-n",
+    "henau-dorm-lanting-s",
+    "henau-dorm-lanting-e"
+   ]
+  },
+  {
+   "code": "D3",
+   "name": "紫竹园",
+   "area": 17884,
+   "rooms": 347,
+   "wings": [
+    "henau-dorm-zizhu-n",
+    "henau-dorm-zizhu-s",
+    "henau-dorm-zizhu-w"
+   ]
+  },
+  {
+   "code": "D4",
+   "name": "菊潭园",
+   "area": 17884,
+   "rooms": 341,
+   "wings": [
+    "henau-dorm-jutan-n",
+    "henau-dorm-jutan-s",
+    "henau-dorm-jutan-w"
+   ]
+  },
+  {
+   "code": "D5",
+   "name": "海棠园、玉兰园",
+   "area": 28284,
+   "rooms": 545,
+   "wings": [
+    "henau-dorm-haitang-n",
+    "henau-dorm-haitang-yulan-m",
+    "henau-dorm-yulan-s",
+    "henau-dorm-haitang-e",
+    "henau-dorm-yulan-e"
+   ]
+  },
+  {
+   "code": "D9",
+   "name": "牡丹园",
+   "area": 19999,
+   "rooms": 379,
+   "wings": [
+    "henau-dorm-mudan-n",
+    "henau-dorm-mudan-s",
+    "henau-dorm-mudan-e"
+   ]
+  },
+  {
+   "code": "D10",
+   "name": "桂花园、桃李园",
+   "area": 31452,
+   "rooms": 595,
+   "wings": [
+    "henau-dorm-taoli-n",
+    "henau-dorm-taoli-guihua-m",
+    "henau-dorm-guihua-s",
+    "henau-dorm-taoli-w",
+    "henau-dorm-guihua-w"
+   ]
+  }
+ ],
+ "buildings": {
+  "henau-dorm-qingmei-n": {
+   "area": "D1 青梅园 · 2023 年组团合计 17,884 ㎡、347 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-qingmei-s": {
+   "area": "D1 青梅园 · 2023 年组团合计 17,884 ㎡、347 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-qingmei-w": {
+   "area": "D1 青梅园 · 2023 年组团合计 17,884 ㎡、347 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-lanting-n": {
+   "area": "D2 兰亭园 · 2023 年组团合计 17,884 ㎡、347 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-lanting-s": {
+   "area": "D2 兰亭园 · 2023 年组团合计 17,884 ㎡、347 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-lanting-e": {
+   "area": "D2 兰亭园 · 2023 年组团合计 17,884 ㎡、347 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-zizhu-n": {
+   "area": "D3 紫竹园 · 2023 年组团合计 17,884 ㎡、347 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-zizhu-s": {
+   "area": "D3 紫竹园 · 2023 年组团合计 17,884 ㎡、347 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-zizhu-w": {
+   "area": "D3 紫竹园 · 2023 年组团合计 17,884 ㎡、347 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-jutan-n": {
+   "area": "D4 菊潭园 · 2023 年组团合计 17,884 ㎡、341 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。菊潭 126 为当年信息化办公室服务点，具体楼翼未标明。"
+  },
+  "henau-dorm-jutan-s": {
+   "area": "D4 菊潭园 · 2023 年组团合计 17,884 ㎡、341 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。菊潭 126 为当年信息化办公室服务点，具体楼翼未标明。"
+  },
+  "henau-dorm-jutan-w": {
+   "area": "D4 菊潭园 · 2023 年组团合计 17,884 ㎡、341 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。菊潭 126 为当年信息化办公室服务点，具体楼翼未标明。"
+  },
+  "henau-dorm-haitang-n": {
+   "area": "D5 海棠园、玉兰园 · 2023 年组团合计 28,284 ㎡、545 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-haitang-yulan-m": {
+   "area": "D5 海棠园、玉兰园 · 2023 年组团合计 28,284 ㎡、545 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-yulan-s": {
+   "area": "D5 海棠园、玉兰园 · 2023 年组团合计 28,284 ㎡、545 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-haitang-e": {
+   "area": "D5 海棠园、玉兰园 · 2023 年组团合计 28,284 ㎡、545 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-yulan-e": {
+   "area": "D5 海棠园、玉兰园 · 2023 年组团合计 28,284 ㎡、545 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-mudan-n": {
+   "area": "D9 牡丹园 · 2023 年组团合计 19,999 ㎡、379 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-mudan-s": {
+   "area": "D9 牡丹园 · 2023 年组团合计 19,999 ㎡、379 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-mudan-e": {
+   "area": "D9 牡丹园 · 2023 年组团合计 19,999 ㎡、379 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-taoli-n": {
+   "area": "D10 桂花园、桃李园 · 2023 年组团合计 31,452 ㎡、595 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-taoli-guihua-m": {
+   "area": "D10 桂花园、桃李园 · 2023 年组团合计 31,452 ㎡、595 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-guihua-s": {
+   "area": "D10 桂花园、桃李园 · 2023 年组团合计 31,452 ㎡、595 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-taoli-w": {
+   "area": "D10 桂花园、桃李园 · 2023 年组团合计 31,452 ㎡、595 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-dorm-guihua-w": {
+   "area": "D10 桂花园、桃李园 · 2023 年组团合计 31,452 ㎡、595 间，勿按楼翼累加。",
+   "history": "2024 级指南介绍宿舍墙面网口和 CMCC-HENAU 无线接入。"
+  },
+  "henau-bldg-574091420": {
+   "area": "2017 年工程公告列示图书馆约 47,000 ㎡。",
+   "history": "2024 级指南明确龙子湖图书馆在 HENAU-WiFi 服务范围内。"
+  },
+  "henau-bldg-1079770647": {
+   "history": "2024 级指南列有第二餐厅负一层联通、移动办理点。营业厅位置不代表网络验收。"
+  },
+  "henau-bldg-574091419": {
+   "area": "2019 年消防维保公告列示第一实验楼 50,000 ㎡。"
+  },
+  "henau-bldg-1079679065": {
+   "levels": 5,
+   "area": "第二实验楼整栋 12 万㎡、666 间，南中北三区合计。",
+   "history": "2021 年校方报道为地上 5 层、地下 1 层。"
+  },
+  "henau-bldg-1079679066": {
+   "levels": 5,
+   "area": "第二实验楼整栋 12 万㎡、666 间，南中北三区合计。",
+   "history": "2021 年校方报道为地上 5 层、地下 1 层。"
+  },
+  "henau-bldg-1079679067": {
+   "levels": 5,
+   "area": "第二实验楼整栋 12 万㎡、666 间，南中北三区合计。",
+   "history": "2021 年校方报道为地上 5 层、地下 1 层。"
+  },
+  "henau-bldg-545129412": {
+   "history": "2024 级指南将教学楼列入 CMCC-HENAU 服务区域，未区分繁塔楼各区。"
+  },
+  "henau-bldg-545129413": {
+   "history": "2024 级指南将教学楼列入 CMCC-HENAU 服务区域，未区分繁塔楼各区。"
+  },
+  "henau-bldg-545129414": {
+   "history": "2024 级指南将教学楼列入 CMCC-HENAU 服务区域，未区分繁塔楼各区。"
+  },
+  "henau-bldg-574091418": {
+   "history": "2024 级指南提到办公楼可接入 CMCC-HENAU，未列单栋验收结果。"
+  },
+  "henau-bldg-1079770663": {
+   "history": "2024 级指南将教学楼列入 CMCC-HENAU 服务区域，未区分繁塔楼各区。"
+  },
+  "henau-bldg-1079770664": {
+   "history": "2024 级指南将教学楼列入 CMCC-HENAU 服务区域，未区分繁塔楼各区。"
+  }
+ },
+ "links": {
+  "henau-dorm-qingmei-n": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-qingmei-s": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-qingmei-w": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-lanting-n": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-lanting-s": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-lanting-e": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-zizhu-n": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-zizhu-s": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-zizhu-w": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-jutan-n": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-jutan-s": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-jutan-w": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-haitang-n": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-haitang-yulan-m": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-yulan-s": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-haitang-e": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-yulan-e": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-mudan-n": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-mudan-s": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-mudan-e": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-taoli-n": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-taoli-guihua-m": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-guihua-s": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-taoli-w": [
+   "dorm",
+   "guide"
+  ],
+  "henau-dorm-guihua-w": [
+   "dorm",
+   "guide"
+  ],
+  "henau-bldg-574091420": [
+   "guide",
+   "library"
+  ],
+  "henau-bldg-1079770647": [
+   "guide"
+  ],
+  "henau-bldg-574091419": [
+   "lab1"
+  ],
+  "henau-bldg-1079679065": [
+   "lab2"
+  ],
+  "henau-bldg-1079679066": [
+   "lab2"
+  ],
+  "henau-bldg-1079679067": [
+   "lab2"
+  ],
+  "henau-bldg-545129412": [
+   "guide"
+  ],
+  "henau-bldg-545129413": [
+   "guide"
+  ],
+  "henau-bldg-545129414": [
+   "guide"
+  ],
+  "henau-bldg-574091418": [
+   "guide"
+  ],
+  "henau-bldg-1079770663": [
+   "guide"
+  ],
+  "henau-bldg-1079770664": [
+   "guide"
+  ]
+ }
+}
